@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — single source of truth for the whole storefront.
+   Palette follows the "Glossary" organic-grocery reference, adjusted so every
+   text/background pair clears WCAG AA (4.5:1 for text, 3:1 for UI boundaries).
+   Verified by tests/a11y/contrast.test.ts, which reads these values directly.
+--------------------------------------------------------------------------- */
+@theme {
+  /* Brand green.
+     `brand` is a TINT ONLY — it is too light to carry white text (2.5:1), so it
+     is reserved for low-opacity fills and decorative accents. Anything with
+     white text on it, or brand-coloured text, uses `brand-dark` or deeper. */
+  --color-brand: #3bb77e;
+  --color-brand-dark: #1e7d4d;
+  --color-brand-deep: #16603b;
+  --color-mint: #def9ec;
+  --color-mint-deep: #c4efd9;
+
+  /* Text ramp — all three clear 4.5:1 on both white and surface-muted. */
+  --color-ink: #253d4e;
+  --color-ink-soft: #4c5966;
+  --color-ink-faint: #5f6c7a;
+
+  /* Commerce accents */
+  --color-price: #c62828;
+  --color-star: #fdc040;
+  --color-promo-orange: #c2481a;
+  --color-promo-orange-deep: #9a340d;
+  --color-promo-blue: #3f7099;
+  --color-promo-blue-deep: #2b5070;
+  --color-meat: #8e1a17;
+  --color-meat-deep: #5c0f0d;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f6fa;
+  --color-line: #ececec;
+  /* Interactive borders (inputs, outline buttons, chips, variant pills) all sit
+     on white, and need 3:1 there as UI components. `line` above stays lighter
+     because it is only used for decorative dividers. */
+  --color-line-strong: #868f9c;
+
+  /* Radii */
+  --radius-card: 0.875rem;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgb(37 61 78 / 0.08);
+  --shadow-raised: 0 6px 24px rgb(37 61 78 / 0.12);
+  --shadow-bar: 0 -2px 16px rgb(37 61 78 / 0.08);
+}
+
+/* next/font injects a CSS variable; `inline` lets Tailwind resolve it. */
+@theme inline {
+  --font-sans: var(--font-khmer), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    /* Khmer script has tall ascenders and stacked subscripts; the Latin-tuned
+       default line-height clips them. */
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* Khmer must never be letter-spaced — it breaks glyph clustering. */
+    letter-spacing: normal;
+  }
+
+  /* Khmer numerals/diacritics render poorly when synthetically bolded. */
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  :focus-visible {
+    /* brand-dark, not brand: a focus ring is a UI boundary and needs 3:1. */
+    outline: 2px solid var(--color-brand-dark);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+
+/* Horizontal snap rails are used throughout; hide the scrollbar chrome. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Notch / home-indicator insets for the fixed header and tab bar. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Reserve room for the fixed bottom tab bar (56px) plus the home indicator. */
+@utility pb-tabbar {
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Overlay animations — used by BottomSheet and CategoryDrawer.
+--------------------------------------------------------------------------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
