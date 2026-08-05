@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { ChevronRightIcon } from "./icons";
 
 export interface SectionHeaderProps {
@@ -18,6 +18,7 @@ export function SectionHeader({
   actionLabel,
   className,
 }: SectionHeaderProps) {
+  const { t } = useLocale();
   return (
     <div className={cn("flex items-end justify-between gap-3", className)}>
       <h2 className="text-lg font-bold leading-tight">{title}</h2>
@@ -26,7 +27,7 @@ export function SectionHeader({
           href={href}
           className="inline-flex shrink-0 items-center gap-0.5 text-sm font-medium text-brand-dark hover:text-brand-deep"
         >
-          {actionLabel ?? km.sections.viewAll}
+          {actionLabel ?? t.sections.viewAll}
           <ChevronRightIcon className="size-4" />
         </Link>
       )}

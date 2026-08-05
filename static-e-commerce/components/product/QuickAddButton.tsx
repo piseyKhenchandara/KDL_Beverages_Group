@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckIcon, PlusIcon } from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import type { Product } from "@/lib/types";
 
 export interface QuickAddButtonProps {
@@ -18,6 +18,7 @@ export interface QuickAddButtonProps {
  * server component.
  */
 export function QuickAddButton({ product, className }: QuickAddButtonProps) {
+  const { t, locale } = useLocale();
   const { add } = useCart();
   const [justAdded, setJustAdded] = useState(false);
 
@@ -32,7 +33,7 @@ export function QuickAddButton({ product, className }: QuickAddButtonProps) {
   return (
     <button
       type="button"
-      aria-label={`${km.product.addToCart}: ${product.name}`}
+      aria-label={`${t.product.addToCart}: ${product.name[locale]}`}
       onClick={() => {
         add(product.id, product.variants[0].id);
         setJustAdded(true);

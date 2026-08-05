@@ -1,0 +1,135 @@
+import { en } from "./en";
+import { km } from "./km";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  type Locale,
+} from "./locales";
+
+export type { Locale } from "./locales";
+export { DEFAULT_LOCALE, isLocale } from "./locales";
+
+/**
+ * The shape of a UI dictionary. Both `km` and `en` must conform to this.
+ * Strings are widened to `string` so the two dialects can coexist in one record.
+ */
+export interface Dictionary {
+  brand: { name: string; short: string; tagline: string };
+  nav: {
+    home: string; shop: string; categories: string; cart: string;
+    account: string; wishlist: string; search: string; menu: string;
+    browseAll: string; close: string; back: string;
+  };
+  header: {
+    searchPlaceholder: string; needHelp: string; phone: string;
+    cartLabel: string; wishlistLabel: string; openMenu: string;
+  };
+  hero: {
+    titleLine1: string; titleLine2: string; subtitle: string;
+    emailPlaceholder: string; subscribe: string; subscribeNote: string;
+    subscribeThanks: string; subscribeAgain: string;
+  };
+  sections: {
+    shopByCategory: string; featured: string; bestSeller: string;
+    leafyGreens: string; rootVegetables: string; fruits: string;
+    preCutPackaged: string; herbs: string; dealOfTheMonth: string;
+    relatedProducts: string; viewAll: string; seeMore: string;
+  };
+  promo: {
+    blackFridayLabel: string; organicFoodsOrange: string;
+    organicFoodsBlue: string; shopNow: string;
+    leafyGreensPanelTitle: string; fruitsPanelTitle: string;
+    startingFrom: string; endsIn: string;
+  };
+  countdown: { days: string; hours: string; minutes: string; seconds: string };
+  product: {
+    addToCart: string; addedToCart: string; buyNow: string; quantity: string;
+    increase: string; decrease: string; remove: string; inStock: string;
+    outOfStock: string; unit: string; size: string; description: string;
+    nutrition: string; delivery: string; deliveryBody: string; reviews: string;
+    reviewCount: (n: number) => string; newBadge: string; saleBadge: string;
+    gallery: string; thumbnail: string; goToImage: (n: number) => string;
+    viewCart: string; notFoundTitle: string; notFoundBody: string;
+  };
+  shop: {
+    title: string; resultCount: (n: number) => string; filter: string;
+    sort: string; clearAll: string; apply: string; filterTitle: string;
+    sortTitle: string; resultsRegion: string; filterCategory: string;
+    filterPrice: string; filterRating: string; filterAvailability: string;
+    inStockOnly: string; onSaleOnly: string; ratingAndUp: (n: number) => string;
+    ratingAny: string; maxPrice: string; searchLabel: (q: string) => string;
+    removeFilter: (label: string) => string; emptyTitle: string;
+    emptyBody: string;
+    sortOptions: {
+      popular: string; priceAsc: string; priceDesc: string;
+      newest: string; rating: string;
+    };
+  };
+  cart: {
+    title: string; itemCount: (n: number) => string; subtotal: string;
+    delivery: string; discount: string; total: string; free: string;
+    promoPlaceholder: string; promoApply: string;
+    promoApplied: (code: string) => string; promoInvalid: string;
+    promoRemove: string; checkout: string; continueShopping: string;
+    emptyTitle: string; emptyBody: string; linesRegion: string;
+    removeLine: (name: string) => string; mockNotice: string;
+  };
+  checkout: {
+    title: string;
+    steps: { delivery: string; payment: string; review: string };
+    stepOf: (current: number, total: number) => string;
+    next: string; back: string; placeOrder: string;
+    fields: {
+      name: string; namePlaceholder: string; phone: string;
+      phonePlaceholder: string; province: string; provincePlaceholder: string;
+      address: string; addressPlaceholder: string; note: string;
+      notePlaceholder: string;
+    };
+    errors: {
+      nameRequired: string; phoneRequired: string; phoneInvalid: string;
+      provinceRequired: string; addressRequired: string;
+    };
+    payment: {
+      title: string; aba: string; abaNote: string; wing: string;
+      wingNote: string; card: string; cardNote: string; cod: string;
+      codNote: string; mockNotice: string;
+    };
+    review: {
+      title: string; deliverTo: string; payWith: string; items: string;
+      edit: string;
+    };
+    success: {
+      title: string; body: string; orderNumber: string; backHome: string;
+      mockNotice: string;
+    };
+  };
+  footer: {
+    about: string; aboutBody: string; company: string; help: string;
+    account: string;
+    links: {
+      aboutUs: string; stores: string; blog: string; contact: string;
+      shipping: string; returns: string; faq: string; privacy: string;
+      myAccount: string; orders: string; wishlist: string;
+    };
+    payments: string; copyright: string;
+  };
+  notFound: { code: string; title: string; body: string; action: string };
+  common: {
+    loading: string; currencyNote: string; optional: string;
+    required: string; styleguide: string;
+  };
+}
+
+/** Both dictionaries in one map. */
+export const dictionaries: Record<Locale, Dictionary> = { km, en };
+
+/** Returns the dictionary for a locale, falling back to the default. */
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale] ?? dictionaries[DEFAULT_LOCALE];
+}
+
+/** Resolves a locale candidate (from localStorage, URL, etc.), falling back to
+ *  the default when the value is missing or unknown. */
+export function resolveLocale(candidate: string | null | undefined): Locale {
+  return isLocale(candidate) ? candidate : DEFAULT_LOCALE;
+}

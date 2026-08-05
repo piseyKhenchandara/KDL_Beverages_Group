@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { categories } from "@/lib/data/categories";
 import { formatUsd } from "@/lib/format";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import {
   PRICE_CEILING_CENTS,
   type ShopFilters,
@@ -27,6 +27,7 @@ export interface FilterSheetProps {
  * churn the URL or the grid.
  */
 export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProps) {
+  const { t, locale } = useLocale();
   const [draft, setDraft] = useState(filters);
   const [wasOpen, setWasOpen] = useState(open);
 
@@ -53,7 +54,7 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
     <BottomSheet
       open={open}
       onClose={onClose}
-      title={km.shop.filterTitle}
+      title={t.shop.filterTitle}
       footer={
         <div className="flex gap-2">
           <Button
@@ -70,16 +71,16 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
               })
             }
           >
-            {km.shop.clearAll}
+            {t.shop.clearAll}
           </Button>
           <Button fullWidth onClick={() => onApply(draft)}>
-            {km.shop.apply}
+            {t.shop.apply}
           </Button>
         </div>
       }
     >
       <fieldset>
-        <legend className="text-sm font-semibold">{km.shop.filterCategory}</legend>
+        <legend className="text-sm font-semibold">{t.shop.filterCategory}</legend>
         <div className="mt-2 space-y-0.5">
           {categories.map((category) => (
             <label
@@ -92,16 +93,16 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
                 onChange={() => toggleCategory(category.slug)}
                 className="size-5 accent-brand-dark"
               />
-              {category.name}
+              {category.name[locale]}
             </label>
           ))}
         </div>
       </fieldset>
 
       <fieldset className="mt-5">
-        <legend className="text-sm font-semibold">{km.shop.filterPrice}</legend>
+        <legend className="text-sm font-semibold">{t.shop.filterPrice}</legend>
         <label className="mt-2 block text-xs text-ink-soft" htmlFor="max-price">
-          {km.shop.maxPrice}: {formatUsd(maxPrice)}
+          {t.shop.maxPrice}: {formatUsd(maxPrice)}
         </label>
         <input
           id="max-price"
@@ -124,7 +125,7 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
       </fieldset>
 
       <fieldset className="mt-3">
-        <legend className="text-sm font-semibold">{km.shop.filterRating}</legend>
+        <legend className="text-sm font-semibold">{t.shop.filterRating}</legend>
         <div className="mt-2 space-y-0.5">
           {[0, 4, 4.5].map((value) => (
             <label
@@ -141,11 +142,11 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
                 className="size-5 accent-brand-dark"
               />
               {value === 0 ? (
-                km.shop.ratingAny
+                t.shop.ratingAny
               ) : (
                 <>
                   <Rating value={value} showValue={false} />
-                  <span>{km.shop.ratingAndUp(value)}</span>
+                  <span>{t.shop.ratingAndUp(value)}</span>
                 </>
               )}
             </label>
@@ -155,7 +156,7 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
 
       <fieldset className="mt-5">
         <legend className="text-sm font-semibold">
-          {km.shop.filterAvailability}
+          {t.shop.filterAvailability}
         </legend>
         <div className="mt-2 space-y-0.5">
           <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 text-sm">
@@ -170,7 +171,7 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
               }
               className="size-5 accent-brand-dark"
             />
-            {km.shop.inStockOnly}
+            {t.shop.inStockOnly}
           </label>
           <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 text-sm">
             <input
@@ -184,7 +185,7 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
               }
               className="size-5 accent-brand-dark"
             />
-            {km.shop.onSaleOnly}
+            {t.shop.onSaleOnly}
           </label>
         </div>
       </fieldset>

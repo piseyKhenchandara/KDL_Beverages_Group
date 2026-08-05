@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import type { Product } from "@/lib/types";
 
 export interface ProductGridProps {
@@ -12,6 +12,7 @@ export interface ProductGridProps {
 
 /** Catalogue grid — 2 cols on phone, more columns as the shell widens. */
 export function ProductGrid({ products, onClearFilters }: ProductGridProps) {
+  const { t } = useLocale();
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center px-6 py-14 text-center">
@@ -22,13 +23,13 @@ export function ProductGrid({ products, onClearFilters }: ProductGridProps) {
           height={340}
           className="w-40 opacity-70"
         />
-        <p className="mt-4 text-base font-semibold">{km.shop.emptyTitle}</p>
+        <p className="mt-4 text-base font-semibold">{t.shop.emptyTitle}</p>
         <p className="mt-1 max-w-[15rem] text-sm text-ink-soft">
-          {km.shop.emptyBody}
+          {t.shop.emptyBody}
         </p>
         {onClearFilters && (
           <Button variant="outline" className="mt-5" onClick={onClearFilters}>
-            {km.shop.clearAll}
+            {t.shop.clearAll}
           </Button>
         )}
       </div>

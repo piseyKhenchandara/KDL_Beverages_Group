@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { IconButton } from "@/components/ui/Button";
 import { CartIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { useMdUp } from "@/lib/use-md-up";
 import { Logo } from "./Logo";
 
@@ -16,12 +16,6 @@ export interface MobileHeaderProps {
   cartCount?: number;
 }
 
-const desktopNav = [
-  { href: "/", label: km.nav.home },
-  { href: "/shop", label: km.nav.shop },
-  { href: "/cart", label: km.nav.cart },
-] as const;
-
 /**
  * Sticky header.
  *
@@ -30,6 +24,7 @@ const desktopNav = [
  * accessibility tree.
  */
 export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
+  const { t } = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [query, setQuery] = useState("");
@@ -53,8 +48,8 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder={km.header.searchPlaceholder}
-        aria-label={km.nav.search}
+        placeholder={t.header.searchPlaceholder}
+        aria-label={t.nav.search}
         className="min-h-10 w-full bg-transparent text-sm outline-none placeholder:text-ink-faint"
       />
     </div>
@@ -62,7 +57,7 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
 
   const cartButton = (
     <IconButton
-      label={km.header.cartLabel}
+      label={t.header.cartLabel}
       onClick={() => router.push("/cart")}
       className="relative"
     >
@@ -78,18 +73,24 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
     </IconButton>
   );
 
+  const desktopNav = [
+    { href: "/", label: t.nav.home },
+    { href: "/shop", label: t.nav.shop },
+    { href: "/cart", label: t.nav.cart },
+  ] as const;
+
   if (isMdUp) {
     return (
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm md:border-x md:border-line">
         <div className="mx-auto flex h-16 items-center gap-4 px-5 shell-max lg:px-8">
-          <IconButton label={km.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
+          <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
             <MenuIcon className="size-6" />
           </IconButton>
 
           <Logo size="md" />
 
           <nav
-            aria-label={km.nav.browseAll}
+            aria-label={t.nav.browseAll}
             className="ml-1 hidden items-center gap-1 lg:flex"
           >
             {desktopNav.map((item) => (
@@ -112,7 +113,7 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
               onClick={onOpenMenu}
               className="rounded-pill px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-surface-muted hover:text-ink"
             >
-              {km.nav.categories}
+              {t.nav.categories}
             </button>
           </nav>
 
@@ -129,7 +130,7 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
       <div className="flex h-14 items-center gap-1 px-3">
-        <IconButton label={km.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
+        <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
           <MenuIcon className="size-6" />
         </IconButton>
 

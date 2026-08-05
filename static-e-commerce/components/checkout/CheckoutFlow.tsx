@@ -16,26 +16,27 @@ import {
   type PaymentMethodId,
 } from "@/lib/checkout";
 import { formatUsd } from "@/lib/format";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { useMdUp } from "@/lib/use-md-up";
 import { DeliveryForm } from "./DeliveryForm";
 import { OrderSuccess } from "./OrderSuccess";
 import { PaymentMethodList } from "./PaymentMethodList";
 import { Stepper } from "./Stepper";
 
-const stepLabels = [
-  km.checkout.steps.delivery,
-  km.checkout.steps.payment,
-  km.checkout.steps.review,
-];
-
 /**
  * Three-step checkout. Entirely local: no network call is made and no order is
  * created — the final step just shows a mock reference number.
  */
 export function CheckoutFlow() {
+  const { t, locale } = useLocale();
   const { lines, itemCount, totals, clear } = useCart();
   const isMdUp = useMdUp();
+
+  const stepLabels = [
+    t.checkout.steps.delivery,
+    t.checkout.steps.payment,
+    t.checkout.steps.review,
+  ];
 
   const [step, setStep] = useState(0);
   const [delivery, setDelivery] = useState<DeliveryDetails>(emptyDelivery);
@@ -58,12 +59,12 @@ export function CheckoutFlow() {
           height={340}
           className="w-44 opacity-70"
         />
-        <h1 className="mt-5 text-lg font-bold">{km.cart.emptyTitle}</h1>
+        <h1 className="mt-5 text-lg font-bold">{t.cart.emptyTitle}</h1>
         <p className="mt-1.5 max-w-[16rem] text-sm text-ink-soft">
-          {km.cart.emptyBody}
+          {t.cart.emptyBody}
         </p>
         <ButtonLink href="/shop" className="mt-6">
-          {km.cart.continueShopping}
+          {t.cart.continueShopping}
         </ButtonLink>
       </div>
     );
@@ -83,23 +84,23 @@ export function CheckoutFlow() {
     clear();
   }
 
-  const chosenPayment = paymentMethods.find((method) => method.id === payment)!;
+  const chosenPayment = paymentMethods(locale).find((method) => method.id === payment)!;
 
   const actions = (
     <div className="flex items-center gap-2">
       {step > 0 && (
         <Button variant="outline" onClick={() => setStep(step - 1)}>
-          {km.checkout.back}
+          {t.checkout.back}
         </Button>
       )}
       {step < stepLabels.length - 1 ? (
         <Button fullWidth onClick={goNext}>
-          {km.checkout.next}
+          {t.checkout.next}
           <ArrowRightIcon className="size-4" strokeWidth={2.2} />
         </Button>
       ) : (
         <Button fullWidth onClick={placeOrder}>
-          {km.checkout.placeOrder} · {formatUsd(totals.totalCents)}
+          {t.checkout.placeOrder} · {formatUsd(totals.totalCents)}
         </Button>
       )}
     </div>
@@ -108,7 +109,7 @@ export function CheckoutFlow() {
   return (
     <div className={isMdUp ? "pb-12" : "pb-40"}>
       <div className="px-4 pt-4 md:px-6 lg:px-8">
-        <h1 className="text-lg font-bold md:text-xl">{km.checkout.title}</h1>
+        <h1 className="text-lg font-bold md:text-xl">{t.checkout.title}</h1>
       </div>
 
       <div className="px-4 pt-4 md:mx-auto md:max-w-2xl md:px-6 lg:px-8">
@@ -136,7 +137,7 @@ export function CheckoutFlow() {
           <div className="space-y-5">
             <section>
               <h2 className="text-sm font-semibold">
-                {km.checkout.review.deliverTo}
+                {t.checkout.review.deliverTo}
               </h2>
               <div className="mt-2 flex gap-2 rounded-card border border-line bg-surface p-3.5 text-sm">
                 <MapPinIcon className="size-5 shrink-0 text-brand-dark" />
@@ -154,7 +155,7 @@ export function CheckoutFlow() {
             </section>
 
             <section>
-              <h2 className="text-sm font-semibold">{km.checkout.review.payWith}</h2>
+              <h2 className="text-sm font-semibold">{t.checkout.review.payWith}</h2>
               <div className="mt-2 flex items-center gap-3 rounded-card border border-line bg-surface p-3.5">
                 <Image
                   src={chosenPayment.icon}
@@ -169,7 +170,7 @@ export function CheckoutFlow() {
 
             <section>
               <h2 className="text-sm font-semibold">
-                {km.checkout.review.items} · {km.cart.itemCount(itemCount)}
+                {t.checkout.review.items} · {t.cart.itemCount(itemCount)}
               </h2>
               <ul className="mt-2 divide-y divide-line rounded-card border border-line bg-surface px-3.5">
                 {lines.map((line) => (
@@ -186,10 +187,10 @@ export function CheckoutFlow() {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-1 text-xs font-medium">
-                        {line.product.name}
+                        {line.product.name[locale]}
                       </p>
                       <p className="text-[0.7rem] text-ink-soft">
-                        {line.variant.label} × {line.quantity}
+                        {line.variant.label[locale]} × {line.quantity}
                       </p>
                     </div>
                     <span className="shrink-0 text-sm font-semibold">

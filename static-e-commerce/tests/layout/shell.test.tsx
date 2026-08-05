@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "../helpers/render";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "@/components/layout/AppShell";
@@ -156,7 +156,7 @@ describe("category drawer", () => {
 
     for (const category of categories) {
       const link = within(dialog).getByRole("link", {
-        name: new RegExp(category.name),
+        name: new RegExp(category.name.km),
       });
       expect(link).toHaveAttribute("href", `/shop?category=${category.slug}`);
       expect(link).toHaveTextContent(

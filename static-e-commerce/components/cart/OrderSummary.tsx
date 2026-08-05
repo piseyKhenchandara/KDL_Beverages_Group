@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import type { OrderTotals } from "@/lib/promo-codes";
 
 export interface OrderSummaryProps {
@@ -10,16 +10,17 @@ export interface OrderSummaryProps {
 
 /** Subtotal, discount, delivery and total. */
 export function OrderSummary({ totals, className }: OrderSummaryProps) {
+  const { t } = useLocale();
   return (
     <dl className={cn("space-y-2 text-sm", className)}>
       <div className="flex justify-between">
-        <dt className="text-ink-soft">{km.cart.subtotal}</dt>
+        <dt className="text-ink-soft">{t.cart.subtotal}</dt>
         <dd className="font-medium">{formatUsd(totals.subtotalCents)}</dd>
       </div>
 
       {totals.discountCents > 0 && (
         <div className="flex justify-between">
-          <dt className="text-ink-soft">{km.cart.discount}</dt>
+          <dt className="text-ink-soft">{t.cart.discount}</dt>
           <dd className="font-medium text-brand-dark">
             -{formatUsd(totals.discountCents)}
           </dd>
@@ -27,10 +28,10 @@ export function OrderSummary({ totals, className }: OrderSummaryProps) {
       )}
 
       <div className="flex justify-between">
-        <dt className="text-ink-soft">{km.cart.delivery}</dt>
+        <dt className="text-ink-soft">{t.cart.delivery}</dt>
         <dd className="font-medium">
           {totals.deliveryCents === 0 ? (
-            <span className="text-brand-dark">{km.cart.free}</span>
+            <span className="text-brand-dark">{t.cart.free}</span>
           ) : (
             formatUsd(totals.deliveryCents)
           )}
@@ -38,7 +39,7 @@ export function OrderSummary({ totals, className }: OrderSummaryProps) {
       </div>
 
       <div className="flex justify-between border-t border-line pt-2 text-base">
-        <dt className="font-semibold">{km.cart.total}</dt>
+        <dt className="font-semibold">{t.cart.total}</dt>
         <dd className="font-bold text-price">{formatUsd(totals.totalCents)}</dd>
       </div>
     </dl>

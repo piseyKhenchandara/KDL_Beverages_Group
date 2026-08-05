@@ -1,3 +1,5 @@
+"use client";
+
 import { notFound } from "next/navigation";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
 import { DealOfTheMonth } from "@/components/home/DealOfTheMonth";
@@ -12,9 +14,11 @@ import {
   productBySlug,
   productsByCategory,
 } from "@/lib/data/products";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 export default function Home() {
+  const { t } = useLocale();
+
   const deal = productBySlug.get("svay-keo-romiet");
   if (!deal) notFound();
 
@@ -25,33 +29,33 @@ export default function Home() {
       <CategoryCircles />
 
       <ProductCarousel
-        title={km.sections.bestSeller}
+        title={t.sections.bestSeller}
         href="/shop"
         products={bestSellers()}
       />
 
       <PromoPanel
         tone="green"
-        title={km.promo.leafyGreensPanelTitle}
+        title={t.promo.leafyGreensPanelTitle}
         fromCents={cheapestInCategory("leafy-greens")}
         href="/shop?category=leafy-greens"
         image="/banners/herbs/herb1.png"
       />
       <ProductCarousel
-        title={km.sections.leafyGreens}
+        title={t.sections.leafyGreens}
         href="/shop?category=leafy-greens"
         products={productsByCategory("leafy-greens")}
       />
 
       <PromoPanel
         tone="meat"
-        title={km.promo.fruitsPanelTitle}
+        title={t.promo.fruitsPanelTitle}
         fromCents={cheapestInCategory("fruits")}
         href="/shop?category=fruits"
         image="/banners/fruit/banner-fruit2.png"
       />
       <ProductCarousel
-        title={km.sections.fruits}
+        title={t.sections.fruits}
         href="/shop?category=fruits"
         products={productsByCategory("fruits")}
       />

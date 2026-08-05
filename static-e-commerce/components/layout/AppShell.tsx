@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { CartProvider, useCart } from "@/lib/cart-context";
+import { LocaleProvider } from "@/lib/locale-context";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { BottomTabBar } from "./BottomTabBar";
 import { CategoryDrawer } from "./CategoryDrawer";
@@ -21,7 +22,9 @@ export interface AppShellProps {
 export function AppShell({ children }: AppShellProps) {
   return (
     <CartProvider>
-      <ShellChrome>{children}</ShellChrome>
+      <LocaleProvider>
+        <ShellChrome>{children}</ShellChrome>
+      </LocaleProvider>
     </CartProvider>
   );
 }

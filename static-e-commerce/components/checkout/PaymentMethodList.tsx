@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/cn";
-import { paymentMethods, type PaymentMethodId } from "@/lib/checkout";
-import { km } from "@/lib/i18n/km";
+import { paymentMethods } from "@/lib/checkout";
+import { useLocale } from "@/lib/locale-context";
+import type { PaymentMethodId } from "@/lib/checkout";
 
 export interface PaymentMethodListProps {
   value: PaymentMethodId;
@@ -12,14 +13,16 @@ export interface PaymentMethodListProps {
 
 /** Radio cards for the payment step. Nothing is processed. */
 export function PaymentMethodList({ value, onChange }: PaymentMethodListProps) {
+  const { t, locale } = useLocale();
+  const methods = paymentMethods(locale);
   return (
     <fieldset>
       <legend className="text-sm font-semibold">
-        {km.checkout.payment.title}
+        {t.checkout.payment.title}
       </legend>
 
       <div className="mt-3 space-y-2">
-        {paymentMethods.map((method) => {
+        {methods.map((method) => {
           const selected = method.id === value;
           return (
             <label
@@ -54,7 +57,7 @@ export function PaymentMethodList({ value, onChange }: PaymentMethodListProps) {
       </div>
 
       <p className="mt-3 text-[0.7rem] text-ink-faint">
-        {km.checkout.payment.mockNotice}
+        {t.checkout.payment.mockNotice}
       </p>
     </fieldset>
   );

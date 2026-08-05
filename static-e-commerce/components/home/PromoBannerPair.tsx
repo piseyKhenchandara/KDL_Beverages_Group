@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { promoBanners } from "@/lib/data/banners";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { useSnapIndex } from "@/lib/use-snap-index";
 
 const toneClasses = {
@@ -17,17 +17,19 @@ const toneClasses = {
  * Offer cards: swipeable rail on the phone, side-by-side from tablet up.
  */
 export function PromoBannerPair() {
+  const { t, locale } = useLocale();
+  const banners = promoBanners(locale);
   const { railRef, index, scrollToIndex } = useSnapIndex<HTMLUListElement>(
-    promoBanners.length,
+    banners.length,
   );
 
   return (
-    <section aria-label={km.promo.blackFridayLabel} className="pt-5 md:pt-7">
+    <section aria-label={t.promo.blackFridayLabel} className="pt-5 md:pt-7">
       <ul
         ref={railRef}
         className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:grid md:grid-cols-2 md:overflow-visible md:px-6 lg:px-8 md:snap-none"
       >
-        {promoBanners.map((banner) => (
+        {banners.map((banner) => (
           <li key={banner.id} className="w-full shrink-0 snap-center md:w-auto md:shrink">
             <Link
               href={banner.href}
@@ -61,7 +63,7 @@ export function PromoBannerPair() {
       </ul>
 
       <div className="mt-2.5 flex justify-center gap-1.5 md:hidden">
-        {promoBanners.map((banner, i) => (
+        {banners.map((banner, i) => (
           <button
             key={banner.id}
             type="button"

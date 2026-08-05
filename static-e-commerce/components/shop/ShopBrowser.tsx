@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { FilterIcon, SortIcon } from "@/components/ui/icons";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import {
   applyFilters,
   filtersFromParams,
@@ -27,6 +27,7 @@ import { SortSheet } from "./SortSheet";
  * this subtree into client rendering on a prerendered route.
  */
 export function ShopBrowser() {
+  const { t } = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [filterOpen, setFilterOpen] = useState(false);
@@ -50,9 +51,9 @@ export function ShopBrowser() {
       {/* top offset: mobile two-row header ≈ 6.5rem; desktop single-row ≈ 4rem */}
       <div className="sticky top-[6.5rem] z-30 bg-surface/95 pb-2 pt-3 backdrop-blur-sm md:top-16">
         <div className="flex items-center gap-2 px-4 md:px-6 lg:px-8">
-          <h1 className="flex-1 text-lg font-bold md:text-xl">{km.shop.title}</h1>
+          <h1 className="flex-1 text-lg font-bold md:text-xl">{t.shop.title}</h1>
           <p className="text-xs text-ink-soft md:text-sm">
-            {km.shop.resultCount(results.length)}
+            {t.shop.resultCount(results.length)}
           </p>
         </div>
 
@@ -65,7 +66,7 @@ export function ShopBrowser() {
             className={hasActiveFilters(filters) ? "border-brand-dark text-brand-dark" : ""}
           >
             <FilterIcon className="size-4" />
-            {km.shop.filter}
+            {t.shop.filter}
           </Button>
           <Button
             variant="outline"
@@ -74,7 +75,7 @@ export function ShopBrowser() {
             onClick={() => setSortOpen(true)}
           >
             <SortIcon className="size-4" />
-            {km.shop.sortOptions[filters.sort]}
+            {t.shop.sortOptions[filters.sort]}
           </Button>
         </div>
       </div>
@@ -86,7 +87,7 @@ export function ShopBrowser() {
       <div className="pt-2">
         {/* Gives the grid a heading so the h1 -> h3 product titles do not skip a
             level. Visually redundant, hence sr-only. */}
-        <h2 className="sr-only">{km.shop.resultsRegion}</h2>
+        <h2 className="sr-only">{t.shop.resultsRegion}</h2>
         <ProductGrid
           products={results}
           onClearFilters={

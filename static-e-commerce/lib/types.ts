@@ -1,4 +1,12 @@
-/** Domain types for the mock catalogue. Nothing here talks to a server. */
+import type { Locale, Localized } from "@/lib/i18n/locales";
+
+export type { Locale } from "@/lib/i18n/locales";
+
+/** Domain types for the mock catalogue. Nothing here talks to a server.
+ *
+ *  Catalogue-facing text (product names, descriptions, category names, province
+ *  labels) is held per-locale via `Localized<T> = { km: T, en: T }`. UI chrome
+ *  lives in lib/i18n and is not duplicated here. */
 
 export type CategorySlug =
   | "leafy-greens"
@@ -9,8 +17,8 @@ export type CategorySlug =
 
 export interface Category {
   slug: CategorySlug;
-  /** Khmer display name. */
-  name: string;
+  /** Localized display name. */
+  name: Localized;
   /** Path to the local image used for the circle icon. */
   icon: string;
   /** Accent token name used for the circle background. */
@@ -20,8 +28,8 @@ export interface Category {
 /** A selectable unit/size for a product, e.g. 500g vs 1kg. */
 export interface ProductVariant {
   id: string;
-  /** Khmer label, e.g. "១ គីឡូក្រាម". */
-  label: string;
+  /** Localized label, e.g. "1 kg". */
+  label: Localized;
   /** Absolute price in cents for this variant. */
   priceCents: number;
   /** Optional pre-discount price in cents. */
@@ -31,11 +39,11 @@ export interface ProductVariant {
 export interface Product {
   id: string;
   slug: string;
-  /** Khmer product name. */
-  name: string;
+  /** Localized product name. */
+  name: Localized;
   category: CategorySlug;
-  /** Khmer unit label shown under the title, e.g. "គីឡូក្រាម". */
-  unit: string;
+  /** Localized unit label shown under the title, e.g. "kg". */
+  unit: Localized<string>;
   priceCents: number;
   /** Present only when the product is discounted. */
   originalPriceCents?: number;
@@ -47,20 +55,20 @@ export interface Product {
   popularity: number;
   /** Newer products sort first under the "newest" sort. */
   addedAt: string;
-  /** Local image paths; first entry is the card image. */
+  /** Local image paths; first entry is the card image (shared across locales). */
   images: string[];
-  /** Khmer marketing description. */
-  description: string;
-  /** Khmer nutrition facts, label/value pairs. */
-  nutrition: { label: string; value: string }[];
+  /** Localized marketing description. */
+  description: Localized;
+  /** Localized nutrition facts, label/value pairs. */
+  nutrition: { label: Localized<string>; value: Localized<string> }[];
   variants: ProductVariant[];
 }
 
 export interface Banner {
   id: string;
-  /** Khmer eyebrow label. */
+  /** Localized eyebrow label (resolved at fetch time). */
   label: string;
-  /** Khmer headline. */
+  /** Localized headline (resolved at fetch time). */
   title: string;
   cta: string;
   href: string;
@@ -75,3 +83,8 @@ export interface CartLine {
 }
 
 export type SortKey = "popular" | "priceAsc" | "priceDesc" | "newest" | "rating";
+
+/** Convenience: pick the active locale out of a Localized value. */
+export function loc<T>(value: Localized<T>, locale: Locale): T {
+  return value[locale];
+}

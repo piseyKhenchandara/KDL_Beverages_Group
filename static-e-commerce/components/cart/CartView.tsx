@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { useMdUp } from "@/lib/use-md-up";
 import { CartLineRow } from "./CartLineRow";
 import { OrderSummary } from "./OrderSummary";
@@ -12,6 +12,7 @@ import { PromoCodeInput } from "./PromoCodeInput";
 
 /** Cart screen. Reads and mutates the in-memory mock cart. */
 export function CartView() {
+  const { t } = useLocale();
   const { lines, itemCount, totals, promo, setPromo, setQuantity, remove } =
     useCart();
   const isMdUp = useMdUp();
@@ -26,12 +27,12 @@ export function CartView() {
           height={340}
           className="w-44 opacity-70"
         />
-        <h1 className="mt-5 text-lg font-bold">{km.cart.emptyTitle}</h1>
+        <h1 className="mt-5 text-lg font-bold">{t.cart.emptyTitle}</h1>
         <p className="mt-1.5 max-w-[16rem] text-sm text-ink-soft">
-          {km.cart.emptyBody}
+          {t.cart.emptyBody}
         </p>
         <ButtonLink href="/shop" className="mt-6">
-          {km.cart.continueShopping}
+          {t.cart.continueShopping}
         </ButtonLink>
       </div>
     );
@@ -39,7 +40,7 @@ export function CartView() {
 
   const checkoutCta = (
     <ButtonLink href="/checkout" fullWidth>
-      {km.cart.checkout}
+      {t.cart.checkout}
       <ArrowRightIcon className="size-4" strokeWidth={2.2} />
     </ButtonLink>
   );
@@ -48,20 +49,20 @@ export function CartView() {
     // Bottom padding clears the sticky checkout bar plus the tab bar on phone.
     <div className={isMdUp ? "pb-10" : "pb-44"}>
       <div className="flex items-baseline justify-between gap-3 px-4 pt-4 md:px-6 lg:px-8">
-        <h1 className="text-lg font-bold md:text-xl">{km.cart.title}</h1>
+        <h1 className="text-lg font-bold md:text-xl">{t.cart.title}</h1>
         <p className="text-xs text-ink-soft md:text-sm">
-          {km.cart.itemCount(itemCount)}
+          {t.cart.itemCount(itemCount)}
         </p>
       </div>
 
       <p className="mt-1 px-4 text-[0.7rem] text-ink-faint md:px-6 lg:px-8">
-        {km.cart.mockNotice}
+        {t.cart.mockNotice}
       </p>
 
       <div className="md:mt-4 md:grid md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-6 md:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8">
         <div>
           {/* Heading so the h1 -> h3 line titles do not skip a level. */}
-          <h2 className="sr-only">{km.cart.linesRegion}</h2>
+          <h2 className="sr-only">{t.cart.linesRegion}</h2>
           <ul className="mt-2 px-4 md:mt-0 md:px-0">
             {lines.map((line) => (
               <CartLineRow

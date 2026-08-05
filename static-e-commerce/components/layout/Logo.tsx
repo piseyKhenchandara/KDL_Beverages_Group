@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 export interface LogoProps {
   className?: string;
@@ -10,11 +10,13 @@ export interface LogoProps {
 }
 
 export function Logo({ className, size = "sm" }: LogoProps) {
+  const { t } = useLocale();
+
   return (
     <Link
       href="/"
       className={cn("inline-flex items-center gap-1.5", className)}
-      aria-label={km.brand.name}
+      aria-label={t.brand.name}
     >
       <Image
         src="/placeholders/logo-basket.svg"
@@ -29,7 +31,7 @@ export function Logo({ className, size = "sm" }: LogoProps) {
           size === "sm" ? "text-lg" : "text-xl",
         )}
       >
-        {km.brand.short}
+        {t.brand.short}
       </span>
     </Link>
   );

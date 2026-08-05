@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { useExitAnimation, useModalBehaviour } from "@/lib/use-overlay";
 import { IconButton } from "./Button";
 import { CloseIcon } from "./icons";
@@ -31,6 +31,7 @@ export function BottomSheet({
   footer,
   className,
 }: BottomSheetProps) {
+  const { t } = useLocale();
   const { mounted, closing } = useExitAnimation(open);
   const panelRef = useModalBehaviour<HTMLDivElement>(open && mounted, onClose);
   const titleId = useId();
@@ -74,7 +75,7 @@ export function BottomSheet({
             {title}
           </h2>
           <IconButton
-            label={km.nav.close}
+            label={t.nav.close}
             onClick={onClose}
             className="-mr-2 size-10"
           >

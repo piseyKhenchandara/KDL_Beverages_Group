@@ -6,7 +6,7 @@ import { Rating } from "@/components/ui/Rating";
 import { categoryName } from "@/lib/data/categories";
 import { cn } from "@/lib/cn";
 import { discountPercent } from "@/lib/format";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import type { Product } from "@/lib/types";
 import { QuickAddButton } from "./QuickAddButton";
 
@@ -22,6 +22,7 @@ export interface ProductCardProps {
  * button nested inside an anchor is invalid and breaks keyboard use.
  */
 export function ProductCard({ product, className }: ProductCardProps) {
+  const { t, locale } = useLocale();
   const percentOff = discountPercent(product.priceCents, product.originalPriceCents);
 
   return (
@@ -35,7 +36,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <div className="relative overflow-hidden rounded-lg bg-surface-muted">
           <Image
             src={product.images[0]}
-            alt={product.name}
+            alt={product.name[locale]}
             width={200}
             height={200}
             className={cn(
@@ -46,23 +47,23 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
           <div className="absolute left-1.5 top-1.5 flex flex-col items-start gap-1">
             {percentOff !== null && <Badge tone="sale">-{percentOff}%</Badge>}
-            {product.isNew && <Badge>{km.product.newBadge}</Badge>}
+            {product.isNew && <Badge>{t.product.newBadge}</Badge>}
           </div>
 
           {!product.inStock && (
             <span className="absolute inset-x-1.5 bottom-1.5 rounded-md bg-ink/80 py-1 text-center text-[0.7rem] font-semibold text-white">
-              {km.product.outOfStock}
+              {t.product.outOfStock}
             </span>
           )}
         </div>
 
         <p className="mt-2 text-[0.65rem] font-medium text-ink-faint">
-          {categoryName(product.category)}
+          {categoryName(product.category, locale)}
         </p>
         {/* min-h reserves two lines on every card so the price rows line up and
             short titles do not leave a large gap. */}
         <h3 className="mt-0.5 line-clamp-2 min-h-[2.7em] text-[0.8rem] font-semibold leading-snug">
-          {product.name}
+          {product.name[locale]}
         </h3>
         <div className="mt-1">
           <Rating value={product.rating} />

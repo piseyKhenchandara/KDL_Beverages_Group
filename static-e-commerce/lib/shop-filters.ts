@@ -135,7 +135,13 @@ export function applyFilters(filters: ShopFilters): Product[] {
     if (filters.onSaleOnly && product.originalPriceCents === undefined) {
       return false;
     }
-    if (query && !product.name.toLowerCase().includes(query)) return false;
+    if (
+      query &&
+      !product.name.km.toLowerCase().includes(query) &&
+      !product.name.en.toLowerCase().includes(query)
+    ) {
+      return false;
+    }
     return true;
   });
 

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "../helpers/render";
 import { describe, expect, it } from "vitest";
 import { DealOfTheMonth } from "@/components/home/DealOfTheMonth";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
@@ -7,17 +7,16 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { bestSellers, productBySlug, productsByCategory } from "@/lib/data/products";
 import { formatUsd } from "@/lib/format";
 import { km } from "@/lib/i18n/km";
-import { renderWithCart } from "../helpers/render";
 
 describe("ProductCarousel", () => {
   it("renders one card per product", () => {
     const items = bestSellers();
-    renderWithCart(<ProductCarousel title={km.sections.bestSeller} products={items} />);
+    render(<ProductCarousel title={km.sections.bestSeller} products={items} />);
     expect(screen.getAllByRole("listitem")).toHaveLength(items.length);
   });
 
   it("renders a heading and an optional view-all link", () => {
-    renderWithCart(
+    render(
       <ProductCarousel
         title={km.sections.leafyGreens}
         href="/shop?category=leafy-greens"
@@ -35,7 +34,7 @@ describe("ProductCarousel", () => {
   });
 
   it("renders nothing when there are no products", () => {
-    const { container } = renderWithCart(
+    const { container } = render(
       <ProductCarousel title="empty" products={[]} />,
     );
     expect(container).toBeEmptyDOMElement();
@@ -72,7 +71,7 @@ describe("DealOfTheMonth", () => {
   it("renders the featured product", () => {
     render(<DealOfTheMonth product={product} />);
     expect(
-      screen.getByRole("heading", { name: product.name }),
+      screen.getByRole("heading", { name: product.name.km }),
     ).toBeInTheDocument();
     expect(screen.getByText(formatUsd(product.priceCents))).toBeInTheDocument();
   });

@@ -1,29 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PhoneIcon } from "@/components/ui/icons";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { Logo } from "./Logo";
-
-const columns = [
-  {
-    heading: km.footer.company,
-    links: [
-      { label: km.footer.links.aboutUs, href: "/" },
-      { label: km.footer.links.stores, href: "/shop" },
-      { label: km.footer.links.blog, href: "/" },
-      { label: km.footer.links.contact, href: "/" },
-    ],
-  },
-  {
-    heading: km.footer.help,
-    links: [
-      { label: km.footer.links.shipping, href: "/checkout" },
-      { label: km.footer.links.returns, href: "/" },
-      { label: km.footer.links.faq, href: "/" },
-      { label: km.footer.links.privacy, href: "/" },
-    ],
-  },
-];
 
 const paymentIcons = [
   { src: "/placeholders/pay-aba.svg", label: "ABA" },
@@ -34,17 +13,40 @@ const paymentIcons = [
 ];
 
 export function SiteFooter() {
+  const { t } = useLocale();
+
+  const columns = [
+    {
+      heading: t.footer.company,
+      links: [
+        { label: t.footer.links.aboutUs, href: "/" },
+        { label: t.footer.links.stores, href: "/shop" },
+        { label: t.footer.links.blog, href: "/" },
+        { label: t.footer.links.contact, href: "/" },
+      ],
+    },
+    {
+      heading: t.footer.help,
+      links: [
+        { label: t.footer.links.shipping, href: "/checkout" },
+        { label: t.footer.links.returns, href: "/" },
+        { label: t.footer.links.faq, href: "/" },
+        { label: t.footer.links.privacy, href: "/" },
+      ],
+    },
+  ];
+
   return (
     <footer className="mt-10 border-t border-line bg-surface-muted px-4 py-7 md:mt-14 md:px-6 md:py-10 lg:px-8">
       <div className="md:grid md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 lg:gap-14">
         <div>
           <Logo />
           <p className="mt-2.5 max-w-[18rem] text-xs leading-relaxed text-ink-soft md:max-w-sm md:text-sm">
-            {km.footer.aboutBody}
+            {t.footer.aboutBody}
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark">
             <PhoneIcon className="size-4" />
-            {km.header.phone}
+            {t.header.phone}
           </p>
         </div>
 
@@ -73,7 +75,7 @@ export function SiteFooter() {
 
       <div className="mt-6 md:mt-10">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
-          {km.footer.payments}
+          {t.footer.payments}
         </h2>
         <ul className="mt-2 flex flex-wrap gap-1.5">
           {paymentIcons.map((icon) => (
@@ -91,7 +93,7 @@ export function SiteFooter() {
       </div>
 
       <p className="mt-6 border-t border-line pt-4 text-[0.7rem] text-ink-faint">
-        {km.footer.copyright}
+        {t.footer.copyright}
       </p>
     </footer>
   );

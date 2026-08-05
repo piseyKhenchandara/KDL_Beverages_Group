@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kantumruy_Pro } from "next/font/google";
 import { AppShell } from "@/components/layout/AppShell";
-import { km } from "@/lib/i18n/km";
 import "./globals.css";
 
 /**
@@ -17,10 +16,10 @@ const khmer = Kantumruy_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: `${km.brand.name} — ${km.brand.tagline}`,
-    template: `%s | ${km.brand.name}`,
+    default: "Fresh Grocery — The freshest organic produce",
+    template: "%s | Fresh Grocery",
   },
-  description: km.footer.aboutBody,
+  description: "A Khmer-language UI demo storefront showcasing organic grocery design.",
 };
 
 // `viewport` is a separate export from `metadata` and is server-only.

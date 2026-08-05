@@ -1,6 +1,6 @@
 import { CheckIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 export interface StepperProps {
   /** 0-based index of the active step. */
@@ -10,12 +10,13 @@ export interface StepperProps {
 
 /** Progress indicator for the checkout steps. */
 export function Stepper({ current, labels }: StepperProps) {
+  const { t } = useLocale();
   return (
     <div>
       {/* Announces progress to screen readers. `status` rather than `alert`:
           advancing a step is informational, not an error. */}
       <p className="sr-only" role="status">
-        {km.checkout.stepOf(current + 1, labels.length)}
+        {t.checkout.stepOf(current + 1, labels.length)}
       </p>
       <ol className="flex items-center gap-1.5">
         {labels.map((label, index) => {

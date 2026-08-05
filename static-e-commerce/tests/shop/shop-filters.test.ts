@@ -143,7 +143,7 @@ describe("applyFilters", () => {
   it("matches the search query against the Khmer name", () => {
     const result = applyFilters({ ...emptyFilters, query: "ស្វាយ" });
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every((p) => p.name.includes("ស្វាយ"))).toBe(true);
+    expect(result.every((p) => p.name.km.includes("ស្វាយ"))).toBe(true);
   });
 
   it("returns nothing when filters cannot all be satisfied", () => {

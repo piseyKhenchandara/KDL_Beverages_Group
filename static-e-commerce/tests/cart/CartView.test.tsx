@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, within } from "../helpers/render";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { CartView } from "@/components/cart/CartView";

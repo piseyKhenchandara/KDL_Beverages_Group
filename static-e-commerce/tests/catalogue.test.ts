@@ -96,12 +96,12 @@ describe("product invariants", () => {
   it("names, units and descriptions are written in Khmer script", () => {
     const khmerScript = /[\u1780-\u17FF]/;
     for (const product of products) {
-      expect(product.name).toMatch(khmerScript);
-      expect(product.unit).toMatch(khmerScript);
-      expect(product.description).toMatch(khmerScript);
+      expect(product.name.km).toMatch(khmerScript);
+      expect(product.unit.km).toMatch(khmerScript);
+      expect(product.description.km).toMatch(khmerScript);
     }
     for (const category of categories) {
-      expect(category.name).toMatch(khmerScript);
+      expect(category.name.km).toMatch(khmerScript);
     }
   });
 
@@ -135,7 +135,7 @@ describe("referenced artwork exists on disk", () => {
   });
 
   it("banner images resolve", () => {
-    for (const banner of promoBanners) {
+    for (const banner of promoBanners("km")) {
       expect(assetExists(banner.image), banner.image).toBe(true);
     }
   });

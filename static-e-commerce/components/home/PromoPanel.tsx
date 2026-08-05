@@ -1,9 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 export interface PromoPanelProps {
   title: string;
@@ -32,6 +34,7 @@ export function PromoPanel({
   image,
   tone,
 }: PromoPanelProps) {
+  const { t } = useLocale();
   return (
     <section className="px-4 pt-7 md:px-6 md:pt-9 lg:px-8">
       <div
@@ -46,14 +49,14 @@ export function PromoPanel({
           </h2>
 
           <p className="mt-2.5 text-sm text-white/85 md:text-base">
-            {km.promo.startingFrom}{" "}
+            {t.promo.startingFrom}{" "}
             <span className="text-lg font-bold text-white md:text-xl">
               {formatUsd(fromCents)}
             </span>
           </p>
 
           <ButtonLink href={href} variant="white" size="sm" className="mt-3.5">
-            {km.promo.shopNow}
+            {t.promo.shopNow}
             <ArrowRightIcon className="size-4" strokeWidth={2.2} />
           </ButtonLink>
         </div>

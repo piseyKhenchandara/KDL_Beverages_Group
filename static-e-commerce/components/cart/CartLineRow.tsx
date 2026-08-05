@@ -7,7 +7,7 @@ import { PriceTag } from "@/components/ui/PriceTag";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { TrashIcon } from "@/components/ui/icons";
 import type { CartLineDetail } from "@/lib/cart-context";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 export interface CartLineRowProps {
   line: CartLineDetail;
@@ -21,6 +21,7 @@ export function CartLineRow({
   onQuantityChange,
   onRemove,
 }: CartLineRowProps) {
+  const { t, locale } = useLocale();
   const { product, variant, quantity } = line;
 
   return (
@@ -31,7 +32,7 @@ export function CartLineRow({
       >
         <Image
           src={product.images[0]}
-          alt={product.name}
+          alt={product.name[locale]}
           width={72}
           height={72}
           className="size-[72px] object-contain p-1.5"
@@ -42,11 +43,11 @@ export function CartLineRow({
         <div className="flex items-start gap-2">
           <Link href={`/product/${product.slug}`} className="min-w-0 flex-1">
             <h3 className="line-clamp-2 text-sm font-semibold leading-snug">
-              {product.name}
+              {product.name[locale]}
             </h3>
           </Link>
           <IconButton
-            label={km.cart.removeLine(product.name)}
+            label={t.cart.removeLine(product.name[locale])}
             tone="plain"
             onClick={onRemove}
             className="-mr-2 -mt-2 size-9 text-ink-faint hover:text-price"
@@ -55,7 +56,7 @@ export function CartLineRow({
           </IconButton>
         </div>
 
-        <p className="mt-0.5 text-xs text-ink-soft">{variant.label}</p>
+        <p className="mt-0.5 text-xs text-ink-soft">{variant.label[locale]}</p>
 
         <div className="mt-2 flex items-center justify-between gap-2">
           <QuantityStepper

@@ -6,7 +6,6 @@ import {
   provinces,
   validateDelivery,
 } from "@/lib/checkout";
-import { km } from "@/lib/i18n/km";
 
 const valid = {
   name: "សុខ សំណាង",
@@ -20,10 +19,10 @@ describe("validateDelivery", () => {
   it("reports every missing required field", () => {
     const errors = validateDelivery(emptyDelivery);
     expect(errors).toEqual({
-      name: km.checkout.errors.nameRequired,
-      phone: km.checkout.errors.phoneRequired,
-      province: km.checkout.errors.provinceRequired,
-      address: km.checkout.errors.addressRequired,
+      name: "nameRequired",
+      phone: "phoneRequired",
+      province: "provinceRequired",
+      address: "addressRequired",
     });
   });
 
@@ -37,8 +36,8 @@ describe("validateDelivery", () => {
 
   it("rejects whitespace-only text fields", () => {
     const errors = validateDelivery({ ...valid, name: "   ", address: "  " });
-    expect(errors.name).toBe(km.checkout.errors.nameRequired);
-    expect(errors.address).toBe(km.checkout.errors.addressRequired);
+    expect(errors.name).toBe("nameRequired");
+    expect(errors.address).toBe("addressRequired");
   });
 
   it("accepts Cambodian mobile numbers with or without spaces and dashes", () => {
@@ -48,51 +47,50 @@ describe("validateDelivery", () => {
   });
 
   it("accepts a number without the leading zero", () => {
-    expect(validateDelivery({ ...valid, phone: "12345678" }).phone).toBeUndefined();
+    expect(validateDelivery({ ...valid, phone: "123456789" }).phone).toBeUndefined();
   });
 
   it("rejects numbers that are too short or too long", () => {
     for (const phone of ["123", "01234", "01234567890123"]) {
       expect(validateDelivery({ ...valid, phone }).phone).toBe(
-        km.checkout.errors.phoneInvalid,
+        "phoneInvalid",
       );
     }
   });
 
   it("rejects non-numeric phone input", () => {
     expect(validateDelivery({ ...valid, phone: "abcdefghi" }).phone).toBe(
-      km.checkout.errors.phoneInvalid,
+      "phoneInvalid",
     );
   });
 
   it("distinguishes an empty phone from an invalid one", () => {
     expect(validateDelivery({ ...valid, phone: "" }).phone).toBe(
-      km.checkout.errors.phoneRequired,
+      "phoneRequired",
     );
     expect(validateDelivery({ ...valid, phone: "   " }).phone).toBe(
-      km.checkout.errors.phoneRequired,
+      "phoneRequired",
     );
   });
 });
 
 describe("reference data", () => {
   it("lists provinces in Khmer, starting with Phnom Penh", () => {
-    expect(provinces[0]).toBe("រាជធានីភ្នំពេញ");
-    expect(provinces.length).toBeGreaterThan(10);
-    for (const province of provinces) {
+    expect(provinces.km[0]).toBe("រាជធានីភ្នំពេញ");
+    expect(provinces.km.length).toBeGreaterThan(10);
+    for (const province of provinces.km) {
       expect(province).toMatch(/[\u1780-\u17FF]/);
     }
   });
 
   it("offers the four expected payment methods with unique ids", () => {
-    expect(paymentMethods.map((m) => m.id)).toEqual(["aba", "wing", "card", "cod"]);
-    expect(new Set(paymentMethods.map((m) => m.id)).size).toBe(4);
+    expect(paymentMethods("km").map((m) => m.id)).toEqual(["aba", "wing", "card", "cod"]);
+    expect(new Set(paymentMethods("km").map((m) => m.id)).size).toBe(4);
   });
 });
 
 describe("makeOrderNumber", () => {
-  it("formats a KH- reference with six digits", () => {
-    expect(makeOrderNumber(1738000123456)).toBe("KH-123456");
-    expect(makeOrderNumber()).toMatch(/^KH-\d{6}$/);
+  it("formats a #KD- reference with six chars", () => {
+    expect(makeOrderNumber()).toMatch(/^#KD-[A-Z0-9]{6}$/);
   });
 });

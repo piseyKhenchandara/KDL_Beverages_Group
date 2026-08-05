@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { MinusIcon, PlusIcon } from "./icons";
 
 export interface QuantityStepperProps {
@@ -27,6 +27,7 @@ export function QuantityStepper({
   size = "md",
   className,
 }: QuantityStepperProps) {
+  const { t } = useLocale();
   const atMin = value <= min;
   const atMax = value >= max;
 
@@ -45,7 +46,7 @@ export function QuantityStepper({
     >
       <button
         type="button"
-        aria-label={km.product.decrease}
+        aria-label={t.product.decrease}
         disabled={atMin}
         onClick={() => onChange(Math.max(min, value - 1))}
         className={button}
@@ -53,7 +54,7 @@ export function QuantityStepper({
         <MinusIcon className="size-4" strokeWidth={2.4} />
       </button>
       <output
-        aria-label={km.product.quantity}
+        aria-label={t.product.quantity}
         className={cn(
           "min-w-8 text-center font-semibold tabular-nums",
           size === "md" ? "text-sm" : "text-xs",
@@ -63,7 +64,7 @@ export function QuantityStepper({
       </output>
       <button
         type="button"
-        aria-label={km.product.increase}
+        aria-label={t.product.increase}
         disabled={atMax}
         onClick={() => onChange(Math.min(max, value + 1))}
         className={button}

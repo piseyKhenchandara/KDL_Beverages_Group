@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, within } from "../helpers/render";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { CheckoutFlow } from "@/components/checkout/CheckoutFlow";
@@ -189,7 +189,7 @@ describe("step 3 — review and order", () => {
     expect(
       screen.getByRole("heading", { name: km.checkout.success.title }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/^KH-\d{6}$/)).toBeInTheDocument();
+    expect(screen.getByText(/^#KD-[A-Z0-9]{6}$/)).toBeInTheDocument();
     expect(screen.getByText(km.checkout.success.mockNotice)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: km.checkout.success.backHome }),

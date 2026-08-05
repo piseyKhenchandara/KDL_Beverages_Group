@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ShopBrowser } from "@/components/shop/ShopBrowser";
 import { ProductCardSkeleton } from "@/components/ui/Skeleton";
-import { km } from "@/lib/i18n/km";
 
-export const metadata: Metadata = { title: km.shop.title };
+export const metadata = { title: "ហាងទំនិញ" };
 
 /** Placeholder shown while the search-param-driven browser hydrates. */
 function ShopSkeleton() {

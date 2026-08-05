@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { CheckIcon, TagIcon } from "@/components/ui/icons";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 import { findPromoCode, type PromoCode } from "@/lib/promo-codes";
 
 export interface PromoCodeInputProps {
@@ -13,6 +13,7 @@ export interface PromoCodeInputProps {
 
 /** Discount-code entry. Accepts one mock code; anything else shows an error. */
 export function PromoCodeInput({ applied, onApply }: PromoCodeInputProps) {
+  const { t } = useLocale();
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
 
@@ -35,14 +36,14 @@ export function PromoCodeInput({ applied, onApply }: PromoCodeInputProps) {
           <CheckIcon className="size-4" strokeWidth={2.6} />
         </span>
         <p className="text-sm font-medium text-brand-deep">
-          {km.cart.promoApplied(applied.code)}
+          {t.cart.promoApplied(applied.code)}
         </p>
         <button
           type="button"
           onClick={() => onApply(null)}
           className="ml-auto text-xs font-semibold text-brand-deep underline"
         >
-          {km.cart.promoRemove}
+          {t.cart.promoRemove}
         </button>
       </div>
     );
@@ -58,18 +59,18 @@ export function PromoCodeInput({ applied, onApply }: PromoCodeInputProps) {
             setValue(event.target.value);
             setError(false);
           }}
-          placeholder={km.cart.promoPlaceholder}
-          aria-label={km.cart.promoPlaceholder}
+          placeholder={t.cart.promoPlaceholder}
+          aria-label={t.cart.promoPlaceholder}
           aria-invalid={error}
           className="min-h-11 w-full bg-transparent text-sm uppercase outline-none placeholder:normal-case placeholder:text-ink-faint"
         />
         <Button type="submit" variant="ghost" size="sm" className="shrink-0 px-2">
-          {km.cart.promoApply}
+          {t.cart.promoApply}
         </Button>
       </div>
       {error && (
         <p role="alert" className="mt-1.5 text-xs text-price">
-          {km.cart.promoInvalid}
+          {t.cart.promoInvalid}
         </p>
       )}
     </form>

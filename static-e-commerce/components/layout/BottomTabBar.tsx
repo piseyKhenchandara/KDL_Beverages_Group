@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { CartIcon, GridIcon, HomeIcon, StoreIcon } from "@/components/ui/icons";
 import type { IconProps } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 export interface BottomTabBarProps {
   onOpenMenu: () => void;
@@ -29,19 +29,20 @@ interface Tab {
  * this UI build, and a tab that goes nowhere reads worse than four that work.
  */
 export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
+  const { t } = useLocale();
   const pathname = usePathname();
 
   const tabs: Tab[] = [
-    { label: km.nav.home, Icon: HomeIcon, href: "/" },
-    { label: km.nav.categories, Icon: GridIcon, action: "menu" },
+    { label: t.nav.home, Icon: HomeIcon, href: "/" },
+    { label: t.nav.categories, Icon: GridIcon, action: "menu" },
     {
-      label: km.nav.shop,
+      label: t.nav.shop,
       Icon: StoreIcon,
       href: "/shop",
       alsoActiveFor: ["/product"],
     },
     {
-      label: km.nav.cart,
+      label: t.nav.cart,
       Icon: CartIcon,
       href: "/cart",
       alsoActiveFor: ["/checkout"],
@@ -58,7 +59,7 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
 
   return (
     <nav
-      aria-label={km.nav.menu}
+      aria-label={t.nav.menu}
       className="fixed bottom-0 left-1/2 z-40 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 shadow-bar backdrop-blur-sm pb-safe md:hidden"
     >
       <ul className="flex">

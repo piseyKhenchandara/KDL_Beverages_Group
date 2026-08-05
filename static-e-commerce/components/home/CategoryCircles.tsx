@@ -1,10 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { categories } from "@/lib/data/categories";
 import { categoryToneBg } from "@/lib/category-tone";
 import { cn } from "@/lib/cn";
-import { km } from "@/lib/i18n/km";
+import { useLocale } from "@/lib/locale-context";
 
 /**
  * Category shortcuts.
@@ -13,10 +15,11 @@ import { km } from "@/lib/i18n/km";
  * every category is visible without scrolling.
  */
 export function CategoryCircles() {
+  const { t, locale } = useLocale();
   return (
     <section className="pt-7 md:pt-9">
       <SectionHeader
-        title={km.sections.shopByCategory}
+        title={t.sections.shopByCategory}
         href="/shop"
         className="px-4 md:px-6 lg:px-8"
       />
@@ -43,7 +46,7 @@ export function CategoryCircles() {
                 />
               </span>
               <span className="text-center text-xs font-medium leading-tight md:text-sm">
-                {category.name}
+                {category.name[locale]}
               </span>
             </Link>
           </li>

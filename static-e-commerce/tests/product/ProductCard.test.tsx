@@ -25,8 +25,8 @@ describe("ProductCard", () => {
 
   it("shows the name, category and price", () => {
     renderWithCart(<ProductCard product={plain} />);
-    expect(screen.getByRole("heading", { name: plain.name })).toBeInTheDocument();
-    expect(screen.getByText(categoryName(plain.category))).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: plain.name.km })).toBeInTheDocument();
+    expect(screen.getByText(categoryName(plain.category, "km"))).toBeInTheDocument();
     expect(screen.getByText(formatUsd(plain.priceCents))).toBeInTheDocument();
   });
 
@@ -66,7 +66,7 @@ describe("ProductCard", () => {
     renderWithCart(<ProductCard product={plain} />);
     expect(
       screen.getByRole("button", {
-        name: `${km.product.addToCart}: ${plain.name}`,
+        name: `${km.product.addToCart}: ${plain.name.km}`,
       }),
     ).toBeInTheDocument();
   });
@@ -91,7 +91,7 @@ describe("ProductCard", () => {
     const before = Number(screen.getByLabelText("count").textContent);
     await user.click(
       screen.getByRole("button", {
-        name: `${km.product.addToCart}: ${plain.name}`,
+        name: `${km.product.addToCart}: ${plain.name.km}`,
       }),
     );
 

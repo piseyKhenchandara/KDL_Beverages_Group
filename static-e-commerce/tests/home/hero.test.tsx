@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "../helpers/render";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
@@ -81,21 +81,23 @@ describe("HeroBanner", () => {
 });
 
 describe("PromoBannerPair", () => {
+  const banners = promoBanners("km");
+
   it("renders every banner with its label, title and call to action", () => {
     render(<PromoBannerPair />);
 
-    for (const banner of promoBanners) {
+    for (const banner of banners) {
       expect(screen.getByText(banner.title)).toBeInTheDocument();
     }
     expect(screen.getAllByText(km.promo.shopNow)).toHaveLength(
-      promoBanners.length,
+      banners.length,
     );
   });
 
   it("links each banner to its destination", () => {
     render(<PromoBannerPair />);
 
-    for (const banner of promoBanners) {
+    for (const banner of banners) {
       const link = screen.getByRole("link", { name: new RegExp(banner.title) });
       expect(link).toHaveAttribute("href", banner.href);
     }
@@ -106,9 +108,9 @@ describe("PromoBannerPair", () => {
 
     const dots = screen
       .getAllByRole("button")
-      .filter((b) => promoBanners.some((banner) => banner.title === b.getAttribute("aria-label")));
+      .filter((b) => banners.some((banner) => banner.title === b.getAttribute("aria-label")));
 
-    expect(dots).toHaveLength(promoBanners.length);
+    expect(dots).toHaveLength(banners.length);
     expect(dots[0]).toHaveAttribute("aria-current", "true");
     expect(dots[1]).not.toHaveAttribute("aria-current");
   });
@@ -130,7 +132,7 @@ describe("CategoryCircles", () => {
 
     for (const category of categories) {
       expect(
-        within(list).getByRole("link", { name: category.name }),
+        within(list).getByRole("link", { name: category.name.km }),
       ).toHaveAttribute("href", `/shop?category=${category.slug}`);
     }
   });

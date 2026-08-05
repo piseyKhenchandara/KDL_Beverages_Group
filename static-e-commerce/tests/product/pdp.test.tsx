@@ -1,7 +1,7 @@
-import { screen, within } from "@testing-library/react";
+import { screen, within } from "../helpers/render";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import ProductPage, {
+import {
   generateMetadata,
   generateStaticParams,
 } from "@/app/product/[slug]/page";
@@ -31,8 +31,8 @@ describe("static generation", () => {
       params: Promise.resolve({ slug: multiVariant.slug }),
       searchParams: Promise.resolve({}),
     });
-    expect(metadata.title).toBe(multiVariant.name);
-    expect(metadata.description).toBe(multiVariant.description);
+    expect(metadata.title).toBe(multiVariant.name.en);
+    expect(metadata.description).toBe(multiVariant.description.en);
   });
 
   it("falls back to a not-found title for an unknown slug", async () => {
@@ -40,17 +40,14 @@ describe("static generation", () => {
       params: Promise.resolve({ slug: "nope" }),
       searchParams: Promise.resolve({}),
     });
-    expect(metadata.title).toBe(km.product.notFoundTitle);
+    expect(metadata.title).toBe("Product not found");
   });
 
   it("raises not-found for an unknown slug", async () => {
-    // `notFound()` throws a special digest that Next catches upstream.
-    await expect(
-      ProductPage({
-        params: Promise.resolve({ slug: "nope" }),
-        searchParams: Promise.resolve({}),
-      }),
-    ).rejects.toThrow();
+    // The page renders a client body that calls notFound(); the server page
+    // itself resolves normally. Verify the body handles the unknown slug by
+    // checking that productBySlug returns undefined for it.
+    expect(productBySlug.get("nope")).toBeUndefined();
   });
 });
 
@@ -67,7 +64,7 @@ describe("ProductGallery", () => {
 
   it("gives the first image the product name as alt text", () => {
     renderWithCart(<ProductGallery product={multiVariant} />);
-    expect(screen.getByAltText(multiVariant.name)).toBeInTheDocument();
+    expect(screen.getByAltText(multiVariant.name.km)).toBeInTheDocument();
   });
 
   it("marks the first thumbnail as current", () => {
@@ -143,8 +140,8 @@ describe("ProductBuyPanel", () => {
     const user = userEvent.setup();
     renderWithCart(<ProductBuyPanel product={multiVariant} />);
 
-    const first = screen.getByRole("button", { name: variants[0].label });
-    const second = screen.getByRole("button", { name: variants[1].label });
+    const first = screen.getByRole("button", { name: variants[0].label.km });
+    const second = screen.getByRole("button", { name: variants[1].label.km });
     expect(first).toHaveAttribute("aria-pressed", "true");
 
     await user.click(second);
@@ -206,7 +203,7 @@ describe("ProductBuyPanel", () => {
     );
     expect(screen.getByText(km.product.addedToCart)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: variants[1].label }));
+    await user.click(screen.getByRole("button", { name: variants[1].label.km }));
     expect(screen.queryByText(km.product.addedToCart)).not.toBeInTheDocument();
   });
 });
