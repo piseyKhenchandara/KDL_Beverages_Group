@@ -24,8 +24,8 @@ describe("catalogue shape", () => {
     expect(products).toHaveLength(24);
   });
 
-  it("has 6 categories", () => {
-    expect(categories).toHaveLength(6);
+  it("has 5 categories", () => {
+    expect(categories).toHaveLength(5);
   });
 
   it("uses unique ids and slugs", () => {
@@ -172,7 +172,7 @@ describe("helpers", () => {
   });
 
   it("categoryName falls back to the slug when unknown", () => {
-    expect(categoryName("vegetables")).toBe("បន្លែស្រស់");
+    expect(categoryName("leafy-greens")).toBe("បន្លែស្លឹកបៃតង");
     expect(categoryName("nope")).toBe("nope");
   });
 });

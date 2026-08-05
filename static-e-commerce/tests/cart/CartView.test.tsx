@@ -59,8 +59,8 @@ describe("populated cart", () => {
 
     // 3 × $1.79
     expect(within(bananaRow).getByText(formatUsd(537))).toBeInTheDocument();
-    // Subtotal moves from $11.56 to $13.35.
-    expect(screen.getByText(formatUsd(1335))).toBeInTheDocument();
+    // Subtotal moves from $9.86 to $11.65.
+    expect(screen.getByText(formatUsd(1165))).toBeInTheDocument();
   });
 
   it("removes a line", async () => {
@@ -91,7 +91,7 @@ describe("populated cart", () => {
   it("charges delivery on the seeded subtotal, which is under the free threshold", () => {
     renderWithCart(<CartView />);
     expect(screen.getByText(formatUsd(DELIVERY_FEE_CENTS))).toBeInTheDocument();
-    expect(screen.getByText(formatUsd(1156 + DELIVERY_FEE_CENTS))).toBeInTheDocument();
+    expect(screen.getByText(formatUsd(986 + DELIVERY_FEE_CENTS))).toBeInTheDocument();
   });
 });
 
@@ -118,8 +118,8 @@ describe("promo code", () => {
       screen.getByText(km.cart.promoApplied("FRESH20")),
     ).toBeInTheDocument();
     expect(screen.getByText(km.cart.discount)).toBeInTheDocument();
-    // 20% of $11.56 is $2.31.
-    expect(screen.getByText(`-${formatUsd(231)}`)).toBeInTheDocument();
+    // 20% of $9.86 is $1.97.
+    expect(screen.getByText(`-${formatUsd(197)}`)).toBeInTheDocument();
   });
 
   it("clears the error as soon as typing resumes", async () => {

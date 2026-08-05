@@ -19,18 +19,18 @@ describe("ProductCarousel", () => {
   it("renders a heading and an optional view-all link", () => {
     renderWithCart(
       <ProductCarousel
-        title={km.sections.vegetables}
-        href="/shop?category=vegetables"
-        products={productsByCategory("vegetables")}
+        title={km.sections.leafyGreens}
+        href="/shop?category=leafy-greens"
+        products={productsByCategory("leafy-greens")}
       />,
     );
 
     expect(
-      screen.getByRole("heading", { name: km.sections.vegetables }),
+      screen.getByRole("heading", { name: km.sections.leafyGreens }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ទាំងអស់/ })).toHaveAttribute(
       "href",
-      "/shop?category=vegetables",
+      "/shop?category=leafy-greens",
     );
   });
 
@@ -47,21 +47,21 @@ describe("PromoPanel", () => {
     render(
       <PromoPanel
         tone="green"
-        title={km.promo.vegetablePanelTitle}
+        title={km.promo.leafyGreensPanelTitle}
         fromCents={69}
-        href="/shop?category=vegetables"
-        image="/placeholders/panel-vegetables.svg"
+        href="/shop?category=leafy-greens"
+        image="/banners/herbs/herb1.png"
       />,
     );
 
     expect(
-      screen.getByRole("heading", { name: km.promo.vegetablePanelTitle }),
+      screen.getByRole("heading", { name: km.promo.leafyGreensPanelTitle }),
     ).toBeInTheDocument();
     expect(screen.getByText(km.promo.startingFrom)).toBeInTheDocument();
     expect(screen.getByText(formatUsd(69))).toBeInTheDocument();
     expect(screen.getByRole("link", { name: new RegExp(km.promo.shopNow) })).toHaveAttribute(
       "href",
-      "/shop?category=vegetables",
+      "/shop?category=leafy-greens",
     );
   });
 });

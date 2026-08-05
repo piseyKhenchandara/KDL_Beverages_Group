@@ -42,8 +42,8 @@ const CartContext = createContext<CartState | null>(null);
  */
 const seedLines: CartLine[] = [
   { productId: "p01", variantId: "v-1kg", quantity: 1 },
-  { productId: "p08", variantId: "v-bunch", quantity: 2 },
-  { productId: "p18", variantId: "v-1l", quantity: 1 },
+  { productId: "p09", variantId: "v-bunch", quantity: 2 },
+  { productId: "p19", variantId: "v-bunch", quantity: 1 },
 ];
 
 function sameLine(line: CartLine, productId: string, variantId: string) {

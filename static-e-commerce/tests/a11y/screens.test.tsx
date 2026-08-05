@@ -85,10 +85,10 @@ describe("axe: home sections", () => {
     const { container } = render(
       <PromoPanel
         tone="green"
-        title={km.promo.vegetablePanelTitle}
+        title={km.promo.leafyGreensPanelTitle}
         fromCents={69}
         href="/shop"
-        image="/placeholders/panel-vegetables.svg"
+        image="/banners/herbs/herb1.png"
       />,
     );
     await expectNoAxeViolations(container);
@@ -112,13 +112,13 @@ describe("axe: shop", () => {
   });
 
   it("listing with active filters", async () => {
-    currentQuery = "category=meat&sale=1&rating=4.5";
+    currentQuery = "category=fruits&sale=1&rating=4.5";
     const { container } = renderWithCart(<ShopBrowser />);
     await expectNoAxeViolations(container);
   });
 
   it("empty results", async () => {
-    currentQuery = "category=meat&max=100";
+    currentQuery = "category=pre-cut-packaged&max=100";
     const { container } = renderWithCart(<ShopBrowser />);
     await expectNoAxeViolations(container);
   });

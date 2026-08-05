@@ -15,7 +15,7 @@ import { renderWithCart } from "../helpers/render";
 
 const multiVariant = productBySlug.get("brocoli-sroh")!; // 3 variants, on sale
 const soldOut = productBySlug.get("trasork-sroh")!;
-const singleImage = productBySlug.get("milk-not-real") ?? productBySlug.get("tuk-dohko-sroh")!;
+const singleImage = productBySlug.get("herb-khmer-kaffir")!;
 
 describe("static generation", () => {
   it("prerenders every product slug", () => {

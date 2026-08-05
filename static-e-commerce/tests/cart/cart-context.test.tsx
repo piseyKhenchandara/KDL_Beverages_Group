@@ -47,7 +47,7 @@ describe("cart provider", () => {
     const { result } = setup();
     const before = result.current.lines.length;
 
-    act(() => result.current.add("p03", "v-500g"));
+    act(() => result.current.add("p03", "v-bunch"));
 
     expect(result.current.lines).toHaveLength(before + 1);
     expect(result.current.itemCount).toBe(5);
@@ -75,24 +75,24 @@ describe("cart provider", () => {
 
   it("adds a requested quantity in one go", () => {
     const { result } = setup();
-    act(() => result.current.add("p03", "v-500g", 4));
+    act(() => result.current.add("p03", "v-bunch", 4));
     const line = result.current.lines.find((l) => l.productId === "p03")!;
     expect(line.quantity).toBe(4);
   });
 
   it("updates a quantity and the subtotal together", () => {
     const { result } = setup();
-    act(() => result.current.setQuantity("p08", "v-bunch", 5));
+    act(() => result.current.setQuantity("p09", "v-bunch", 5));
 
-    const line = result.current.lines.find((l) => l.productId === "p08")!;
+    const line = result.current.lines.find((l) => l.productId === "p09")!;
     expect(line.quantity).toBe(5);
-    expect(line.totalCents).toBe(price("p08", "v-bunch") * 5);
+    expect(line.totalCents).toBe(price("p09", "v-bunch") * 5);
   });
 
   it("removes the line when a quantity drops to zero", () => {
     const { result } = setup();
-    act(() => result.current.setQuantity("p08", "v-bunch", 0));
-    expect(result.current.lines.some((l) => l.productId === "p08")).toBe(false);
+    act(() => result.current.setQuantity("p09", "v-bunch", 0));
+    expect(result.current.lines.some((l) => l.productId === "p09")).toBe(false);
   });
 
   it("caps quantities at 99", () => {

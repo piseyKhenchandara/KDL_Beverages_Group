@@ -41,8 +41,8 @@ describe("result listing", () => {
   });
 
   it("applies a category from the URL", () => {
-    renderAt("category=meat");
-    const expected = productsByCategory("meat").length;
+    renderAt("category=fruits");
+    const expected = productsByCategory("fruits").length;
     expect(cardCount()).toBe(expected);
     expect(screen.getByText(km.shop.resultCount(expected))).toBeInTheDocument();
   });
@@ -54,7 +54,7 @@ describe("result listing", () => {
   });
 
   it("shows the empty state when nothing matches", () => {
-    renderAt("category=meat&max=100");
+    renderAt("category=pre-cut-packaged&max=100");
     expect(screen.getByText(km.shop.emptyTitle)).toBeInTheDocument();
     expect(screen.getByText(km.shop.emptyBody)).toBeInTheDocument();
     expect(screen.getByText(km.shop.resultCount(0))).toBeInTheDocument();
@@ -77,13 +77,13 @@ describe("active filter chips", () => {
   });
 
   it("shows a chip per active filter", () => {
-    renderAt("category=meat&sale=1&rating=4.5");
+    renderAt("category=fruits&sale=1&rating=4.5");
 
     // Asserted via each chip's remove button: the plain label text also appears
     // on the product cards, which render their category name.
     expect(
       screen.getByRole("button", {
-        name: km.shop.removeFilter(categoryName("meat")),
+        name: km.shop.removeFilter(categoryName("fruits")),
       }),
     ).toBeInTheDocument();
     expect(
@@ -100,11 +100,11 @@ describe("active filter chips", () => {
 
   it("removing one chip drops just that filter from the URL", async () => {
     const user = userEvent.setup();
-    renderAt("category=meat&sale=1");
+    renderAt("category=fruits&sale=1");
 
     await user.click(
       screen.getByRole("button", {
-        name: km.shop.removeFilter(categoryName("meat")),
+        name: km.shop.removeFilter(categoryName("fruits")),
       }),
     );
 
@@ -113,7 +113,7 @@ describe("active filter chips", () => {
 
   it("clear-all removes every filter but keeps the sort", async () => {
     const user = userEvent.setup();
-    renderAt("category=meat&sale=1&sort=newest");
+    renderAt("category=fruits&sale=1&sort=newest");
 
     await user.click(screen.getByRole("button", { name: km.shop.clearAll }));
 
@@ -122,7 +122,7 @@ describe("active filter chips", () => {
 
   it("offers a clear-all from the empty state too", async () => {
     const user = userEvent.setup();
-    renderAt("category=meat&max=100");
+    renderAt("category=pre-cut-packaged&max=100");
 
     const buttons = screen.getAllByRole("button", { name: km.shop.clearAll });
     await user.click(buttons[buttons.length - 1]);
@@ -155,12 +155,12 @@ describe("sort sheet", () => {
 describe("filter sheet", () => {
   it("opens with the current filters preselected", async () => {
     const user = userEvent.setup();
-    renderAt("category=meat&stock=1");
+    renderAt("category=fruits&stock=1");
 
     await user.click(screen.getByRole("button", { name: km.shop.filter }));
     const dialog = screen.getByRole("dialog");
 
-    expect(within(dialog).getByRole("checkbox", { name: categoryName("meat") }))
+    expect(within(dialog).getByRole("checkbox", { name: categoryName("fruits") }))
       .toBeChecked();
     expect(within(dialog).getByRole("checkbox", { name: km.shop.inStockOnly }))
       .toBeChecked();
@@ -174,12 +174,12 @@ describe("filter sheet", () => {
     const dialog = screen.getByRole("dialog");
 
     await user.click(
-      within(dialog).getByRole("checkbox", { name: categoryName("vegetables") }),
+      within(dialog).getByRole("checkbox", { name: categoryName("leafy-greens") }),
     );
     expect(push).not.toHaveBeenCalled();
 
     await user.click(within(dialog).getByRole("button", { name: km.shop.apply }));
-    expect(push).toHaveBeenCalledWith("/shop?category=vegetables", {
+    expect(push).toHaveBeenCalledWith("/shop?category=leafy-greens", {
       scroll: false,
     });
   });
@@ -192,14 +192,14 @@ describe("filter sheet", () => {
     const dialog = screen.getByRole("dialog");
 
     await user.click(
-      within(dialog).getByRole("checkbox", { name: categoryName("vegetables") }),
+      within(dialog).getByRole("checkbox", { name: categoryName("leafy-greens") }),
     );
     await user.click(
-      within(dialog).getByRole("checkbox", { name: categoryName("meat") }),
+      within(dialog).getByRole("checkbox", { name: categoryName("fruits") }),
     );
     await user.click(within(dialog).getByRole("button", { name: km.shop.apply }));
 
-    expect(push).toHaveBeenCalledWith("/shop?category=vegetables,meat", {
+    expect(push).toHaveBeenCalledWith("/shop?category=leafy-greens,fruits", {
       scroll: false,
     });
   });
@@ -234,7 +234,7 @@ describe("filter sheet", () => {
 
   it("clear-all inside the sheet resets the draft without closing", async () => {
     const user = userEvent.setup();
-    renderAt("category=meat");
+    renderAt("category=fruits");
 
     await user.click(screen.getByRole("button", { name: km.shop.filter }));
     const dialog = screen.getByRole("dialog");
@@ -242,7 +242,7 @@ describe("filter sheet", () => {
     await user.click(within(dialog).getByRole("button", { name: km.shop.clearAll }));
 
     expect(
-      within(dialog).getByRole("checkbox", { name: categoryName("meat") }),
+      within(dialog).getByRole("checkbox", { name: categoryName("fruits") }),
     ).not.toBeChecked();
     expect(push).not.toHaveBeenCalled();
   });
@@ -254,7 +254,7 @@ describe("filter sheet", () => {
     await user.click(screen.getByRole("button", { name: km.shop.filter }));
     await user.click(
       within(screen.getByRole("dialog")).getByRole("checkbox", {
-        name: categoryName("meat"),
+        name: categoryName("fruits"),
       }),
     );
     await user.keyboard("{Escape}");

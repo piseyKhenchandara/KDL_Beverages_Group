@@ -1,42 +1,39 @@
 import type { Category } from "@/lib/types";
 
-/** The six shop categories, in the order they appear in the circle rail. */
+/**
+ * The five shop categories, in the order they appear in the circle rail.
+ * Mapped to the new asset folders under lib/data/icons and lib/data/products.
+ */
 export const categories: Category[] = [
   {
-    slug: "vegetables",
-    name: "បន្លែស្រស់",
-    icon: "/placeholders/cat-vegetables.svg",
+    slug: "leafy-greens",
+    name: "បន្លែស្លឹកបៃតង",
+    icon: "/icons/leafy-greens_icon.png",
     tone: "mint",
+  },
+  {
+    slug: "root-vegetables",
+    name: "បន្លែឫស",
+    icon: "/icons/root-vegetables.png",
+    tone: "brand",
   },
   {
     slug: "fruits",
     name: "ផ្លែឈើ",
-    icon: "/placeholders/cat-fruits.svg",
+    icon: "/icons/fruit_icon.png",
     tone: "orange",
   },
   {
-    slug: "meat",
-    name: "សាច់",
-    icon: "/placeholders/cat-meat.svg",
+    slug: "pre-cut-packaged",
+    name: "សាច់កាត់ចំណឹកហាង",
+    icon: "/icons/pre-cut-packaged.png",
     tone: "meat",
   },
   {
-    slug: "dairy",
-    name: "ទឹកដោះគោ",
-    icon: "/placeholders/cat-dairy.svg",
-    tone: "blue",
-  },
-  {
-    slug: "drinks",
-    name: "ភេសជ្ជៈ",
-    icon: "/placeholders/cat-drinks.svg",
+    slug: "herbs",
+    name: "រម្អិនផ្សំ",
+    icon: "/icons/herbs-spices.png",
     tone: "star",
-  },
-  {
-    slug: "grocery",
-    name: "គ្រឿងទេស",
-    icon: "/placeholders/cat-grocery.svg",
-    tone: "brand",
   },
 ];
 

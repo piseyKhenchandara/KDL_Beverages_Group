@@ -32,28 +32,28 @@ export default function Home() {
 
       <PromoPanel
         tone="green"
-        title={km.promo.vegetablePanelTitle}
-        fromCents={cheapestInCategory("vegetables")}
-        href="/shop?category=vegetables"
-        image="/placeholders/panel-vegetables.svg"
+        title={km.promo.leafyGreensPanelTitle}
+        fromCents={cheapestInCategory("leafy-greens")}
+        href="/shop?category=leafy-greens"
+        image="/banners/herbs/herb1.png"
       />
       <ProductCarousel
-        title={km.sections.vegetables}
-        href="/shop?category=vegetables"
-        products={productsByCategory("vegetables")}
+        title={km.sections.leafyGreens}
+        href="/shop?category=leafy-greens"
+        products={productsByCategory("leafy-greens")}
       />
 
       <PromoPanel
         tone="meat"
-        title={km.promo.meatPanelTitle}
-        fromCents={cheapestInCategory("meat")}
-        href="/shop?category=meat"
-        image="/placeholders/panel-meat.svg"
+        title={km.promo.fruitsPanelTitle}
+        fromCents={cheapestInCategory("fruits")}
+        href="/shop?category=fruits"
+        image="/banners/fruit/banner-fruit2.png"
       />
       <ProductCarousel
-        title={km.sections.meat}
-        href="/shop?category=meat"
-        products={productsByCategory("meat")}
+        title={km.sections.fruits}
+        href="/shop?category=fruits"
+        products={productsByCategory("fruits")}
       />
 
       <DealOfTheMonth product={deal} />

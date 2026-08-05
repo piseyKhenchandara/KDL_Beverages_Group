@@ -8,18 +8,18 @@ export const promoBanners: Banner[] = [
     label: km.promo.blackFridayLabel,
     title: km.promo.organicFoodsOrange,
     cta: km.promo.shopNow,
-    href: "/shop?sale=1",
+    href: "/shop?category=fruits",
     tone: "orange",
-    image: "/placeholders/promo-produce.svg",
+    image: "/banners/fruit/banner-fruit1.png",
   },
   {
     id: "b2",
     label: km.promo.blackFridayLabel,
     title: km.promo.organicFoodsBlue,
     cta: km.promo.shopNow,
-    href: "/shop?category=vegetables",
+    href: "/shop?category=pre-cut-packaged",
     tone: "blue",
-    image: "/placeholders/panel-vegetables.svg",
+    image: "/banners/meat/banner-meat2.png",
   },
 ];
 

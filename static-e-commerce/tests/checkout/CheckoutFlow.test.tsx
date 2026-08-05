@@ -175,7 +175,7 @@ describe("step 3 — review and order", () => {
     await reachReview(user);
     expect(
       screen.getByRole("button", { name: new RegExp(km.checkout.placeOrder) }),
-    ).toHaveTextContent("$13.06");
+    ).toHaveTextContent("$11.36");
   });
 
   it("confirms with a mock order number and empties the cart", async () => {

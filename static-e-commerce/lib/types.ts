@@ -1,18 +1,17 @@
 /** Domain types for the mock catalogue. Nothing here talks to a server. */
 
 export type CategorySlug =
-  | "vegetables"
+  | "leafy-greens"
+  | "root-vegetables"
   | "fruits"
-  | "meat"
-  | "dairy"
-  | "drinks"
-  | "grocery";
+  | "pre-cut-packaged"
+  | "herbs";
 
 export interface Category {
   slug: CategorySlug;
   /** Khmer display name. */
   name: string;
-  /** Path to the local SVG placeholder used for the circle icon. */
+  /** Path to the local image used for the circle icon. */
   icon: string;
   /** Accent token name used for the circle background. */
   tone: "mint" | "orange" | "blue" | "meat" | "star" | "brand";
@@ -48,7 +47,7 @@ export interface Product {
   popularity: number;
   /** Newer products sort first under the "newest" sort. */
   addedAt: string;
-  /** Local SVG placeholder paths; first entry is the card image. */
+  /** Local image paths; first entry is the card image. */
   images: string[];
   /** Khmer marketing description. */
   description: string;
