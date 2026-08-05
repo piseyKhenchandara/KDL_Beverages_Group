@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { products } from "@/lib/data/products";
 import {
+  type ShopFilters,
   PRICE_CEILING_CENTS,
   applyFilters,
   emptyFilters,
@@ -17,24 +18,24 @@ describe("filtersFromParams", () => {
   });
 
   it("reads a single category", () => {
-    expect(parse("category=vegetables").categories).toEqual(["vegetables"]);
+    expect(parse("category=leafy-greens").categories).toEqual(["leafy-greens"]);
   });
 
   it("reads several comma-separated categories", () => {
-    expect(parse("category=vegetables,meat").categories).toEqual([
-      "vegetables",
-      "meat",
+    expect(parse("category=leafy-greens,fruits").categories).toEqual([
+      "leafy-greens",
+      "fruits",
     ]);
   });
 
   it("drops unknown categories instead of throwing", () => {
-    expect(parse("category=vegetables,wormfood").categories).toEqual([
-      "vegetables",
+    expect(parse("category=leafy-greens,wormfood").categories).toEqual([
+      "leafy-greens",
     ]);
   });
 
   it("de-duplicates repeated categories", () => {
-    expect(parse("category=meat,meat").categories).toEqual(["meat"]);
+    expect(parse("category=fruits,fruits").categories).toEqual(["fruits"]);
   });
 
   it("reads the price ceiling and ignores nonsense", () => {
@@ -74,21 +75,21 @@ describe("paramsFromFilters", () => {
     expect(
       paramsFromFilters({
         ...emptyFilters,
-        categories: ["vegetables", "meat"],
+        categories: ["leafy-greens", "fruits"],
       }),
-    ).toBe("category=vegetables,meat");
+    ).toBe("category=leafy-greens,fruits");
   });
 
   it("round-trips a fully populated filter set", () => {
     const filters = {
-      categories: ["vegetables", "meat"],
+      categories: ["leafy-greens", "fruits"],
       maxPriceCents: 900,
       minRating: 4.5,
       inStockOnly: true,
       onSaleOnly: true,
       query: "ស្វាយ",
       sort: "priceDesc",
-    } as const;
+    } as const satisfies Readonly<ShopFilters>;
 
     expect(parse(paramsFromFilters(filters))).toEqual(filters);
   });
@@ -100,18 +101,18 @@ describe("applyFilters", () => {
   });
 
   it("narrows to the chosen categories", () => {
-    const result = applyFilters({ ...emptyFilters, categories: ["meat"] });
+    const result = applyFilters({ ...emptyFilters, categories: ["fruits"] });
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every((p) => p.category === "meat")).toBe(true);
+    expect(result.every((p) => p.category === "fruits")).toBe(true);
   });
 
   it("treats several categories as a union", () => {
     const result = applyFilters({
       ...emptyFilters,
-      categories: ["meat", "drinks"],
+      categories: ["fruits", "pre-cut-packaged"],
     });
     expect(
-      result.every((p) => p.category === "meat" || p.category === "drinks"),
+      result.every((p) => p.category === "fruits" || p.category === "pre-cut-packaged"),
     ).toBe(true);
   });
 
@@ -147,7 +148,7 @@ describe("applyFilters", () => {
 
   it("returns nothing when filters cannot all be satisfied", () => {
     expect(
-      applyFilters({ ...emptyFilters, maxPriceCents: 100, categories: ["meat"] }),
+      applyFilters({ ...emptyFilters, maxPriceCents: 100, categories: ["pre-cut-packaged"] }),
     ).toEqual([]);
   });
 
@@ -189,7 +190,7 @@ describe("hasActiveFilters", () => {
   });
 
   it("is true for any narrowing filter", () => {
-    expect(hasActiveFilters({ ...emptyFilters, categories: ["meat"] })).toBe(true);
+    expect(hasActiveFilters({ ...emptyFilters, categories: ["fruits"] })).toBe(true);
     expect(hasActiveFilters({ ...emptyFilters, maxPriceCents: 500 })).toBe(true);
     expect(hasActiveFilters({ ...emptyFilters, minRating: 4 })).toBe(true);
     expect(hasActiveFilters({ ...emptyFilters, inStockOnly: true })).toBe(true);
