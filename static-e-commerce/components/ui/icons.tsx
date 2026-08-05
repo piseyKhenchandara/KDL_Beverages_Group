@@ -252,3 +252,10 @@ export const LeafIcon = (p: IconProps) => (
     <path d="M5 20c2-6 6-9 11-11" />
   </Outline>
 );
+
+export const ClockIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7.5V12l3 1.5" />
+  </Outline>
+);

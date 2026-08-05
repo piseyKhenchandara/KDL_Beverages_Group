@@ -126,6 +126,20 @@ export interface Dictionary {
     statusPending: string; statusCancelled: string; noOrders: string;
     viewDetails: string; logout: string; language: string;
   };
+  dashboard: {
+    title: string; customerTab: string; driverTab: string;
+    statActive: string; statItemsToday: string; statWeekly: string;
+    statAssigned: string; statCompleted: string; statRemaining: string;
+    activeDeliveries: string; tracking: string; history: string;
+    route: string; progress: string;
+    statusLabels: {
+      pending: string; picked_up: string; in_transit: string;
+      arrived: string; delivered: string; cancelled: string;
+    };
+    eta: string; items: string; total: string; address: string;
+    phone: string; driver: string; vehicle: string; timeWindow: string;
+    noActive: string; viewDetails: string;
+  };
 }
 
 /** Both dictionaries in one map. */
