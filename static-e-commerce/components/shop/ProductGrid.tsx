@@ -10,7 +10,7 @@ export interface ProductGridProps {
   onClearFilters?: () => void;
 }
 
-/** Two-column catalogue grid with a designed empty state. */
+/** Catalogue grid — 2 cols on phone, more columns as the shell widens. */
 export function ProductGrid({ products, onClearFilters }: ProductGridProps) {
   if (products.length === 0) {
     return (
@@ -36,7 +36,7 @@ export function ProductGrid({ products, onClearFilters }: ProductGridProps) {
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-3 px-4">
+    <ul className="grid grid-cols-2 gap-3 px-4 md:grid-cols-3 md:gap-4 md:px-6 lg:grid-cols-4 xl:grid-cols-5 lg:px-8">
       {products.map((product) => (
         <li key={product.id}>
           <ProductCard product={product} />

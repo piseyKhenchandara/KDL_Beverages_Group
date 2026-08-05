@@ -63,7 +63,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          "relative flex w-[84%] max-w-[320px] flex-col bg-surface shadow-raised outline-none",
+          "relative flex w-[84%] max-w-[320px] flex-col bg-surface shadow-raised outline-none md:max-w-[360px]",
           closing
             ? "animate-[drawer-out_200ms_ease-in_forwards]"
             : "animate-[drawer-in_240ms_cubic-bezier(0.22,1,0.36,1)]",

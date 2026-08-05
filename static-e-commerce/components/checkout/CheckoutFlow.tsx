@@ -17,6 +17,7 @@ import {
 } from "@/lib/checkout";
 import { formatUsd } from "@/lib/format";
 import { km } from "@/lib/i18n/km";
+import { useMdUp } from "@/lib/use-md-up";
 import { DeliveryForm } from "./DeliveryForm";
 import { OrderSuccess } from "./OrderSuccess";
 import { PaymentMethodList } from "./PaymentMethodList";
@@ -34,6 +35,7 @@ const stepLabels = [
  */
 export function CheckoutFlow() {
   const { lines, itemCount, totals, clear } = useCart();
+  const isMdUp = useMdUp();
 
   const [step, setStep] = useState(0);
   const [delivery, setDelivery] = useState<DeliveryDetails>(emptyDelivery);
@@ -83,17 +85,37 @@ export function CheckoutFlow() {
 
   const chosenPayment = paymentMethods.find((method) => method.id === payment)!;
 
+  const actions = (
+    <div className="flex items-center gap-2">
+      {step > 0 && (
+        <Button variant="outline" onClick={() => setStep(step - 1)}>
+          {km.checkout.back}
+        </Button>
+      )}
+      {step < stepLabels.length - 1 ? (
+        <Button fullWidth onClick={goNext}>
+          {km.checkout.next}
+          <ArrowRightIcon className="size-4" strokeWidth={2.2} />
+        </Button>
+      ) : (
+        <Button fullWidth onClick={placeOrder}>
+          {km.checkout.placeOrder} · {formatUsd(totals.totalCents)}
+        </Button>
+      )}
+    </div>
+  );
+
   return (
-    <div className="pb-40">
-      <div className="px-4 pt-4">
-        <h1 className="text-lg font-bold">{km.checkout.title}</h1>
+    <div className={isMdUp ? "pb-12" : "pb-40"}>
+      <div className="px-4 pt-4 md:px-6 lg:px-8">
+        <h1 className="text-lg font-bold md:text-xl">{km.checkout.title}</h1>
       </div>
 
-      <div className="px-4 pt-4">
+      <div className="px-4 pt-4 md:mx-auto md:max-w-2xl md:px-6 lg:px-8">
         <Stepper current={step} labels={stepLabels} />
       </div>
 
-      <div className="mt-6 px-4">
+      <div className="mt-6 px-4 md:mx-auto md:max-w-2xl md:px-6 lg:px-8">
         {step === 0 && (
           <DeliveryForm
             values={delivery}
@@ -183,27 +205,15 @@ export function CheckoutFlow() {
             </section>
           </div>
         )}
+
+        {isMdUp && <div className="mt-8">{actions}</div>}
       </div>
 
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
-        <div className="flex items-center gap-2">
-          {step > 0 && (
-            <Button variant="outline" onClick={() => setStep(step - 1)}>
-              {km.checkout.back}
-            </Button>
-          )}
-          {step < stepLabels.length - 1 ? (
-            <Button fullWidth onClick={goNext}>
-              {km.checkout.next}
-              <ArrowRightIcon className="size-4" strokeWidth={2.2} />
-            </Button>
-          ) : (
-            <Button fullWidth onClick={placeOrder}>
-              {km.checkout.placeOrder} · {formatUsd(totals.totalCents)}
-            </Button>
-          )}
+      {!isMdUp && (
+        <div className="fixed-shell-bar border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
+          {actions}
         </div>
-      </div>
+      )}
     </div>
   );
 }

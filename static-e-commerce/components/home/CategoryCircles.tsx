@@ -7,30 +7,30 @@ import { cn } from "@/lib/cn";
 import { km } from "@/lib/i18n/km";
 
 /**
- * Horizontal rail of circular category shortcuts.
+ * Category shortcuts.
  *
- * Scrolls rather than wraps so the row height stays fixed as categories are
- * added, matching the reference layout.
+ * Phone: horizontal snap rail (unchanged). Tablet/desktop: wrapping grid so
+ * every category is visible without scrolling.
  */
 export function CategoryCircles() {
   return (
-    <section className="pt-7">
+    <section className="pt-7 md:pt-9">
       <SectionHeader
         title={km.sections.shopByCategory}
         href="/shop"
-        className="px-4"
+        className="px-4 md:px-6 lg:px-8"
       />
 
-      <ul className="no-scrollbar mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+      <ul className="no-scrollbar mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 md:grid md:grid-cols-4 md:gap-4 lg:grid-cols-6 xl:grid-cols-8 md:overflow-visible md:px-6 lg:px-8 md:snap-none">
         {categories.map((category) => (
-          <li key={category.slug} className="shrink-0 snap-start">
+          <li key={category.slug} className="shrink-0 snap-start md:shrink">
             <Link
               href={`/shop?category=${category.slug}`}
-              className="flex w-[76px] flex-col items-center gap-1.5"
+              className="flex w-[76px] flex-col items-center gap-1.5 md:w-auto"
             >
               <span
                 className={cn(
-                  "grid size-[68px] place-items-center rounded-full transition-transform active:scale-95",
+                  "grid size-[68px] place-items-center rounded-full transition-transform active:scale-95 md:size-20",
                   categoryToneBg[category.tone],
                 )}
               >
@@ -39,10 +39,10 @@ export function CategoryCircles() {
                   alt=""
                   width={48}
                   height={48}
-                  className="size-12 object-contain"
+                  className="size-12 object-contain md:size-14"
                 />
               </span>
-              <span className="text-center text-xs font-medium leading-tight">
+              <span className="text-center text-xs font-medium leading-tight md:text-sm">
                 {category.name}
               </span>
             </Link>

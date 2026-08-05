@@ -33,7 +33,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               width={400}
               height={400}
               priority={i === 0}
-              className="mx-auto aspect-square w-full max-w-[320px] object-contain p-6"
+              className="mx-auto aspect-square w-full max-w-[320px] object-contain p-6 md:max-w-none md:p-8"
             />
           </li>
         ))}

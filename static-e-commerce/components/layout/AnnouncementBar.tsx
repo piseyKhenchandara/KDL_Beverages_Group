@@ -7,7 +7,7 @@ import { TagIcon } from "@/components/ui/icons";
  */
 export function AnnouncementBar() {
   return (
-    <div className="bg-brand-deep px-4 py-1.5 text-center text-white pt-safe">
+    <div className="bg-brand-deep px-4 py-1.5 text-center text-white pt-safe md:px-6 lg:px-8">
       <p className="inline-flex items-center justify-center gap-1.5 text-xs font-medium">
         <TagIcon className="size-3.5 shrink-0" />
         {km.promo.organicFoodsOrange}

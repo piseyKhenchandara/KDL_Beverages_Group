@@ -14,9 +14,9 @@ export interface AppShellProps {
 /**
  * Frames every page and owns the drawer's open state.
  *
- * The column is capped at 520px and centred so the layout still reads as a
- * phone UI on a laptop — the design target is 390px and there is no desktop
- * treatment by design.
+ * Mobile keeps the original phone-width column (520px). From `md` up the shell
+ * opens to a real tablet/desktop storefront width via the shared `shell-max`
+ * utility; the bottom tab bar is phone-only.
  */
 export function AppShell({ children }: AppShellProps) {
   return (
@@ -32,11 +32,11 @@ function ShellChrome({ children }: AppShellProps) {
   const { itemCount } = useCart();
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col bg-surface md:border-x md:border-line">
+    <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface md:bg-surface">
       <AnnouncementBar />
       <MobileHeader onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
 
-      <main className="flex-1 pb-tabbar">{children}</main>
+      <main className="flex-1 pb-tabbar md:pb-8">{children}</main>
 
       <BottomTabBar onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
       <CategoryDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />

@@ -71,7 +71,7 @@ export function ActiveFilterChips({ filters, onChange }: ActiveFilterChipsProps)
   }
 
   return (
-    <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pb-1">
+    <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pb-1 md:flex-wrap md:overflow-visible md:px-6 lg:px-8">
       {chips.map((chip) => (
         <Chip
           key={chip.key}

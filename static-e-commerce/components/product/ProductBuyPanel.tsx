@@ -9,6 +9,7 @@ import { CartIcon, CheckIcon } from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
 import { cn } from "@/lib/cn";
 import { km } from "@/lib/i18n/km";
+import { useMdUp } from "@/lib/use-md-up";
 import type { Product } from "@/lib/types";
 
 export interface ProductBuyPanelProps {
@@ -19,10 +20,12 @@ export interface ProductBuyPanelProps {
  * Variant choice, quantity and the sticky add-to-cart bar.
  *
  * These three are one component because they share state: the chosen variant
- * drives the displayed price and what the bar adds.
+ * drives the displayed price and what the bar adds. Phone keeps a fixed bar;
+ * tablet/desktop mounts the control in-flow so there is only one button.
  */
 export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
   const { add } = useCart();
+  const isMdUp = useMdUp();
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -30,9 +33,48 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
   const variant =
     product.variants.find((v) => v.id === variantId) ?? product.variants[0];
 
+  const addControl = added ? (
+    <div className="flex items-center gap-2">
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-dark text-white">
+        <CheckIcon className="size-5" strokeWidth={2.6} />
+      </span>
+      <p className="text-sm font-semibold">{km.product.addedToCart}</p>
+      <Link
+        href="/cart"
+        className="ml-auto text-sm font-semibold text-brand-dark underline"
+      >
+        {km.product.viewCart}
+      </Link>
+    </div>
+  ) : (
+    <div className="flex items-center gap-3">
+      {!isMdUp && (
+        <div className="min-w-0">
+          <p className="truncate text-[0.7rem] text-ink-soft">{variant.label}</p>
+          <PriceTag
+            priceCents={variant.priceCents * quantity}
+            size="md"
+            className="leading-none"
+          />
+        </div>
+      )}
+      <Button
+        className={isMdUp ? "w-full" : "ml-auto flex-1"}
+        disabled={!product.inStock}
+        onClick={() => {
+          add(product.id, variant.id, quantity);
+          setAdded(true);
+        }}
+      >
+        <CartIcon className="size-5" />
+        {product.inStock ? km.product.addToCart : km.product.outOfStock}
+      </Button>
+    </div>
+  );
+
   return (
     <>
-      <div className="px-4">
+      <div className={isMdUp ? "" : "px-4"}>
         <PriceTag
           priceCents={variant.priceCents}
           originalPriceCents={variant.originalPriceCents}
@@ -81,49 +123,15 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
             {product.inStock ? km.product.inStock : km.product.outOfStock}
           </span>
         </div>
+
+        {isMdUp && <div className="mt-6">{addControl}</div>}
       </div>
 
-      {/* Sits above the fixed tab bar rather than over it. */}
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
-        {added ? (
-          <div className="flex items-center gap-2">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-dark text-white">
-              <CheckIcon className="size-5" strokeWidth={2.6} />
-            </span>
-            <p className="text-sm font-semibold">{km.product.addedToCart}</p>
-            <Link
-              href="/cart"
-              className="ml-auto text-sm font-semibold text-brand-dark underline"
-            >
-              {km.product.viewCart}
-            </Link>
-          </div>
-        ) : (
-          <div className="flex items-center gap-3">
-            <div className="min-w-0">
-              <p className="truncate text-[0.7rem] text-ink-soft">
-                {variant.label}
-              </p>
-              <PriceTag
-                priceCents={variant.priceCents * quantity}
-                size="md"
-                className="leading-none"
-              />
-            </div>
-            <Button
-              className="ml-auto flex-1"
-              disabled={!product.inStock}
-              onClick={() => {
-                add(product.id, variant.id, quantity);
-                setAdded(true);
-              }}
-            >
-              <CartIcon className="size-5" />
-              {product.inStock ? km.product.addToCart : km.product.outOfStock}
-            </Button>
-          </div>
-        )}
-      </div>
+      {!isMdUp && (
+        <div className="fixed-shell-bar border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
+          {addControl}
+        </div>
+      )}
     </>
   );
 }

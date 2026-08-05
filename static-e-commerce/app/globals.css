@@ -115,9 +115,39 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Reserve room for the fixed bottom tab bar (56px) plus the home indicator. */
+/* Reserve room for the fixed bottom tab bar (56px) plus the home indicator.
+   On tablet/desktop the tab bar is hidden, so no extra padding is needed. */
 @utility pb-tabbar {
   padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+
+  @media (width >= 48rem) {
+    padding-bottom: 0;
+  }
+}
+
+/* Shared content column width — phone chrome stays 520px; tablet/desktop go full-bleed. */
+@utility shell-max {
+  width: 100%;
+  max-width: 520px;
+
+  @media (width >= 48rem) {
+    max-width: 100%;
+  }
+}
+
+/* Fixed bottom action bars (cart, checkout, PDP buy) align to the shell column. */
+@utility fixed-shell-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 30;
+  width: 100%;
+  max-width: 520px;
+  transform: translateX(-50%);
+
+  @media (width >= 48rem) {
+    max-width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

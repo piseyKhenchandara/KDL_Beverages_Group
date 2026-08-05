@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
 import { km } from "@/lib/i18n/km";
+import { useMdUp } from "@/lib/use-md-up";
 import { CartLineRow } from "./CartLineRow";
 import { OrderSummary } from "./OrderSummary";
 import { PromoCodeInput } from "./PromoCodeInput";
@@ -13,6 +14,7 @@ import { PromoCodeInput } from "./PromoCodeInput";
 export function CartView() {
   const { lines, itemCount, totals, promo, setPromo, setQuantity, remove } =
     useCart();
+  const isMdUp = useMdUp();
 
   if (lines.length === 0) {
     return (
@@ -35,49 +37,62 @@ export function CartView() {
     );
   }
 
+  const checkoutCta = (
+    <ButtonLink href="/checkout" fullWidth>
+      {km.cart.checkout}
+      <ArrowRightIcon className="size-4" strokeWidth={2.2} />
+    </ButtonLink>
+  );
+
   return (
-    // Bottom padding clears the sticky checkout bar plus the tab bar.
-    <div className="pb-44">
-      <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
-        <h1 className="text-lg font-bold">{km.cart.title}</h1>
-        <p className="text-xs text-ink-soft">{km.cart.itemCount(itemCount)}</p>
+    // Bottom padding clears the sticky checkout bar plus the tab bar on phone.
+    <div className={isMdUp ? "pb-10" : "pb-44"}>
+      <div className="flex items-baseline justify-between gap-3 px-4 pt-4 md:px-6 lg:px-8">
+        <h1 className="text-lg font-bold md:text-xl">{km.cart.title}</h1>
+        <p className="text-xs text-ink-soft md:text-sm">
+          {km.cart.itemCount(itemCount)}
+        </p>
       </div>
 
-      <p className="mt-1 px-4 text-[0.7rem] text-ink-faint">
+      <p className="mt-1 px-4 text-[0.7rem] text-ink-faint md:px-6 lg:px-8">
         {km.cart.mockNotice}
       </p>
 
-      {/* Heading so the h1 -> h3 line titles do not skip a level. */}
-      <h2 className="sr-only">{km.cart.linesRegion}</h2>
-      <ul className="mt-2 px-4">
-        {lines.map((line) => (
-          <CartLineRow
-            key={`${line.productId}-${line.variantId}`}
-            line={line}
-            onQuantityChange={(quantity) =>
-              setQuantity(line.productId, line.variantId, quantity)
-            }
-            onRemove={() => remove(line.productId, line.variantId)}
-          />
-        ))}
-      </ul>
+      <div className="md:mt-4 md:grid md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-6 md:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8">
+        <div>
+          {/* Heading so the h1 -> h3 line titles do not skip a level. */}
+          <h2 className="sr-only">{km.cart.linesRegion}</h2>
+          <ul className="mt-2 px-4 md:mt-0 md:px-0">
+            {lines.map((line) => (
+              <CartLineRow
+                key={`${line.productId}-${line.variantId}`}
+                line={line}
+                onQuantityChange={(quantity) =>
+                  setQuantity(line.productId, line.variantId, quantity)
+                }
+                onRemove={() => remove(line.productId, line.variantId)}
+              />
+            ))}
+          </ul>
 
-      <div className="mt-5 px-4">
-        <PromoCodeInput applied={promo} onApply={setPromo} />
-      </div>
+          <div className="mt-5 px-4 md:px-0">
+            <PromoCodeInput applied={promo} onApply={setPromo} />
+          </div>
+        </div>
 
-      <div className="mt-5 px-4">
-        <div className="rounded-card border border-line bg-surface p-4">
-          <OrderSummary totals={totals} />
+        <div className="mt-5 px-4 md:sticky md:top-24 md:mt-0 md:px-0">
+          <div className="rounded-card border border-line bg-surface p-4">
+            <OrderSummary totals={totals} />
+            {isMdUp && <div className="mt-4">{checkoutCta}</div>}
+          </div>
         </div>
       </div>
 
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
-        <ButtonLink href="/checkout" fullWidth>
-          {km.cart.checkout}
-          <ArrowRightIcon className="size-4" strokeWidth={2.2} />
-        </ButtonLink>
-      </div>
+      {!isMdUp && (
+        <div className="fixed-shell-bar border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
+          {checkoutCta}
+        </div>
+      )}
     </div>
   );
 }

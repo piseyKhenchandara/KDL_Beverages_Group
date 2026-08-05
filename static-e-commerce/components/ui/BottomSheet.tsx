@@ -58,7 +58,7 @@ export function BottomSheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          "relative flex max-h-[85vh] flex-col rounded-t-3xl bg-surface shadow-raised outline-none",
+          "relative flex max-h-[85vh] w-full flex-col rounded-t-3xl bg-surface shadow-raised outline-none md:mx-auto md:mb-6 md:max-h-[80vh] md:max-w-lg md:rounded-3xl",
           closing
             ? "animate-[sheet-out_200ms_ease-in_forwards]"
             : "animate-[sheet-in_240ms_cubic-bezier(0.22,1,0.36,1)]",

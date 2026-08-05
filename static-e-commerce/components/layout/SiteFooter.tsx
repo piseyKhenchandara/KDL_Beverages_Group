@@ -35,39 +35,43 @@ const paymentIcons = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-10 border-t border-line bg-surface-muted px-4 py-7">
-      <Logo />
-      <p className="mt-2.5 max-w-[18rem] text-xs leading-relaxed text-ink-soft">
-        {km.footer.aboutBody}
-      </p>
-      <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark">
-        <PhoneIcon className="size-4" />
-        {km.header.phone}
-      </p>
+    <footer className="mt-10 border-t border-line bg-surface-muted px-4 py-7 md:mt-14 md:px-6 md:py-10 lg:px-8">
+      <div className="md:grid md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 lg:gap-14">
+        <div>
+          <Logo />
+          <p className="mt-2.5 max-w-[18rem] text-xs leading-relaxed text-ink-soft md:max-w-sm md:text-sm">
+            {km.footer.aboutBody}
+          </p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark">
+            <PhoneIcon className="size-4" />
+            {km.header.phone}
+          </p>
+        </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-6">
-        {columns.map((column) => (
-          <nav key={column.heading} aria-label={column.heading}>
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
-              {column.heading}
-            </h2>
-            <ul className="mt-2 space-y-1.5">
-              {column.links.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-xs text-ink-soft hover:text-brand-dark"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <div className="mt-6 grid grid-cols-2 gap-6 md:mt-0 md:contents">
+          {columns.map((column) => (
+            <nav key={column.heading} aria-label={column.heading}>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
+                {column.heading}
+              </h2>
+              <ul className="mt-2 space-y-1.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-xs text-ink-soft hover:text-brand-dark md:text-sm"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 md:mt-10">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
           {km.footer.payments}
         </h2>

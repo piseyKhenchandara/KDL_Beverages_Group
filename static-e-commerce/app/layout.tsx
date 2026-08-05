@@ -38,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="km" className={`${khmer.variable} h-full antialiased`}>
-      <body className="min-h-full bg-surface-muted text-ink">
+      <body className="min-h-full bg-surface-muted text-ink md:bg-[linear-gradient(180deg,var(--color-surface-muted)_0%,#e8edf5_100%)]">
         <AppShell>{children}</AppShell>
       </body>
     </html>

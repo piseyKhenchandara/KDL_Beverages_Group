@@ -14,8 +14,7 @@ const toneClasses = {
 } as const;
 
 /**
- * The two offer cards from the reference layout, turned into a swipeable rail
- * with dot indicators — side-by-side cards are unreadable at 390px.
+ * Offer cards: swipeable rail on the phone, side-by-side from tablet up.
  */
 export function PromoBannerPair() {
   const { railRef, index, scrollToIndex } = useSnapIndex<HTMLUListElement>(
@@ -23,17 +22,17 @@ export function PromoBannerPair() {
   );
 
   return (
-    <section aria-label={km.promo.blackFridayLabel} className="pt-5">
+    <section aria-label={km.promo.blackFridayLabel} className="pt-5 md:pt-7">
       <ul
         ref={railRef}
-        className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4"
+        className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:grid md:grid-cols-2 md:overflow-visible md:px-6 lg:px-8 md:snap-none"
       >
         {promoBanners.map((banner) => (
-          <li key={banner.id} className="w-full shrink-0 snap-center">
+          <li key={banner.id} className="w-full shrink-0 snap-center md:w-auto md:shrink">
             <Link
               href={banner.href}
               className={cn(
-                "relative flex h-36 items-center overflow-hidden rounded-card bg-gradient-to-br p-4",
+                "relative flex h-36 items-center overflow-hidden rounded-card bg-gradient-to-br p-4 md:h-44 lg:h-48 md:p-5",
                 toneClasses[banner.tone],
               )}
             >
@@ -41,7 +40,7 @@ export function PromoBannerPair() {
                 <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-white/80">
                   {banner.label}
                 </p>
-                <p className="mt-1 text-base font-bold leading-snug text-white">
+                <p className="mt-1 text-base font-bold leading-snug text-white md:text-lg">
                   {banner.title}
                 </p>
                 <span className="mt-2.5 inline-flex items-center gap-1 rounded-pill bg-surface px-3 py-1.5 text-xs font-semibold text-ink">
@@ -54,14 +53,14 @@ export function PromoBannerPair() {
                 alt=""
                 width={340}
                 height={210}
-                className="pointer-events-none absolute -right-1 bottom-0 w-[46%]"
+                className="pointer-events-none absolute -right-1 bottom-0 w-[46%] md:w-[42%]"
               />
             </Link>
           </li>
         ))}
       </ul>
 
-      <div className="mt-2.5 flex justify-center gap-1.5">
+      <div className="mt-2.5 flex justify-center gap-1.5 md:hidden">
         {promoBanners.map((banner, i) => (
           <button
             key={banner.id}

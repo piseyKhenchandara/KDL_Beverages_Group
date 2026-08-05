@@ -37,9 +37,8 @@ export interface DealOfTheMonthProps {
  * Countdown feature.
  *
  * The clock starts as `null` and is only filled in on the client: rendering a
- * live time during prerender would guarantee a hydration mismatch. The first
- * tick is scheduled on the next frame so the placeholder is never visible for
- * more than a frame.
+ * live time during prerender would guarantee a hydration mismatch.
+ * Mobile keeps the stacked card; tablet/desktop splits image and details.
  */
 export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
   const [remaining, setRemaining] = useState<Remaining | null>(null);
@@ -62,22 +61,24 @@ export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
   ];
 
   return (
-    <section className="px-4 pt-7">
+    <section className="px-4 pt-7 md:px-6 md:pt-9 lg:px-8">
       <SectionHeader title={km.sections.dealOfTheMonth} />
 
-      <div className="mt-3 overflow-hidden rounded-card border border-line bg-surface">
-        <div className="bg-surface-muted p-4">
+      <div className="mt-3 overflow-hidden rounded-card border border-line bg-surface md:grid md:grid-cols-2">
+        <div className="bg-surface-muted p-4 md:flex md:items-center md:justify-center md:p-8">
           <Image
             src={product.images[0]}
             alt={product.name}
             width={300}
             height={300}
-            className="mx-auto h-40 w-auto object-contain"
+            className="mx-auto h-40 w-auto object-contain md:h-56 lg:h-64"
           />
         </div>
 
-        <div className="p-4">
-          <h3 className="text-base font-bold leading-snug">{product.name}</h3>
+        <div className="p-4 md:flex md:flex-col md:justify-center md:p-6 lg:p-8">
+          <h3 className="text-base font-bold leading-snug md:text-xl lg:text-2xl">
+            {product.name}
+          </h3>
           <div className="mt-1.5">
             <Rating value={product.rating} reviewCount={product.reviewCount} />
           </div>
@@ -89,7 +90,7 @@ export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
             />
           </div>
 
-          <p className="mt-3.5 text-xs font-medium text-ink-soft">
+          <p className="mt-3.5 text-xs font-medium text-ink-soft md:mt-5">
             {km.promo.endsIn}
           </p>
           <ul className="mt-1.5 flex gap-2">
@@ -98,7 +99,7 @@ export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
                 key={unit.label}
                 className="flex-1 rounded-lg bg-surface-muted py-2 text-center"
               >
-                <span className="block text-lg font-bold leading-none tabular-nums">
+                <span className="block text-lg font-bold leading-none tabular-nums md:text-xl">
                   {unit.value === null
                     ? "--"
                     : String(unit.value).padStart(2, "0")}
@@ -113,7 +114,7 @@ export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
           <ButtonLink
             href={`/product/${product.slug}`}
             fullWidth
-            className="mt-4"
+            className="mt-4 md:mt-6 md:max-w-xs"
           >
             {km.promo.shopNow}
             <ArrowRightIcon className="size-4" strokeWidth={2.2} />

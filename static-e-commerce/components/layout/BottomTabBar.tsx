@@ -59,7 +59,7 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
   return (
     <nav
       aria-label={km.nav.menu}
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 shadow-bar backdrop-blur-sm pb-safe"
+      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 shadow-bar backdrop-blur-sm pb-safe md:hidden"
     >
       <ul className="flex">
         {tabs.map((tab) => {

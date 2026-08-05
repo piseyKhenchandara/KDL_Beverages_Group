@@ -47,15 +47,16 @@ export function ShopBrowser() {
 
   return (
     <div className="pb-8">
-      <div className="sticky top-[6.5rem] z-30 bg-surface/95 pb-2 pt-3 backdrop-blur-sm">
-        <div className="flex items-center gap-2 px-4">
-          <h1 className="flex-1 text-lg font-bold">{km.shop.title}</h1>
-          <p className="text-xs text-ink-soft">
+      {/* top offset: mobile two-row header ≈ 6.5rem; desktop single-row ≈ 4rem */}
+      <div className="sticky top-[6.5rem] z-30 bg-surface/95 pb-2 pt-3 backdrop-blur-sm md:top-16">
+        <div className="flex items-center gap-2 px-4 md:px-6 lg:px-8">
+          <h1 className="flex-1 text-lg font-bold md:text-xl">{km.shop.title}</h1>
+          <p className="text-xs text-ink-soft md:text-sm">
             {km.shop.resultCount(results.length)}
           </p>
         </div>
 
-        <div className="mt-2 flex gap-2 px-4">
+        <div className="mt-2 flex gap-2 px-4 md:max-w-md md:px-6 lg:px-8">
           <Button
             variant="outline"
             size="sm"
