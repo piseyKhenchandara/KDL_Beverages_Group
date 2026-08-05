@@ -118,6 +118,14 @@ export interface Dictionary {
     loading: string; currencyNote: string; optional: string;
     required: string; styleguide: string;
   };
+  profile: {
+    title: string; greeting: string; memberSince: string; info: string;
+    name: string; phone: string; email: string; address: string;
+    edit: string; orders: string; orderNumber: string; orderDate: string;
+    orderTotal: string; orderStatus: string; statusDelivered: string;
+    statusPending: string; statusCancelled: string; noOrders: string;
+    viewDetails: string; logout: string; language: string;
+  };
 }
 
 /** Both dictionaries in one map. */

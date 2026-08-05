@@ -256,6 +256,30 @@ export const km = {
     required: "ត្រូវបំពេញ",
     styleguide: "សៀវភៅរចនា",
   },
+
+  profile: {
+    title: "គណនីរបស់ខ្ញុំ",
+    greeting: "សួស្តី",
+    memberSince: "ជាសមាជិកតាំងពី",
+    info: "ព័ត៌មានគណនី",
+    name: "ឈ្មោះពេញ",
+    phone: "លេខទូរស័ព្ទ",
+    email: "អាសយដ្ឋានអ៊ីមែល",
+    address: "អាសយដ្ឋានលំនាំដើម",
+    edit: "កែប្រែគណនី",
+    orders: "ប្រវត្តិការបញ្ជាទិញ",
+    orderNumber: "លេខបញ្ជាទិញ",
+    orderDate: "កាលបរិច្ឆេទ",
+    orderTotal: "សរុប",
+    orderStatus: "ស្ថានភាព",
+    statusDelivered: "បានដឹកជញ្ជូន",
+    statusPending: "កំពុងរង់ចាំ",
+    statusCancelled: "បានបោះបង់",
+    noOrders: "អ្ននកមិនទាន់មានការបញ្ជាទិញនៅឡើយទេ។",
+    viewDetails: "មើលលម្អិត",
+    logout: "ចេញពីគណនី",
+    language: "ភាសា",
+  },
 } as const;
 
 export type KmDictionary = typeof km;

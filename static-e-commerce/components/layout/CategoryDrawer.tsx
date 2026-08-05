@@ -38,6 +38,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
 
   const pageLinks = [
     { href: "/", label: t.nav.home },
+    { href: "/profile", label: t.profile.title },
     { href: "/shop", label: t.shop.title },
     { href: "/cart", label: t.cart.title },
     { href: "/checkout", label: t.checkout.title },

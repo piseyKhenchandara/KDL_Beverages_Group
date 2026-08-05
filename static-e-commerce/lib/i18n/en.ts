@@ -256,6 +256,30 @@ export const en = {
     required: "Required",
     styleguide: "Style guide",
   },
+
+  profile: {
+    title: "My Profile",
+    greeting: "Hello",
+    memberSince: "Member since",
+    info: "Account Information",
+    name: "Full name",
+    phone: "Phone number",
+    email: "Email address",
+    address: "Default address",
+    edit: "Edit profile",
+    orders: "Order History",
+    orderNumber: "Order #",
+    orderDate: "Date",
+    orderTotal: "Total",
+    orderStatus: "Status",
+    statusDelivered: "Delivered",
+    statusPending: "Pending",
+    statusCancelled: "Cancelled",
+    noOrders: "You haven't placed any orders yet.",
+    viewDetails: "View details",
+    logout: "Log out",
+    language: "Language",
+  },
 } as const;
 
 export type EnDictionary = typeof en;
