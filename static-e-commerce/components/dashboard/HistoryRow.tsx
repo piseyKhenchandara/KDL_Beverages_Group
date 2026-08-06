@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
 import type { Delivery, DeliveryStatus } from "@/lib/data/deliveries";
 
-/** Compact history row — one line per past delivery. */
+/** Compact history row — foodpanda style: more padding, cleaner. */
 export function HistoryRow({
   delivery,
   locale,
@@ -24,18 +24,18 @@ export function HistoryRow({
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5">
+    <div className="flex items-center justify-between gap-3 py-3">
       <div className="min-w-0">
-        <p className="text-sm font-medium">{delivery.id}</p>
+        <p className="text-sm font-semibold">{delivery.id}</p>
         <p className="text-xs text-ink-faint">
           {delivery.customer[locale]} · {delivery.items} {locale === "km" ? "មុខ" : delivery.items === 1 ? "item" : "items"}
         </p>
       </div>
       <div className="shrink-0 text-right">
-        <p className="text-sm font-semibold">{formatUsd(delivery.totalCents)}</p>
+        <p className="text-sm font-bold">{formatUsd(delivery.totalCents)}</p>
         <span
           className={cn(
-            "inline-flex rounded-pill px-2 py-0.5 text-[0.65rem] font-semibold",
+            "mt-0.5 inline-flex rounded-pill px-2.5 py-0.5 text-[0.7rem] font-semibold",
             statusStyles[delivery.status],
           )}
         >

@@ -1,11 +1,10 @@
 "use client";
 
 import { PackageIcon, TruckIcon, MapPinIcon, CheckIcon, CloseIcon } from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
 import type { DeliveryStatus } from "@/lib/data/deliveries";
 
-/** Vertical progress timeline. Each step is a status from the delivery's
- *  timeline. The active step (matching the delivery's current status) is
- *  highlighted; completed steps are dimmed; upcoming steps are outlined. */
+/** Horizontal progress stepper — foodpanda style: icons connected by a line. */
 export function ProgressStepper({
   events,
   currentStatus,
@@ -27,49 +26,61 @@ export function ProgressStepper({
   }
 
   return (
-    <ol className="space-y-0">
-      {events.map((event, i) => {
-        const state = stepState(event.status);
-        const Icon = iconForStatus(event.status);
-        return (
-          <li key={`${event.time}-${event.status}`} className="relative flex gap-3 pb-5 last:pb-0">
-            {/* Rail */}
-            {i < events.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute left-[15px] top-10 h-[calc(100%-2.5rem)] w-0.5 bg-line"
-              />
-            )}
-            {/* Marker */}
-            <span
-              className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full ${
-                state === "completed"
-                  ? "bg-brand-dark text-white"
-                  : state === "active"
-                    ? "bg-brand-dark text-white ring-4 ring-mint"
-                    : "border border-line bg-surface-muted text-ink-faint"
-              }`}
-            >
-              <Icon className="size-3.5" strokeWidth={2} />
-            </span>
-            {/* Content */}
-            <div className="min-w-0 flex-1 pt-0.5">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-ink-faint">{event.time}</span>
+    <div className="overflow-x-auto no-scrollbar">
+      <ol className="flex min-w-max items-start gap-0">
+        {events.map((event, i) => {
+          const state = stepState(event.status);
+          const Icon = iconForStatus(event.status);
+          const isLast = i === events.length - 1;
+
+          return (
+            <li key={`${event.time}-${event.status}`} className="flex items-start">
+              {/* Step column */}
+              <div className="flex flex-col items-center gap-2">
+                {/* Marker */}
                 <span
-                  className={`text-sm font-semibold ${
-                    state === "upcoming" ? "text-ink-faint" : "text-ink"
-                  }`}
+                  className={cn(
+                    "relative z-10 grid size-9 shrink-0 place-items-center rounded-full transition-all",
+                    state === "completed"
+                      ? "bg-brand-dark text-white"
+                      : state === "active"
+                        ? "bg-brand-dark text-white ring-4 ring-mint"
+                        : "border-2 border-line bg-surface text-ink-faint",
+                  )}
                 >
-                  {event.title}
+                  <Icon className="size-4" strokeWidth={2} />
                 </span>
+                {/* Label */}
+                <div className="w-20 text-center">
+                  <p
+                    className={cn(
+                      "text-[0.7rem] font-semibold leading-tight",
+                      state === "upcoming" ? "text-ink-faint" : "text-ink",
+                    )}
+                  >
+                    {event.title}
+                  </p>
+                  <p className="mt-0.5 text-[0.65rem] text-ink-faint">{event.time}</p>
+                </div>
               </div>
-              <p className="mt-0.5 text-xs text-ink-soft">{event.description}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+
+              {/* Connector rail */}
+              {!isLast && (
+                <span
+                  className={cn(
+                    "mt-4 h-0.5 w-8",
+                    stepState(events[i + 1].status) === "completed" ||
+                      (cancelled && events[i + 1].status !== "pending")
+                      ? "bg-brand-dark"
+                      : "bg-line",
+                  )}
+                />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

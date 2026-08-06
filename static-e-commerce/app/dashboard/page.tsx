@@ -14,6 +14,8 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { DeliveryCard } from "@/components/dashboard/DeliveryCard";
 import { ProgressStepper } from "@/components/dashboard/ProgressStepper";
 import { HistoryRow } from "@/components/dashboard/HistoryRow";
+import { DriverCard } from "@/components/dashboard/DriverCard";
+import { PromoBanner } from "@/components/dashboard/PromoBanner";
 
 type Tab = "customer" | "driver";
 
@@ -31,22 +33,25 @@ export default function DashboardPage() {
   return (
     <div className="pb-8">
       {/* Header */}
-      <section className="bg-gradient-to-b from-brand-dark to-brand-deep px-4 py-6 text-white md:px-6 lg:px-8">
+      <section className="bg-gradient-to-b from-brand-dark to-brand-deep px-4 pb-5 pt-5 text-white md:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <h1 className="text-lg font-bold">{t.dashboard.title}</h1>
+          <div>
+            <p className="text-xs text-white/60">{t.dashboard.title}</p>
+            <h1 className="text-xl font-bold">Dashboard</h1>
+          </div>
           <LanguageSwitcher />
         </div>
 
         {/* Tab switcher */}
-        <div className="mt-4 inline-flex overflow-hidden rounded-pill border border-white/30">
+        <div className="mt-4 inline-flex w-full overflow-hidden rounded-pill border border-white/20">
           {(["customer", "driver"] as Tab[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
               className={cn(
-                "px-4 py-1.5 text-sm font-medium transition-colors",
-                tab === key ? "bg-white text-brand-dark" : "text-white/80 hover:text-white",
+                "flex-1 px-4 py-2 text-sm font-semibold transition-colors",
+                tab === key ? "bg-white text-brand-dark" : "text-white/70 hover:text-white",
               )}
             >
               {key === "customer" ? t.dashboard.customerTab : t.dashboard.driverTab}
@@ -93,20 +98,28 @@ function CustomerView({
   return (
     <>
       {/* Stats */}
-      <section className="px-4 pt-5 md:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <section className="px-4 pt-4 md:px-6 lg:px-8">
+        <div className="grid grid-cols-3 gap-2.5">
           <StatCard icon={<TruckIcon className="size-5" />} value={active.length} label={t.dashboard.statActive} />
           <StatCard icon={<PackageIcon className="size-5" />} value={totalItemsToday} label={t.dashboard.statItemsToday} />
           <StatCard icon={<CheckIcon className="size-5" />} value={completed.length} label={t.dashboard.statWeekly} />
         </div>
       </section>
 
+      {/* Promo */}
+      <section className="px-4 pt-4 md:px-6 lg:px-8">
+        <PromoBanner
+          title={{ km: "ដឹកជញ្ជូនឥតគិតថ្លៃ", en: "Free delivery" }[locale]}
+          subtitle={{ km: "សម្រាប់ការបញ្ជាទិញលើស $20", en: "On orders over $20" }[locale]}
+        />
+      </section>
+
       {/* Active deliveries */}
-      <section className="px-4 pt-6 md:px-6 lg:px-8">
-        <h2 className="text-base font-semibold">{t.dashboard.activeDeliveries}</h2>
-        <div className="mt-3 space-y-2">
+      <section className="px-4 pt-5 md:px-6 lg:px-8">
+        <h2 className="text-base font-bold">{t.dashboard.activeDeliveries}</h2>
+        <div className="mt-3 space-y-3">
           {active.length === 0 ? (
-            <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-ink-faint">
+            <p className="rounded-card border border-line bg-surface p-8 text-center text-sm text-ink-faint shadow-card">
               {t.dashboard.noActive}
             </p>
           ) : (
@@ -124,10 +137,10 @@ function CustomerView({
 
       {/* Tracking timeline for the first active delivery */}
       {active[0] && (
-        <section className="px-4 pt-6 md:px-6 lg:px-8">
-          <h2 className="text-base font-semibold">{t.dashboard.tracking}</h2>
+        <section className="px-4 pt-5 md:px-6 lg:px-8">
+          <h2 className="text-base font-bold">{t.dashboard.tracking}</h2>
           <p className="mt-0.5 text-xs text-ink-faint">{active[0].id}</p>
-          <div className="mt-3 rounded-card border border-line bg-surface p-4">
+          <div className="mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
             <ProgressStepper
               events={active[0].timeline.map((e) => ({
                 ...e,
@@ -137,13 +150,22 @@ function CustomerView({
               currentStatus={active[0].status}
             />
           </div>
+          {active[0].driver && (
+            <div className="mt-3">
+              <DriverCard
+                name={active[0].driver.name}
+                phone={active[0].driver.phone}
+                vehicle={active[0].driver.vehicle}
+              />
+            </div>
+          )}
         </section>
       )}
 
       {/* History */}
-      <section className="px-4 pt-6 md:px-6 lg:px-8">
-        <h2 className="text-base font-semibold">{t.dashboard.history}</h2>
-        <div className="mt-2 rounded-card border border-line bg-surface px-3.5 divide-y divide-line">
+      <section className="px-4 pt-5 md:px-6 lg:px-8">
+        <h2 className="text-base font-bold">{t.dashboard.history}</h2>
+        <div className="mt-2 rounded-card border border-line bg-surface px-4 shadow-card divide-y divide-line">
           {completed.map((d) => (
             <HistoryRow key={d.id} delivery={d} locale={locale} statusLabel={statusLabel(d.status)} />
           ))}
@@ -167,13 +189,13 @@ function DriverView({
   const { t } = useLocale();
   const assigned = active.length;
   const done = completed.filter((d) => d.status === "delivered").length;
-  const remaining = assigned - done;
+  const remaining = assigned;
 
   return (
     <>
       {/* Stats */}
-      <section className="px-4 pt-5 md:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <section className="px-4 pt-4 md:px-6 lg:px-8">
+        <div className="grid grid-cols-3 gap-2.5">
           <StatCard icon={<PackageIcon className="size-5" />} value={assigned} label={t.dashboard.statAssigned} />
           <StatCard icon={<CheckIcon className="size-5" />} value={done} label={t.dashboard.statCompleted} />
           <StatCard icon={<ClockIcon className="size-5" />} value={remaining} label={t.dashboard.statRemaining} />
@@ -181,12 +203,12 @@ function DriverView({
       </section>
 
       {/* Route list */}
-      <section className="px-4 pt-6 md:px-6 lg:px-8">
-        <h2 className="text-base font-semibold">{t.dashboard.route}</h2>
-        <div className="mt-3 space-y-2">
+      <section className="px-4 pt-5 md:px-6 lg:px-8">
+        <h2 className="text-base font-bold">{t.dashboard.route}</h2>
+        <div className="mt-3 space-y-3">
           {active.map((d, i) => (
             <div key={d.id}>
-              <div className="mb-1 flex items-center gap-2 px-1">
+              <div className="mb-1.5 flex items-center gap-2 px-0.5">
                 <span className="grid size-5 place-items-center rounded-full bg-brand-dark text-[0.65rem] font-bold text-white">
                   {i + 1}
                 </span>
@@ -206,15 +228,15 @@ function DriverView({
       </section>
 
       {/* Progress */}
-      <section className="px-4 pt-6 md:px-6 lg:px-8">
-        <h2 className="text-base font-semibold">{t.dashboard.progress}</h2>
-        <div className="mt-3 rounded-card border border-line bg-surface p-4">
+      <section className="px-4 pt-5 md:px-6 lg:px-8">
+        <h2 className="text-base font-bold">{t.dashboard.progress}</h2>
+        <div className="mt-3 rounded-card border border-line bg-surface p-4 shadow-card">
           <ProgressStepper
             events={[
-              { time: "08:00", status: "pending" as const, title: "Shift started", description: "Checked in for today's route" },
-              { time: "13:20", status: "picked_up" as const, title: "Pickups complete", description: "All packages collected from store" },
-              { time: "14:00", status: "in_transit" as const, title: "Delivering", description: `${remaining} stops remaining` },
-              { time: "17:00", status: "delivered" as const, title: "Shift ends", description: "All deliveries completed" },
+              { time: "08:00", status: "pending" as const, title: locale === "km" ? "ចាប់ផ្តើមការងារ" : "Shift started", description: locale === "km" ? "ពិនិត្យចូលសម្រាប់ខ្សែបន្ទាត់ថ្ងៃនេះ" : "Checked in for today's route" },
+              { time: "13:20", status: "picked_up" as const, title: locale === "km" ? "បានយកកញ្ចប់" : "Pickups complete", description: locale === "km" ? "បានយកកញ្ចប់ទាំងអស់ពីហាង" : "All packages collected from store" },
+              { time: "14:00", status: "in_transit" as const, title: locale === "km" ? "កំពុងដឹកជញ្ជូន" : "Delivering", description: locale === "km" ? `${remaining} កន្លែងនៅសល់` : `${remaining} stops remaining` },
+              { time: "17:00", status: "delivered" as const, title: locale === "km" ? "បញ្ចប់ការងារ" : "Shift ends", description: locale === "km" ? "ការដឹកជញ្ជូនទាំងអស់បានបញ្ចប់" : "All deliveries completed" },
             ]}
             currentStatus="in_transit"
           />
@@ -222,9 +244,9 @@ function DriverView({
       </section>
 
       {/* History */}
-      <section className="px-4 pt-6 md:px-6 lg:px-8">
-        <h2 className="text-base font-semibold">{t.dashboard.history}</h2>
-        <div className="mt-2 rounded-card border border-line bg-surface px-3.5 divide-y divide-line">
+      <section className="px-4 pt-5 md:px-6 lg:px-8">
+        <h2 className="text-base font-bold">{t.dashboard.history}</h2>
+        <div className="mt-2 rounded-card border border-line bg-surface px-4 shadow-card divide-y divide-line">
           {completed.map((d) => (
             <HistoryRow key={d.id} delivery={d} locale={locale} statusLabel={statusLabel(d.status)} />
           ))}
