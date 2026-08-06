@@ -15,13 +15,22 @@ export interface DeliveryEvent {
   description: Record<Locale, string>;
 }
 
+export interface DeliveryItem {
+  name: Record<Locale, string>;
+  quantity: number;
+  priceCents: number;
+}
+
 export interface Delivery {
   id: string;
   customer: Record<Locale, string>;
   phone: string;
   address: Record<Locale, string>;
+  instructions?: Record<Locale, string>;
   items: number;
+  itemDetails: DeliveryItem[];
   totalCents: number;
+  deliveryFeeCents: number;
   status: DeliveryStatus;
   placedAt: string;
   eta: string;
@@ -39,7 +48,14 @@ export const deliveries: Delivery[] = [
       km: "ផ្ទះលេខ ១២, ផ្លូវ ២៧១, បឹងកក់, ភ្នំពេញ",
       en: "House 12, Street 271, Boeung Kak, Phnom Penh",
     },
+    instructions: { km: "ឡើងជាន់ ២ ទ្វារខាងស្តាំ", en: "2nd floor, door on the right" },
     items: 3,
+    itemDetails: [
+      { name: { km: "ផ្កាខាត់ណាស្រស់", en: "Fresh Broccoli" }, quantity: 1, priceCents: 299 },
+      { name: { km: "ការ៉ុតសរីរាង្គ", en: "Organic Carrots" }, quantity: 2, priceCents: 199 },
+      { name: { km: "ស្វាយកែវរមៀត", en: "Keo Romiet Mango" }, quantity: 1, priceCents: 399 },
+    ],
+    deliveryFeeCents: 150,
     totalCents: 1247,
     status: "in_transit",
     placedAt: "2026-08-05",
@@ -61,7 +77,15 @@ export const deliveries: Delivery[] = [
       km: "ផ្ទះលេខ ៨៨, ផ្លូវ ១៩៩, ទួលគោក, ភ្នំពេញ",
       en: "House 88, Street 199, Tuol Kork, Phnom Penh",
     },
+    instructions: { km: "ទ្វារក្រហម ខាងក្រោយផ្ទះ", en: "Red gate, behind the house" },
     items: 5,
+    itemDetails: [
+      { name: { km: "សាច់គោស្រស់", en: "Fresh Beef" }, quantity: 1, priceCents: 4099 },
+      { name: { km: "ភ្លៅមាន់", en: "Whole Chicken" }, quantity: 1, priceCents: 3099 },
+      { name: { km: "ទំពាំងបាយជូរ", en: "Seedless Grapes" }, quantity: 1, priceCents: 549 },
+      { name: { km: "ទឹកដោះគោស្រស់", en: "Fresh Milk" }, quantity: 2, priceCents: 249 },
+    ],
+    deliveryFeeCents: 150,
     totalCents: 3299,
     status: "picked_up",
     placedAt: "2026-08-05",
@@ -83,7 +107,13 @@ export const deliveries: Delivery[] = [
       km: "ផ្ទះលេខ ៣៤, ផ្លូវ ៣៦០, បឹងប្រាក់, ភ្នំពេញ",
       en: "House 34, Street 360, Boeung Prokat, Phnom Penh",
     },
+    instructions: { km: "ទូរស័ព្ទមុនទំនលើក", en: "Call before delivering" },
     items: 2,
+    itemDetails: [
+      { name: { km: "ប៊ីតរូតស្រស់", en: "Fresh Beetroot" }, quantity: 2, priceCents: 299 },
+      { name: { km: "ត្រសក់ខ្ចី", en: "Fresh Cucumber" }, quantity: 3, priceCents: 129 },
+    ],
+    deliveryFeeCents: 150,
     totalCents: 899,
     status: "pending",
     placedAt: "2026-08-05",
@@ -104,6 +134,11 @@ export const deliveries: Delivery[] = [
       en: "House 77, Street 110, Chrang Chamreh, Phnom Penh",
     },
     items: 4,
+    itemDetails: [
+      { name: { km: "អង្ករផ្កាម្លិះ", en: "Phka Romduol Rice" }, quantity: 1, priceCents: 1899 },
+      { name: { km: "ប្រេងចម្អិនអាហារ", en: "Cooking Oil" }, quantity: 1, priceCents: 429 },
+    ],
+    deliveryFeeCents: 0,
     totalCents: 2149,
     status: "delivered",
     placedAt: "2026-08-04",
@@ -125,6 +160,10 @@ export const deliveries: Delivery[] = [
       en: "House 56, Street 278, Kampong Speu, Phnom Penh",
     },
     items: 1,
+    itemDetails: [
+      { name: { km: "ពងមាន់ស្រស់", en: "Fresh Eggs" }, quantity: 2, priceCents: 329 },
+    ],
+    deliveryFeeCents: 150,
     totalCents: 549,
     status: "delivered",
     placedAt: "2026-08-03",
@@ -146,6 +185,11 @@ export const deliveries: Delivery[] = [
       en: "House 23, Street 173, Toul Svay Prey, Phnom Penh",
     },
     items: 2,
+    itemDetails: [
+      { name: { km: "សាច់ជ្រូកស្រស់", en: "Fresh Pork" }, quantity: 1, priceCents: 2899 },
+      { name: { km: "ផ្លែក្រូចពោធិសាត់", en: "Pursat Orange" }, quantity: 2, priceCents: 249 },
+    ],
+    deliveryFeeCents: 150,
     totalCents: 1099,
     status: "cancelled",
     placedAt: "2026-08-02",

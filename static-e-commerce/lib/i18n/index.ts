@@ -140,6 +140,28 @@ export interface Dictionary {
     phone: string; driver: string; vehicle: string; timeWindow: string;
     noActive: string; viewDetails: string;
   };
+  delivery: {
+    title: string; online: string; offline: string; rating: string;
+    assigned: string; completed: string; earnings: string; today: string;
+    activeList: string; history: string; call: string; navigate: string;
+    statusActions: {
+      pickUp: string; startDelivery: string; markArrived: string; complete: string;
+    };
+    statusLabels: {
+      pending: string; picked_up: string; in_transit: string;
+      arrived: string; delivered: string; cancelled: string;
+    };
+  };
+  tracking: {
+    title: string; orderNumber: string; estimatedArrival: string;
+    driverInfo: string; deliveryAddress: string; instructions: string;
+    orderItems: string; subtotal: string; deliveryFee: string; total: string;
+    callDriver: string;
+    statusLabels: {
+      pending: string; picked_up: string; in_transit: string;
+      arrived: string; delivered: string; cancelled: string;
+    };
+  };
 }
 
 /** Both dictionaries in one map. */
