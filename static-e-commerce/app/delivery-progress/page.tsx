@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
 import { deliveries } from "@/lib/data/deliveries";
 import { ProgressStepper } from "@/components/dashboard/ProgressStepper";
+import { DeliveryMap } from "@/components/dashboard/DeliveryMap";
 
 /** Client tracking view — shows a single delivery's progress.
  *  In a real app the delivery ID would come from the URL. Here we use the
@@ -52,6 +53,11 @@ export default function DeliveryProgressPage() {
             currentStatus={delivery.status}
           />
         </div>
+      </section>
+
+      {/* Live tracking map */}
+      <section className="px-4 pt-5 md:px-6 lg:px-8">
+        <DeliveryMap status={delivery.status} />
       </section>
 
       {/* Driver info */}

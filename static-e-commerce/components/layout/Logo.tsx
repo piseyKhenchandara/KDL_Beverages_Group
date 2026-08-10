@@ -12,27 +12,22 @@ export interface LogoProps {
 export function Logo({ className, size = "sm" }: LogoProps) {
   const { t } = useLocale();
 
+  const dimension = size === "sm" ? 28 : 36;
+
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-1.5", className)}
+      className={cn("inline-flex items-center", className)}
       aria-label={t.brand.name}
     >
       <Image
-        src="/placeholders/logo-basket.svg"
-        alt=""
-        width={size === "sm" ? 26 : 32}
-        height={size === "sm" ? 26 : 32}
+        src="/logo.png"
+        alt={t.brand.name}
+        width={dimension}
+        height={dimension}
         className="shrink-0"
+        priority
       />
-      <span
-        className={cn(
-          "font-bold leading-none text-ink",
-          size === "sm" ? "text-lg" : "text-xl",
-        )}
-      >
-        {t.brand.short}
-      </span>
     </Link>
   );
 }
