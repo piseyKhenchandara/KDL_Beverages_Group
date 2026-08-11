@@ -30,7 +30,7 @@ export function OrderSuccess({ orderNumber }: OrderSuccessProps) {
         {t.checkout.success.mockNotice}
       </p>
 
-      <ButtonLink href="/" className="mt-6">
+      <ButtonLink href="/delivery-progress" className="mt-6">
         {t.checkout.success.backHome}
       </ButtonLink>
     </div>

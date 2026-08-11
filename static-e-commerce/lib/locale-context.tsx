@@ -20,6 +20,7 @@ export interface LocaleContextValue {
   setLocale: (locale: Locale) => void;
   /** The active dictionary — use `t.brand.name` etc. in components. */
   t: ReturnType<typeof getDictionary>;
+  mounted: boolean;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -29,35 +30,50 @@ const STORAGE_KEY = "locale";
 /** SSR + jsdom safe: always default to Khmer on the server so there is never a
  *  hydration mismatch. The real value is read from localStorage after mount. */
 function getInitialLocale(): Locale {
-  if (typeof window === "undefined") return DEFAULT_LOCALE;
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return isLocale(stored) ? stored : DEFAULT_LOCALE;
-  } catch {
-    return DEFAULT_LOCALE;
-  }
+  return DEFAULT_LOCALE;
 }
 
+/** SSR + jsdom safe: reads stored locale from localStorage if mounted on client side.
+ *  Uses useSyncExternalStore or mounted check to avoid hydration mismatch. */
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (isLocale(stored)) {
+        setLocaleState(stored);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Keep localStorage and <html lang> in sync whenever the locale changes.
   useEffect(() => {
+    if (!mounted) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
     } catch {
       // ignore quota / privacy-mode errors
     }
     document.documentElement.lang = locale;
-  }, [locale]);
+  }, [locale, mounted]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
   }, []);
 
   const value = useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale, t: getDictionary(locale) }),
-    [locale, setLocale],
+    () => ({
+      locale,
+      setLocale,
+      t: getDictionary(locale),
+      mounted,
+    }),
+    [locale, setLocale, mounted],
   );
 
   return (

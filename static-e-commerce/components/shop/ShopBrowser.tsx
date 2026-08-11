@@ -51,7 +51,9 @@ export function ShopBrowser() {
       {/* top offset: mobile two-row header ≈ 6.5rem; desktop single-row ≈ 4rem */}
       <div className="sticky top-[6.5rem] z-30 bg-surface/95 pb-2 pt-3 backdrop-blur-sm md:top-16">
         <div className="flex items-center gap-2 px-4 md:px-6 lg:px-8">
-          <h1 className="flex-1 text-lg font-bold md:text-xl">{t.shop.title}</h1>
+          <h1 className="flex-1 text-lg font-bold md:text-xl" suppressHydrationWarning>
+          {t.shop.title}
+        </h1>
           <p className="text-xs text-ink-soft md:text-sm">
             {t.shop.resultCount(results.length)}
           </p>

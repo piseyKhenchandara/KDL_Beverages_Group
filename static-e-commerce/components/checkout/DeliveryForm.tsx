@@ -8,6 +8,7 @@ import {
   type DeliveryErrors,
 } from "@/lib/checkout";
 import { useLocale } from "@/lib/locale-context";
+import { LocationPickerMap } from "./LocationPickerMap";
 
 export interface DeliveryFormProps {
   values: DeliveryDetails;
@@ -27,6 +28,14 @@ export function DeliveryForm({ values, errors, onChange }: DeliveryFormProps) {
 
   function set<K extends keyof DeliveryDetails>(key: K, value: string) {
     onChange({ ...values, [key]: value });
+  }
+
+  function handleSelectMapLocation(location: { address: string; province: string }) {
+    onChange({
+      ...values,
+      address: location.address,
+      province: location.province,
+    });
   }
 
   const fieldClass = (invalid: boolean) =>
@@ -86,7 +95,7 @@ export function DeliveryForm({ values, errors, onChange }: DeliveryFormProps) {
         </label>
         <select
           id={`${ids}-province`}
-          value={values.province}
+          value={values.province || "រាជធានីភ្នំពេញ"}
           onChange={(event) => set("province", event.target.value)}
           aria-invalid={Boolean(errors.province)}
           aria-describedby={errors.province ? `${ids}-province-error` : undefined}
@@ -133,6 +142,12 @@ export function DeliveryForm({ values, errors, onChange }: DeliveryFormProps) {
             {t.checkout.errors[errors.address as keyof typeof t.checkout.errors]}
           </p>
         )}
+
+        {/* Embedded Interactive Map for selecting Phnom Penh locations directly */}
+        <LocationPickerMap
+          onSelectLocation={handleSelectMapLocation}
+          selectedAddress={values.address}
+        />
       </div>
 
       <div>

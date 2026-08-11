@@ -25,7 +25,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 96,
     addedAt: "2026-05-02",
-    images: ["/products/leafy-greens/spinach.png", "/products/leafy-greens/celery.png"],
+    images: ["/products/leafy-greens/broccoli-white-bg.png", "/products/leafy-greens/celery.png"],
     description: {
       km: "ផ្កាខាត់ណាបារាំងស្រស់ ប្រមូលផលរាល់ព្រឹកពីសួនក្នុងស្រុក។ គ្មានសារធាតុគីមី សម្បូរជាតិសរសៃ និងវីតាមីន សមស្របសម្រាប់ឆា ស៊ុប ឬចំហុយ។",
       en: "Fresh French broccoli, harvested each morning from local gardens. No chemicals, rich in fibre and vitamins — great for stir-fries, soups, or steaming.",

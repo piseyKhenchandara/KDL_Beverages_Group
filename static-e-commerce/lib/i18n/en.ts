@@ -213,7 +213,7 @@ export const en = {
       title: "Order placed",
       body: "Thank you for your order. We will contact you shortly.",
       orderNumber: "Order number",
-      backHome: "Back to home",
+      backHome: "Check Delivery Progress",
       mockNotice: "This is a demo order — nothing will be shipped",
     },
   },

@@ -39,7 +39,13 @@ export function CheckoutFlow() {
   ];
 
   const [step, setStep] = useState(0);
-  const [delivery, setDelivery] = useState<DeliveryDetails>(emptyDelivery);
+  const [delivery, setDelivery] = useState<DeliveryDetails>({
+    name: "",
+    phone: "",
+    province: "រាជធានីភ្នំពេញ",
+    address: "ផ្លូវ ៥១, សង្កាត់បឹងកេងកង ១, ខណ្ឌបឹងកេងកង, ភ្នំពេញ",
+    note: "",
+  });
   const [errors, setErrors] = useState<DeliveryErrors>({});
   const [payment, setPayment] = useState<PaymentMethodId>("aba");
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
