@@ -363,6 +363,33 @@ export const en = {
       delivered: "Delivered",
       cancelled: "Cancelled",
     },
+    bottomSheet: {
+      confirmedTitle: "Order Confirmed",
+      confirmedBody: "Store is preparing your order",
+      toPickupTitle: "Going to Pickup",
+      toPickupBody: "Driver is heading to the store",
+      deliveringTitle: "Out for Delivery",
+      deliveringBody: "Driver is on the way to you",
+      nearbyTitle: "Almost There!",
+      nearbyBody: "Driver will arrive in",
+      arrivedTitle: "Driver Has Arrived",
+      arrivedBody: "Please check your order.",
+      cancelledTitle: "Cancelled",
+      cancelledBody: "This order has been cancelled",
+      etaMinutes: (n: number) => `About ${n} min`,
+      distance: (km: number) => `${km} km`,
+    },
+    menu: {
+      help: "Help",
+      report: "Report Issue",
+      leave: "Leave Tracking",
+    },
+    driver: {
+      yourDriver: "Your Driver",
+      rating: "Rating",
+      call: "Call",
+      chat: "Chat",
+    },
   },
 } as const;
 

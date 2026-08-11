@@ -12,12 +12,12 @@ export interface LogoProps {
 export function Logo({ className, size = "sm" }: LogoProps) {
   const { t } = useLocale();
 
-  const dimension = size === "sm" ? 28 : 36;
+  const dimension = size === "sm" ? 40 : 56;
 
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center", className)}
+      className={cn("inline-flex items-center gap-2", className)}
       aria-label={t.brand.name}
     >
       <Image
@@ -28,6 +28,14 @@ export function Logo({ className, size = "sm" }: LogoProps) {
         className="shrink-0"
         priority
       />
+      <span
+        className={cn(
+          "font-bold leading-tight text-brand-dark",
+          size === "sm" ? "text-base" : "text-lg",
+        )}
+      >
+        {t.brand.name}
+      </span>
     </Link>
   );
 }

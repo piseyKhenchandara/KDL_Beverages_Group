@@ -363,6 +363,33 @@ export const km = {
       delivered: "បានដឹកជញ្ជូន",
       cancelled: "បានបោះបង់",
     },
+    bottomSheet: {
+      confirmedTitle: "បានទទួលការបញ្ជាទិញ",
+      confirmedBody: "ហាងកំពុងរៀបចំការបញ្ជាទិញ",
+      toPickupTitle: "កំពុងទៅយកទំនិញ",
+      toPickupBody: "អ្នកដឹកជញ្ជូនកំពុងទៅកាន់ហាង",
+      deliveringTitle: "កំពុងដឹកជញ្ជូន",
+      deliveringBody: "អ្នកដឹកជញ្ជូនកំពុងមកកាន់អ្នក",
+      nearbyTitle: "ជិតដល់ហើយ!",
+      nearbyBody: "អ្នកដឹកជញ្ជូននឹងមកដល់ក្នុង",
+      arrivedTitle: "អ្នកដឹកជញ្ជូនបានមកដល់",
+      arrivedBody: "សូមពិនិត្យទំនិញរបស់អ្នក។",
+      cancelledTitle: "បានបោះបង់",
+      cancelledBody: "ការបញ្ជាទិញត្រូវបានបោះបង់",
+      etaMinutes: (n: number) => `ប្រហែល ${n} នាទី`,
+      distance: (km: number) => `${km} km`,
+    },
+    menu: {
+      help: "ជំនួយ",
+      report: "រាយការណ៍បញ្ហា",
+      leave: "ចាកចេញពីការតាមដាន",
+    },
+    driver: {
+      yourDriver: "អ្នកដឹកជញ្ជូន",
+      rating: "ការវាយតម្លៃ",
+      call: "ទូរស័ព្ទ",
+      chat: "ផ្ញើសារ",
+    },
   },
 } as const;
 

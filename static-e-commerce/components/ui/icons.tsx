@@ -259,3 +259,24 @@ export const ClockIcon = (p: IconProps) => (
     <path d="M12 7.5V12l3 1.5" />
   </Outline>
 );
+
+export const ChatIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <path d="M4 5h16v12H8l-4 4V5Z" />
+  </Outline>
+);
+
+export const MoreIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="18" r="1.5" fill="currentColor" stroke="none" />
+  </Outline>
+);
+
+export const CrosshairIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+  </Outline>
+);

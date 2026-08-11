@@ -161,6 +161,17 @@ export interface Dictionary {
       pending: string; picked_up: string; in_transit: string;
       arrived: string; delivered: string; cancelled: string;
     };
+    bottomSheet: {
+      confirmedTitle: string; confirmedBody: string;
+      toPickupTitle: string; toPickupBody: string;
+      deliveringTitle: string; deliveringBody: string;
+      nearbyTitle: string; nearbyBody: string;
+      arrivedTitle: string; arrivedBody: string;
+      cancelledTitle: string; cancelledBody: string;
+      etaMinutes: (n: number) => string; distance: (km: number) => string;
+    };
+    menu: { help: string; report: string; leave: string };
+    driver: { yourDriver: string; rating: string; call: string; chat: string };
   };
 }
 
