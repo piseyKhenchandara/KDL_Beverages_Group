@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { OrderSummary } from "@/components/cart/OrderSummary";
-import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import {
   ArrowRightIcon,
   ChevronLeftIcon,
@@ -37,7 +37,6 @@ import { Stepper } from "./Stepper";
  */
 export function CheckoutFlow() {
   const { t, locale } = useLocale();
-  const router = useRouter();
   const { lines, itemCount, totals, clear } = useCart();
 
   const stepLabels = [
@@ -128,13 +127,14 @@ export function CheckoutFlow() {
   return (
     <div className="flex h-dvh flex-col">
       <div className="flex items-center gap-2 px-4 pt-4 md:px-6 lg:px-8">
-        <IconButton
-          label={t.nav.close}
-          onClick={() => router.push("/cart")}
-          className="-ml-1.5"
+        <Link
+          href="/cart"
+          aria-label={t.nav.close}
+          title={t.nav.close}
+          className="-ml-1.5 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-muted"
         >
           <CloseIcon className="size-5" />
-        </IconButton>
+        </Link>
         <h1 className="text-lg font-bold md:text-xl">{t.checkout.title}</h1>
       </div>
 

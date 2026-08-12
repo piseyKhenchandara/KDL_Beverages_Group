@@ -8,7 +8,7 @@ import DeliveryAddressCard from "@/components/order-tracking/DeliveryAddressCard
 import { deliveries } from "@/lib/data/deliveries";
 
 const OrderTrackingPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [currentDelivery, setCurrentDelivery] = useState(deliveries[0]);
   const [position, setPosition] = useState(0); // 0-100 for animation
 
@@ -41,7 +41,7 @@ const OrderTrackingPage = () => {
           </div>
         </div>
 
-        <DeliveryAddressCard address={currentDelivery.address[0]} distance={2.4} />
+        <DeliveryAddressCard address={currentDelivery.address[locale]} distance={2.4} />
 
         <button
           onClick={handleMarkArrived}
