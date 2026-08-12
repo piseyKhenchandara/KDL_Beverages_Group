@@ -8,6 +8,8 @@ import {
   type DeliveryErrors,
 } from "@/lib/checkout";
 import { useLocale } from "@/lib/locale-context";
+import { Select } from "@/components/ui/Select";
+import { MapPinIcon } from "@/components/ui/icons";
 import { LocationPickerMap } from "./LocationPickerMap";
 
 export interface DeliveryFormProps {
@@ -93,21 +95,17 @@ export function DeliveryForm({ values, errors, onChange }: DeliveryFormProps) {
         <label htmlFor={`${ids}-province`} className="text-sm font-medium">
           {t.checkout.fields.province}
         </label>
-        <select
-          id={`${ids}-province`}
-          value={values.province || "រាជធានីភ្នំពេញ"}
-          onChange={(event) => set("province", event.target.value)}
-          aria-invalid={Boolean(errors.province)}
-          aria-describedby={errors.province ? `${ids}-province-error` : undefined}
-          className={cn("mt-1.5", fieldClass(Boolean(errors.province)))}
-        >
-          <option value="">{t.checkout.fields.provincePlaceholder}</option>
-          {provinces[locale].map((province) => (
-            <option key={province} value={province}>
-              {province}
-            </option>
-          ))}
-        </select>
+        <div className="mt-1.5">
+          <Select
+            value={values.province || "រាជធានីភ្នំពេញ"}
+            onChange={(value) => set("province", value)}
+            options={provinces[locale]}
+            placeholder={t.checkout.fields.provincePlaceholder}
+            invalid={Boolean(errors.province)}
+            ariaDescribedBy={errors.province ? `${ids}-province-error` : undefined}
+            icon={<MapPinIcon className="size-4" strokeWidth={2} />}
+          />
+        </div>
         {errors.province && (
           <p
             id={`${ids}-province-error`}

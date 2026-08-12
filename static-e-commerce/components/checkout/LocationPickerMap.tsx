@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { CrosshairIcon, MapPinIcon } from "@/components/ui/icons";
+import { Select } from "@/components/ui/Select";
 
 export interface PhnomPenhLocation {
   id: string;
@@ -258,23 +259,22 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
       </div>
 
       {/* Phnom Penh Location Quick Selector Dropdown */}
-      <select
-        value={customPoint ? -1 : selectedIndex}
-        onChange={(e) => {
-          const val = Number(e.target.value);
-          if (val >= 0) {
-            handleSelectPreset(val);
-          }
+      <Select
+        value={
+          customPoint
+            ? "ទីតាំងលើផែនទី"
+            : PHNOM_PENH_LOCATIONS[selectedIndex]?.name ?? ""
+        }
+        onChange={(name) => {
+          const idx = PHNOM_PENH_LOCATIONS.findIndex((l) => l.name === name);
+          if (idx >= 0) handleSelectPreset(idx);
         }}
-        className="w-full min-h-10 rounded-lg border border-line-strong bg-surface px-3 text-xs sm:text-sm text-ink outline-none focus:border-brand-dark"
-      >
-        {customPoint && <option value={-1}>ទីតាំងលើផែនទី</option>}
-        {PHNOM_PENH_LOCATIONS.map((loc, idx) => (
-          <option key={loc.id} value={idx}>
-            {loc.name} - {loc.address}
-          </option>
-        ))}
-      </select>
+        options={[
+          ...(customPoint ? ["ទីតាំងលើផែនទី"] : []),
+          ...PHNOM_PENH_LOCATIONS.map((l) => l.name),
+        ]}
+        icon={<MapPinIcon className="size-4" strokeWidth={2} />}
+      />
     </div>
   );
 }

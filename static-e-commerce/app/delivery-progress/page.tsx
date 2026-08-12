@@ -1,145 +1,100 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocale } from "@/lib/locale-context";
-import { ChevronLeftIcon, MoreIcon, CrosshairIcon } from "@/components/ui/icons";
-import { deliveries } from "@/lib/data/deliveries";
-import { DeliveryMap } from "@/components/dashboard/DeliveryMap";
-import { DeliveryBottomSheet } from "@/components/dashboard/DeliveryBottomSheet";
 
-/**
- * Map-first delivery tracking screen.
- *
- * Full-viewport map with minimal floating chrome:
- * - Back button + menu (top)
- * - Recenter button (bottom-right)
- * - Delivery status bottom sheet (bottom) — expands for driver info
- *
- * Desktop: status becomes a floating card on the right side of the map.
- */
-
-const STATUS_ETA: Record<string, number> = {
-  pending: 15,
-  picked_up: 8,
-  in_transit: 12,
-  arrived: 2,
-  delivered: 0,
-  cancelled: 0,
-};
-
-const STATUS_DISTANCE: Record<string, number> = {
-  pending: 4.2,
-  picked_up: 3.1,
-  in_transit: 2.4,
-  arrived: 0.3,
-  delivered: 0,
-  cancelled: 0,
-};
-
-export default function DeliveryProgressPage() {
+const DeliveryProgressPage = () => {
   const { t } = useLocale();
-  const delivery = deliveries.find((d) => !["delivered", "cancelled"].includes(d.status)) ?? deliveries[0];
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [position, setPosition] = useState(45); // 0-100 mock progress
 
-  const eta = STATUS_ETA[delivery.status] ?? 12;
-  const distance = STATUS_DISTANCE[delivery.status] ?? 2.4;
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPosition((prev) => (prev >= 100 ? 0 : prev + 1));
+    }, 120);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-surface">
-      {/* --- Full-screen map --- */}
-      <DeliveryMap status={delivery.status} />
+    <div className="min-h-screen bg-white pb-20">
+      {/* Header */}
+      <div className="bg-white border-b px-4 py-3 flex items-center">
+        <button className="text-2xl mr-4">←</button>
+        <h1 className="text-xl font-bold">{t.tracking.title}</h1>
+      </div>
 
-      {/* --- Top controls --- */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4 sm:pt-[max(1rem,env(safe-area-inset-top))]">
-        {/* Back button */}
-        <button
-          type="button"
-          onClick={() => window.history.back()}
-          aria-label={t.nav.back}
-          className="pointer-events-auto grid size-9 place-items-center rounded-full bg-white shadow-card sm:size-10"
-        >
-          <ChevronLeftIcon className="size-4 text-ink sm:size-5" strokeWidth={2} />
-        </button>
+      <div className="p-4">
+        {/* Mock Map */}
+        <div className="relative rounded-2xl overflow-hidden shadow-sm border border-line bg-white h-64">
+          {/* Map background - mock warehouse area */}
+          <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:20px_20px] opacity-30" />
 
-        {/* Menu */}
-        <div className="pointer-events-auto relative">
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={t.nav.menu}
-            aria-expanded={menuOpen}
-            className="grid size-9 place-items-center rounded-full bg-white shadow-card sm:size-10"
-          >
-            <MoreIcon className="size-4 text-ink sm:size-5" strokeWidth={2} />
-          </button>
+          {/* Warehouse Pin (left) */}
+          <div className="absolute left-8 top-1/2 -translate-y-1/2 z-20">
+            <div className="w-10 h-10 bg-white rounded-full shadow flex items-center justify-center border-4 border-brand-dark">
+              🏪
+            </div>
+            <div className="text-xs font-bold mt-1 text-center">Warehouse</div>
+          </div>
 
+          {/* Delivery Pin (right) */}
+          <div className="absolute right-8 top-1/2 -translate-y-1/2 z-20">
+            <div className="w-10 h-10 bg-white rounded-full shadow flex items-center justify-center border-4 border-red-500">
+              📍
+            </div>
+            <div className="text-xs font-bold mt-1 text-center text-red-500">User</div>
+          </div>
+
+          {/* Route line */}
+          <div className="absolute left-8 right-8 top-1/2 h-1 bg-gray-300 rounded-full z-10" />
           <div
-            className={`absolute right-0 top-11 w-44 overflow-hidden rounded-xl bg-white shadow-raised transition-all duration-150 sm:top-12 sm:w-48 ${
-              menuOpen ? "pointer-events-auto scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
-            }`}
+            className="absolute left-8 top-1/2 h-1 bg-gradient-to-r from-blue-400 to-red-500 rounded-full z-10 transition-all"
+            style={{ width: `${position}%` }}
+          />
+
+          {/* Moving Scooter Icon */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 z-30 text-3xl transition-all duration-300"
+            style={{ left: `${position}%` }}
           >
-            <button
-              type="button"
-              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] text-ink hover:bg-surface-muted sm:px-4 sm:text-sm"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t.tracking.menu.help}
-            </button>
-            <button
-              type="button"
-              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] text-ink hover:bg-surface-muted sm:px-4 sm:text-sm"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t.tracking.menu.report}
-            </button>
-            <button
-              type="button"
-              className="flex w-full items-center gap-2.5 border-t border-line px-3.5 py-2.5 text-left text-[13px] text-price hover:bg-surface-muted sm:px-4 sm:text-sm"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t.tracking.menu.leave}
-            </button>
+            🛵
+          </div>
+
+          {/* ETA */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white px-6 py-2 rounded-2xl shadow text-center">
+            <p className="text-xs text-ink-faint">ETA</p>
+            <p className="text-3xl font-bold text-brand-dark">11:16</p>
           </div>
         </div>
-      </div>
 
-      {/* --- Recenter button (bottom-right) --- */}
-      <div className="absolute right-3 bottom-[calc(170px+env(safe-area-inset-bottom))] z-10 sm:right-4 md:bottom-6 lg:right-6">
-        <button
-          type="button"
-          aria-label="Recenter"
-          className="grid size-9 place-items-center rounded-full bg-white shadow-card sm:size-10"
-        >
-          <CrosshairIcon className="size-4 text-ink sm:size-5" strokeWidth={2} />
-        </button>
-      </div>
-
-      {/* --- Mobile & tablet: bottom sheet --- */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3 md:px-4 lg:hidden">
-        <div className="mx-auto max-w-md">
-          <DeliveryBottomSheet
-            status={delivery.status}
-            t={t}
-            etaMinutes={eta}
-            distanceKm={distance}
-            driver={delivery.driver}
-          />
+        {/* Status Tracker */}
+        <div className="mt-6">
+          <div className="text-sm font-medium mb-3">4-step delivery progress</div>
+          <div className="flex gap-2 bg-surface p-2 rounded-2xl">
+            <div className="flex-1 text-center">
+              <div className="w-8 h-8 mx-auto bg-white rounded-full shadow flex items-center justify-center text-lg">✅</div>
+              <div className="text-xs mt-1 text-green-600">Warehouse Accepted</div>
+            </div>
+            <div className="flex-1 text-center">
+              <div className="w-8 h-8 mx-auto bg-white rounded-full shadow flex items-center justify-center text-lg">📦</div>
+              <div className="text-xs mt-1 text-ink-faint">Preparing</div>
+            </div>
+            <div className="flex-1 text-center">
+              <div className="w-8 h-8 mx-auto bg-white rounded-full shadow flex items-center justify-center text-lg">🛵</div>
+              <div className="text-xs mt-1 text-ink-faint">Delivering</div>
+            </div>
+            <div className="flex-1 text-center">
+              <div className="w-8 h-8 mx-auto bg-white rounded-full shadow flex items-center justify-center text-lg">🏠</div>
+              <div className="text-xs mt-1 text-ink-faint">Delivered</div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* --- Desktop (≥1024px): floating status card --- */}
-      <div className="pointer-events-none absolute right-4 bottom-4 z-20 hidden w-64 lg:right-6 lg:bottom-6 lg:block lg:w-72 xl:right-8 xl:bottom-8">
-        <div className="pointer-events-auto rounded-2xl bg-white p-4 shadow-raised sm:p-5">
-          <DeliveryBottomSheet
-            status={delivery.status}
-            t={t}
-            etaMinutes={eta}
-            distanceKm={distance}
-            driver={delivery.driver}
-            variant="card"
-          />
+        <div className="mt-6 text-center text-sm text-ink-faint">
+          Mock UI • No real backend
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default DeliveryProgressPage;
