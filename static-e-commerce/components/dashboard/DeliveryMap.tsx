@@ -141,6 +141,9 @@ export function DeliveryMap({ status }: { status: DeliveryStatus }) {
             <stop offset="0%" stopColor="#e8edf2" />
             <stop offset="100%" stopColor="#dde3ea" />
           </linearGradient>
+          <pattern id="dot-grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="0.7" fill="#9aa6b5" opacity={0.35} />
+          </pattern>
           <style>{`
             @keyframes pulse-ring {
               0%   { r: 12; opacity: 0.45; }
@@ -156,19 +159,8 @@ export function DeliveryMap({ status }: { status: DeliveryStatus }) {
         {/* Map surface background */}
         <rect x="0" y="0" width="400" height="400" fill="url(#map-surface)" />
 
-        {/* Subtle dot-grid texture */}
-        {Array.from({ length: 20 }).map((_, i) =>
-          Array.from({ length: 20 }).map((_, j) => (
-            <circle
-              key={`${i}-${j}`}
-              cx={10 + i * 20}
-              cy={10 + j * 20}
-              r="0.7"
-              fill="#9aa6b5"
-              opacity={0.25}
-            />
-          ))
-        )}
+        {/* Dot-grid texture pattern */}
+        <rect x="0" y="0" width="400" height="400" fill="url(#dot-grid)" />
 
         {/* --- Parks / green areas --- */}
         <rect x="20" y="20" width="100" height="90" rx="14" fill="#bdcfbf" opacity={0.5} />

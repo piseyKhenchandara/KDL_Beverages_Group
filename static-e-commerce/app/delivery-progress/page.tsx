@@ -73,34 +73,33 @@ export default function DeliveryProgressPage() {
             <MoreIcon className="size-4 text-ink sm:size-5" strokeWidth={2} />
           </button>
 
-          {menuOpen && (
-            <>
-              <div className="fixed inset-0" onClick={() => setMenuOpen(false)} />
-              <div className="absolute right-0 top-11 w-44 overflow-hidden rounded-xl bg-white shadow-raised sm:top-12 sm:w-48">
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] text-ink hover:bg-surface-muted sm:px-4 sm:text-sm"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t.tracking.menu.help}
-                </button>
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] text-ink hover:bg-surface-muted sm:px-4 sm:text-sm"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t.tracking.menu.report}
-                </button>
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-2.5 border-t border-line px-3.5 py-2.5 text-left text-[13px] text-price hover:bg-surface-muted sm:px-4 sm:text-sm"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t.tracking.menu.leave}
-                </button>
-              </div>
-            </>
-          )}
+          <div
+            className={`absolute right-0 top-11 w-44 overflow-hidden rounded-xl bg-white shadow-raised transition-all duration-150 sm:top-12 sm:w-48 ${
+              menuOpen ? "pointer-events-auto scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
+            }`}
+          >
+            <button
+              type="button"
+              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] text-ink hover:bg-surface-muted sm:px-4 sm:text-sm"
+              onClick={() => setMenuOpen(false)}
+            >
+              {t.tracking.menu.help}
+            </button>
+            <button
+              type="button"
+              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] text-ink hover:bg-surface-muted sm:px-4 sm:text-sm"
+              onClick={() => setMenuOpen(false)}
+            >
+              {t.tracking.menu.report}
+            </button>
+            <button
+              type="button"
+              className="flex w-full items-center gap-2.5 border-t border-line px-3.5 py-2.5 text-left text-[13px] text-price hover:bg-surface-muted sm:px-4 sm:text-sm"
+              onClick={() => setMenuOpen(false)}
+            >
+              {t.tracking.menu.leave}
+            </button>
+          </div>
         </div>
       </div>
 
