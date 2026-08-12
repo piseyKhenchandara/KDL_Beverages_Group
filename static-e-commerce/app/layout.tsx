@@ -36,12 +36,10 @@ export default function RootLayout({
       className={`${khmer.variable} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
-      <head />
       <body
         className="min-h-full bg-surface-muted text-ink md:bg-[linear-gradient(180deg,var(--color-surface-muted)_0%,#e8edf5_100%)]"
         suppressHydrationWarning
-      >
-        <AppShell>{children}</AppShell>
+      ><AppShell>{children}</AppShell>
       </body>
     </html>
   );

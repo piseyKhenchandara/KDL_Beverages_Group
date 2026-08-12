@@ -37,11 +37,8 @@ export const en = {
     titleLine1: "Organic produce",
     titleLine2: "Best online deals",
     subtitle: "Save up to 50% on your first order",
-    emailPlaceholder: "Your email",
-    subscribe: "Subscribe",
-    subscribeNote: "This subscription is a UI demo only",
-    subscribeThanks: "Thank you! We have received your email",
-    subscribeAgain: "Subscribe again",
+    trustBadge: "100% organic",
+    freeDelivery: "Free delivery",
   },
 
   sections: {
@@ -200,6 +197,7 @@ export const en = {
       cardNote: "Visa / Mastercard",
       cod: "Cash on delivery",
       codNote: "Pay in cash when your order arrives",
+      scanHint: "Scan the KHQR to pay",
       mockNotice: "No real payment is taken — UI demo only",
     },
     review: {

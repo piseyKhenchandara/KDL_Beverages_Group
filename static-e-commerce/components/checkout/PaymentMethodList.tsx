@@ -56,6 +56,22 @@ export function PaymentMethodList({ value, onChange }: PaymentMethodListProps) {
         })}
       </div>
 
+      {value !== "cod" && (
+        <div className="mt-4 text-center">
+          <p className="text-xs font-semibold text-ink-soft">
+            {t.checkout.payment.scanHint}
+          </p>
+          <Image
+            src="/mock_qrcode.jpg"
+            alt={t.checkout.payment.scanHint}
+            width={907}
+            height={1280}
+            className="mx-auto mt-2 h-auto max-h-72 w-full max-w-[240px]"
+            priority
+          />
+        </div>
+      )}
+
       <p className="mt-3 text-[0.7rem] text-ink-faint">
         {t.checkout.payment.mockNotice}
       </p>

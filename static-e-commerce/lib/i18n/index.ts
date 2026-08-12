@@ -26,8 +26,7 @@ export interface Dictionary {
   };
   hero: {
     titleLine1: string; titleLine2: string; subtitle: string;
-    emailPlaceholder: string; subscribe: string; subscribeNote: string;
-    subscribeThanks: string; subscribeAgain: string;
+    trustBadge: string; freeDelivery: string;
   };
   sections: {
     shopByCategory: string; featured: string; bestSeller: string;
@@ -92,7 +91,7 @@ export interface Dictionary {
     payment: {
       title: string; aba: string; abaNote: string; wing: string;
       wingNote: string; card: string; cardNote: string; cod: string;
-      codNote: string; mockNotice: string;
+      codNote: string; scanHint: string; mockNotice: string;
     };
     review: {
       title: string; deliverTo: string; payWith: string; items: string;

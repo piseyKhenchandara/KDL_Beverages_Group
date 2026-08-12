@@ -1,5 +1,4 @@
 import { render, screen, within } from "../helpers/render";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
 import { HeroBanner } from "@/components/home/HeroBanner";
@@ -16,61 +15,15 @@ describe("HeroBanner", () => {
     expect(heading).toHaveTextContent(km.hero.titleLine2);
   });
 
-  it("shows the subtitle and the mock-only disclaimer", () => {
+  it("shows the subtitle and the trust badge", () => {
     render(<HeroBanner />);
     expect(screen.getByText(km.hero.subtitle)).toBeInTheDocument();
-    expect(screen.getByText(km.hero.subscribeNote)).toBeInTheDocument();
+    expect(screen.getByText(km.hero.trustBadge)).toBeInTheDocument();
   });
 
-  it("exposes a labelled email field", () => {
+  it("shows the free-delivery trust signal", () => {
     render(<HeroBanner />);
-    const field = screen.getByLabelText(km.hero.emailPlaceholder);
-    expect(field).toHaveAttribute("type", "email");
-    expect(field).toBeRequired();
-  });
-
-  it("acknowledges a submitted address instead of silently doing nothing", async () => {
-    const user = userEvent.setup();
-    render(<HeroBanner />);
-
-    await user.type(
-      screen.getByLabelText(km.hero.emailPlaceholder),
-      "sok@example.com{Enter}",
-    );
-
-    expect(screen.getByText(km.hero.subscribeThanks)).toBeInTheDocument();
-    expect(
-      screen.queryByLabelText(km.hero.emailPlaceholder),
-    ).not.toBeInTheDocument();
-  });
-
-  it("can return to the form after subscribing", async () => {
-    const user = userEvent.setup();
-    render(<HeroBanner />);
-
-    await user.type(
-      screen.getByLabelText(km.hero.emailPlaceholder),
-      "sok@example.com{Enter}",
-    );
-    await user.click(screen.getByRole("button", { name: km.hero.subscribeAgain }));
-
-    const field = screen.getByLabelText(km.hero.emailPlaceholder);
-    expect(field).toBeInTheDocument();
-    // The previous address is cleared.
-    expect(field).toHaveValue("");
-  });
-
-  it("does not acknowledge a whitespace-only address", async () => {
-    const user = userEvent.setup();
-    render(<HeroBanner />);
-
-    const field = screen.getByLabelText(km.hero.emailPlaceholder);
-    await user.type(field, "   ");
-    // Submit directly: the browser's own `required`/type=email validation is not
-    // implemented in jsdom, so this checks our own guard.
-    field.closest("form")!.requestSubmit();
-
-    expect(screen.queryByText(km.hero.subscribeThanks)).not.toBeInTheDocument();
+    expect(screen.getByText(km.hero.freeDelivery)).toBeInTheDocument();
   });
 
   it("marks decorative artwork as decorative", () => {
