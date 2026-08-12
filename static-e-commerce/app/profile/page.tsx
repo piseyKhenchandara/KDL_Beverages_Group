@@ -82,9 +82,12 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Language toggle row */}
-        <div className="mt-5 flex items-center justify-between rounded-card bg-white/10 px-4 py-3">
-          <span className="text-sm font-medium">{t.profile.language}</span>
+        {/* Language toggle */}
+        <div className="mt-5 flex items-center justify-between rounded-card bg-white/10 px-4 py-3 backdrop-blur-sm">
+          <div className="flex items-center gap-2">
+            <span className="text-base" aria-hidden="true">🌐</span>
+            <span className="text-sm font-medium">{t.profile.language}</span>
+          </div>
           <LanguageSwitcher />
         </div>
       </section>

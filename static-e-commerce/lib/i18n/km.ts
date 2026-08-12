@@ -13,10 +13,10 @@ export const km = {
   },
 
   nav: {
-    home: "ដំបូង",
-    shop: "ហាង",
-    categories: "ប្រភេទ",
-    cart: "រទេះ",
+    home: "ទំព័រដើម",
+    shop: "ទំនិញ",
+    categories: "ប្រភេទទំនិញ",
+    cart: "រទេះទិញទំនិញ",
     account: "គណនី",
     wishlist: "ចូលចិត្ត",
     search: "ស្វែងរក",
