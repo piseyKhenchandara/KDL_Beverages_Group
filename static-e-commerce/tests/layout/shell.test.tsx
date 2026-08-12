@@ -103,12 +103,12 @@ describe("bottom tab bar", () => {
     );
   });
 
-  it("marks the cart tab current during checkout", () => {
+  it("hides the header and tab bar during checkout", () => {
     renderShell("/checkout");
-    expect(within(tabBar()).getByRole("link", { name: km.nav.cart })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("navigation", { name: km.nav.menu }),
+    ).not.toBeInTheDocument();
   });
 
   it("uses a button, not a link, for the categories tab", () => {

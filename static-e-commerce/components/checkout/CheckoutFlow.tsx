@@ -1,13 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { OrderSummary } from "@/components/cart/OrderSummary";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon, MapPinIcon } from "@/components/ui/icons";
+import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  CloseIcon,
+  MapPinIcon,
+} from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
 import {
-  emptyDelivery,
   makeOrderNumber,
   paymentMethods,
   validateDelivery,
@@ -17,7 +22,6 @@ import {
 } from "@/lib/checkout";
 import { formatUsd } from "@/lib/format";
 import { useLocale } from "@/lib/locale-context";
-import { useMdUp } from "@/lib/use-md-up";
 import { DeliveryForm } from "./DeliveryForm";
 import { OrderSuccess } from "./OrderSuccess";
 import { PaymentMethodList } from "./PaymentMethodList";
@@ -26,11 +30,15 @@ import { Stepper } from "./Stepper";
 /**
  * Three-step checkout. Entirely local: no network call is made and no order is
  * created — the final step just shows a mock reference number.
+ *
+ * Renders as a full-viewport column (header removed by the shell on /checkout):
+ * title + stepper on top, the step content scrolls in the middle, and the
+ * action bar is pinned to the bottom.
  */
 export function CheckoutFlow() {
   const { t, locale } = useLocale();
+  const router = useRouter();
   const { lines, itemCount, totals, clear } = useCart();
-  const isMdUp = useMdUp();
 
   const stepLabels = [
     t.checkout.steps.delivery,
@@ -95,8 +103,13 @@ export function CheckoutFlow() {
   const actions = (
     <div className="flex items-center gap-2">
       {step > 0 && (
-        <Button variant="outline" onClick={() => setStep(step - 1)}>
-          {t.checkout.back}
+        <Button
+          variant="outline"
+          onClick={() => setStep(step - 1)}
+          aria-label={t.checkout.back}
+          className="px-3.5"
+        >
+          <ChevronLeftIcon className="size-5" strokeWidth={2.2} />
         </Button>
       )}
       {step < stepLabels.length - 1 ? (
@@ -113,8 +126,15 @@ export function CheckoutFlow() {
   );
 
   return (
-    <div className={isMdUp ? "pb-12" : "pb-40"}>
-      <div className="px-4 pt-4 md:px-6 lg:px-8">
+    <div className="flex h-dvh flex-col">
+      <div className="flex items-center gap-2 px-4 pt-4 md:px-6 lg:px-8">
+        <IconButton
+          label={t.nav.close}
+          onClick={() => router.push("/cart")}
+          className="-ml-1.5"
+        >
+          <CloseIcon className="size-5" />
+        </IconButton>
         <h1 className="text-lg font-bold md:text-xl">{t.checkout.title}</h1>
       </div>
 
@@ -122,7 +142,7 @@ export function CheckoutFlow() {
         <Stepper current={step} labels={stepLabels} />
       </div>
 
-      <div className="mt-6 px-4 md:mx-auto md:max-w-2xl md:px-6 lg:px-8">
+      <div className="mt-4 min-h-0 flex-1 overflow-y-auto px-4 pb-4 md:mx-auto md:w-full md:max-w-2xl md:px-6 lg:px-8">
         {step === 0 && (
           <DeliveryForm
             values={delivery}
@@ -212,15 +232,11 @@ export function CheckoutFlow() {
             </section>
           </div>
         )}
-
-        {isMdUp && <div className="mt-8">{actions}</div>}
       </div>
 
-      {!isMdUp && (
-        <div className="fixed-shell-bar border-t border-line bg-surface/95 px-4 pt-3 shadow-bar backdrop-blur-sm pb-tabbar">
-          {actions}
-        </div>
-      )}
+      <div className="shrink-0 border-t border-line bg-surface px-4 py-3 md:px-6 lg:px-8">
+        <div className="md:mx-auto md:max-w-2xl">{actions}</div>
+      </div>
     </div>
   );
 }

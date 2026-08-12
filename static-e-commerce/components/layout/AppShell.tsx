@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { CartProvider, useCart } from "@/lib/cart-context";
 import { LocaleProvider } from "@/lib/locale-context";
 import { AnnouncementBar } from "./AnnouncementBar";
@@ -33,15 +34,30 @@ export function AppShell({ children }: AppShellProps) {
 function ShellChrome({ children }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { itemCount } = useCart();
+  const pathname = usePathname();
+  // Checkout is a focused, full-viewport flow: no site chrome around it.
+  const isCheckout = pathname.startsWith("/checkout");
 
   return (
     <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface md:bg-surface">
-      <AnnouncementBar />
-      <MobileHeader onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
+      {!isCheckout && (
+        <AnnouncementBar />
+      )}
+      {!isCheckout && (
+        <MobileHeader onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
+      )}
 
-      <main className="flex-1 pb-tabbar md:pb-8">{children}</main>
+      <main
+        className={
+          isCheckout ? "h-dvh overflow-hidden" : "flex-1 pb-tabbar md:pb-8"
+        }
+      >
+        {children}
+      </main>
 
-      <BottomTabBar onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
+      {!isCheckout && (
+        <BottomTabBar onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
+      )}
       <CategoryDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
   );
