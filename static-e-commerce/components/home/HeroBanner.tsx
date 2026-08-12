@@ -13,7 +13,7 @@ export function HeroBanner() {
   const { t } = useLocale();
 
   return (
-    <section className="relative overflow-hidden bg-mint px-4 pt-7 md:px-6 lg:px-8 md:pt-10 lg:pt-12">
+    <section className="relative overflow-hidden bg-mint px-4 pt-4 pb-3 md:px-6 lg:px-8 md:pt-6 md:pb-4">
       {/* Decorative background: soft glow blobs + fading dot grid. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -right-16 -top-20 size-72 rounded-full bg-brand/20 blur-3xl" />
@@ -34,24 +34,24 @@ export function HeroBanner() {
       </div>
 
       <div className="relative md:grid md:grid-cols-2 md:items-center md:gap-8 lg:gap-12">
-        <div className="md:pb-10">
+        <div className="md:pb-6">
           {/* Trust badge */}
           <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface/80 px-3 py-1.5 text-xs font-semibold text-brand-deep shadow-card">
             <LeafIcon className="size-4" strokeWidth={2} />
             {t.hero.trustBadge}
           </span>
 
-          <h1 className="mt-3 text-[1.75rem] font-bold leading-tight md:text-3xl lg:text-4xl lg:leading-tight">
+          <h1 className="mt-2 text-[1.5rem] font-bold leading-tight md:text-3xl lg:text-4xl lg:leading-tight">
             {t.hero.titleLine1}
             <br />
             <span className="text-brand-dark">{t.hero.titleLine2}</span>
           </h1>
-          <p className="mt-2 text-sm text-ink-soft md:mt-3 md:text-base">
+          <p className="mt-1.5 text-sm text-ink-soft md:mt-3 md:text-base">
             {t.hero.subtitle}
           </p>
 
           {/* Trust signals */}
-          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-5">
+          <ul className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-5">
             <li className="flex items-center gap-1.5 text-xs font-medium text-ink-soft">
               <StarIcon className="size-4 text-star" strokeWidth={0} />
               4.9/5
@@ -69,7 +69,7 @@ export function HeroBanner() {
           width={400}
           height={310}
           priority
-          className="mx-auto mt-3 w-full max-w-[330px] drop-shadow-[0_20px_30px_rgba(30,125,77,0.18)] md:mt-0 md:max-w-none lg:max-w-[420px]"
+          className="mx-auto mt-2 w-full max-w-[240px] drop-shadow-[0_20px_30px_rgba(30,125,77,0.18)] md:mt-0 md:max-w-none lg:max-w-[420px]"
           style={{ animation: "float 6s ease-in-out infinite" }}
         />
       </div>

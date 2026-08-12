@@ -17,19 +17,19 @@ import { useLocale } from "@/lib/locale-context";
 export function CategoryCircles() {
   const { t, locale } = useLocale();
   return (
-    <section className="pt-7 md:pt-9">
+    <section className="pt-4 md:pt-6">
       <SectionHeader
         title={t.sections.shopByCategory}
         href="/shop"
         className="px-4 md:px-6 lg:px-8"
       />
 
-      <ul className="no-scrollbar mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 md:grid md:grid-cols-4 md:gap-4 lg:grid-cols-6 xl:grid-cols-8 md:overflow-visible md:px-6 lg:px-8 md:snap-none">
+      <ul className="mt-3 grid grid-cols-4 gap-3 px-4 md:grid-cols-4 md:gap-4 lg:grid-cols-6 xl:grid-cols-8 md:px-6 lg:px-8">
         {categories.map((category) => (
-          <li key={category.slug} className="shrink-0 snap-start md:shrink">
+          <li key={category.slug}>
             <Link
               href={`/shop?category=${category.slug}`}
-              className="flex w-[76px] flex-col items-center gap-1.5 md:w-auto"
+              className="flex flex-col items-center gap-1.5"
             >
               <span
                 className={cn(
