@@ -40,6 +40,8 @@ export const km = {
     titleLine1: "ផលិតផលសរីរាង្គ",
     titleLine2: "ល្អបំផុតតាមអនឡាញ",
     subtitle: "សន្សំបានដល់ 50% សម្រាប់ការបញ្ជាទិញលើកទីមួយ",
+    trustBadge: "ទុកចិត្បាន",
+    freeDelivery: "ដឹកជញ្ជូនឥតគិតថ្លៃ",
     emailPlaceholder: "អ៊ីមែលរបស់អ្នក",
     subscribe: "ជាវ",
     subscribeNote: "ការជាវនេះជាគំរូបង្ហាញរូបរាងតែប៉ុណ្ណោះ",
@@ -196,6 +198,7 @@ export const km = {
       cardNote: "Visa / Mastercard",
       cod: "បង់ប្រាក់ពេលទទួល",
       codNote: "បង់ប្រាក់ជាសាច់ប្រាក់ពេលដឹកដល់",
+      scanHint: "ស្កេន QR ដើម្បីបង់ប្រាក់",
       mockNotice: "គ្មានការបង់ប្រាក់ពិតប្រាកដទេ ជាគំរូ UI",
     },
     review: {
