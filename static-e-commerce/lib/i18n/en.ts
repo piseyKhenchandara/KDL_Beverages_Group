@@ -5,7 +5,8 @@
  */
 export const en = {
   brand: {
-    name: "Fresh Grocery",
+    name: "",
+    // name: "Fresh Grocery",
     short: "Fresh Grocery",
     tagline: "The freshest organic produce",
   },
@@ -37,8 +38,11 @@ export const en = {
     titleLine1: "Organic produce",
     titleLine2: "Best online deals",
     subtitle: "Save up to 50% on your first order",
-    trustBadge: "100% organic",
-    freeDelivery: "Free delivery",
+    emailPlaceholder: "Your email",
+    subscribe: "Subscribe",
+    subscribeNote: "This subscription is a UI demo only",
+    subscribeThanks: "Thank you! We have received your email",
+    subscribeAgain: "Subscribe again",
   },
 
   sections: {
@@ -169,10 +173,6 @@ export const en = {
     back: "Back",
     placeOrder: "Place order",
     fields: {
-      name: "Full name",
-      namePlaceholder: "Enter your name",
-      phone: "Phone number",
-      phonePlaceholder: "012 345 678",
       province: "Province / City",
       provincePlaceholder: "Select province",
       address: "Detailed address",
@@ -181,9 +181,6 @@ export const en = {
       notePlaceholder: "Instructions for the courier",
     },
     errors: {
-      nameRequired: "Please enter your name",
-      phoneRequired: "Please enter your phone number",
-      phoneInvalid: "Phone number is invalid (9 to 10 digits)",
       provinceRequired: "Please select a province",
       addressRequired: "Please enter your address",
     },
@@ -197,7 +194,6 @@ export const en = {
       cardNote: "Visa / Mastercard",
       cod: "Cash on delivery",
       codNote: "Pay in cash when your order arrives",
-      scanHint: "Scan the KHQR to pay",
       mockNotice: "No real payment is taken — UI demo only",
     },
     review: {

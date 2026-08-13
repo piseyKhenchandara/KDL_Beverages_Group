@@ -84,12 +84,6 @@ export const emptyDelivery: DeliveryDetails = {
  *  resolved by the caller against the active dictionary). */
 export function validateDelivery(values: DeliveryDetails): DeliveryErrors {
   const errors: DeliveryErrors = {};
-  if (!values.name.trim()) errors.name = "nameRequired";
-  if (!values.phone.trim()) {
-    errors.phone = "phoneRequired";
-  } else if (!/^\d{9,10}$/.test(values.phone.trim().replace(/[\s-]/g, ""))) {
-    errors.phone = "phoneInvalid";
-  }
   if (!values.province) errors.province = "provinceRequired";
   if (!values.address.trim()) errors.address = "addressRequired";
   return errors;

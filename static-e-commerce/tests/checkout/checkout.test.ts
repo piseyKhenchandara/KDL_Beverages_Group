@@ -19,8 +19,6 @@ describe("validateDelivery", () => {
   it("reports every missing required field", () => {
     const errors = validateDelivery(emptyDelivery);
     expect(errors).toEqual({
-      name: "nameRequired",
-      phone: "phoneRequired",
       province: "provinceRequired",
       address: "addressRequired",
     });
@@ -34,43 +32,9 @@ describe("validateDelivery", () => {
     expect(validateDelivery({ ...valid, note: "" })).toEqual({});
   });
 
-  it("rejects whitespace-only text fields", () => {
-    const errors = validateDelivery({ ...valid, name: "   ", address: "  " });
-    expect(errors.name).toBe("nameRequired");
+  it("rejects whitespace-only address", () => {
+    const errors = validateDelivery({ ...valid, address: "  " });
     expect(errors.address).toBe("addressRequired");
-  });
-
-  it("accepts Cambodian mobile numbers with or without spaces and dashes", () => {
-    for (const phone of ["012345678", "012 345 678", "012-345-678", "0977123456"]) {
-      expect(validateDelivery({ ...valid, phone }).phone).toBeUndefined();
-    }
-  });
-
-  it("accepts a number without the leading zero", () => {
-    expect(validateDelivery({ ...valid, phone: "123456789" }).phone).toBeUndefined();
-  });
-
-  it("rejects numbers that are too short or too long", () => {
-    for (const phone of ["123", "01234", "01234567890123"]) {
-      expect(validateDelivery({ ...valid, phone }).phone).toBe(
-        "phoneInvalid",
-      );
-    }
-  });
-
-  it("rejects non-numeric phone input", () => {
-    expect(validateDelivery({ ...valid, phone: "abcdefghi" }).phone).toBe(
-      "phoneInvalid",
-    );
-  });
-
-  it("distinguishes an empty phone from an invalid one", () => {
-    expect(validateDelivery({ ...valid, phone: "" }).phone).toBe(
-      "phoneRequired",
-    );
-    expect(validateDelivery({ ...valid, phone: "   " }).phone).toBe(
-      "phoneRequired",
-    );
   });
 });
 
@@ -83,9 +47,9 @@ describe("reference data", () => {
     }
   });
 
-  it("offers the four expected payment methods with unique ids", () => {
-    expect(paymentMethods("km").map((m) => m.id)).toEqual(["aba", "wing", "card", "cod"]);
-    expect(new Set(paymentMethods("km").map((m) => m.id)).size).toBe(4);
+  it("offers the two expected payment methods with unique ids", () => {
+    expect(paymentMethods("km").map((m) => m.id)).toEqual(["aba", "cod"]);
+    expect(new Set(paymentMethods("km").map((m) => m.id)).size).toBe(2);
   });
 });
 

@@ -22,6 +22,7 @@ import {
 } from "@/lib/checkout";
 import { formatUsd } from "@/lib/format";
 import { useLocale } from "@/lib/locale-context";
+import { mockUser } from "@/lib/mock-user";
 import { DeliveryForm } from "./DeliveryForm";
 import { OrderSuccess } from "./OrderSuccess";
 import { PaymentMethodList } from "./PaymentMethodList";
@@ -47,8 +48,8 @@ export function CheckoutFlow() {
 
   const [step, setStep] = useState(0);
   const [delivery, setDelivery] = useState<DeliveryDetails>({
-    name: "",
-    phone: "",
+    name: mockUser.name[locale],
+    phone: mockUser.phone,
     province: "រាជធានីភ្នំពេញ",
     address: "ផ្លូវ ៥១, សង្កាត់បឹងកេងកង ១, ខណ្ឌបឹងកេងកង, ភ្នំពេញ",
     note: "",

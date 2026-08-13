@@ -79,13 +79,11 @@ export interface Dictionary {
     stepOf: (current: number, total: number) => string;
     next: string; back: string; placeOrder: string;
     fields: {
-      name: string; namePlaceholder: string; phone: string;
-      phonePlaceholder: string; province: string; provincePlaceholder: string;
+      province: string; provincePlaceholder: string;
       address: string; addressPlaceholder: string; note: string;
       notePlaceholder: string;
     };
     errors: {
-      nameRequired: string; phoneRequired: string; phoneInvalid: string;
       provinceRequired: string; addressRequired: string;
     };
     payment: {

@@ -5,18 +5,7 @@ import Link from "next/link";
 import { useLocale } from "@/lib/locale-context";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { formatUsd } from "@/lib/format";
-
-/** Mock user data for the demo profile. */
-const user = {
-  name: { km: "សុខ សំណាង", en: "Sok Sannang" },
-  phone: "012 345 678",
-  email: "sok.sannang@example.com",
-  address: {
-    km: "ផ្ទះលេខ ១២, ផ្លូវ ២៧១, បឹងកក់, ភ្នំពេញ",
-    en: "House 12, Street 271, Boeung Kak, Phnom Penh",
-  },
-  memberSince: "2025-03-15",
-};
+import { mockUser as user } from "@/lib/mock-user";
 
 /** Locale-neutral date format (same on server and client — no hydration mismatch). */
 function formatDate(dateStr: string): string {

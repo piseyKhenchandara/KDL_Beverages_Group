@@ -50,48 +50,6 @@ export function DeliveryForm({ values, errors, onChange }: DeliveryFormProps) {
   return (
     <div className="space-y-4">
       <div>
-        <label htmlFor={`${ids}-name`} className="text-sm font-medium">
-          {t.checkout.fields.name}
-        </label>
-        <input
-          id={`${ids}-name`}
-          value={values.name}
-          onChange={(event) => set("name", event.target.value)}
-          placeholder={t.checkout.fields.namePlaceholder}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? `${ids}-name-error` : undefined}
-          className={cn("mt-1.5", fieldClass(Boolean(errors.name)))}
-        />
-        {errors.name && (
-          <p id={`${ids}-name-error`} role="alert" className="mt-1 text-xs text-price">
-            {t.checkout.errors[errors.name as keyof typeof t.checkout.errors]}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={`${ids}-phone`} className="text-sm font-medium">
-          {t.checkout.fields.phone}
-        </label>
-        <input
-          id={`${ids}-phone`}
-          type="tel"
-          inputMode="tel"
-          value={values.phone}
-          onChange={(event) => set("phone", event.target.value)}
-          placeholder={t.checkout.fields.phonePlaceholder}
-          aria-invalid={Boolean(errors.phone)}
-          aria-describedby={errors.phone ? `${ids}-phone-error` : undefined}
-          className={cn("mt-1.5", fieldClass(Boolean(errors.phone)))}
-        />
-        {errors.phone && (
-          <p id={`${ids}-phone-error`} role="alert" className="mt-1 text-xs text-price">
-            {t.checkout.errors[errors.phone as keyof typeof t.checkout.errors]}
-          </p>
-        )}
-      </div>
-
-      <div>
         <label htmlFor={`${ids}-province`} className="text-sm font-medium">
           {t.checkout.fields.province}
         </label>

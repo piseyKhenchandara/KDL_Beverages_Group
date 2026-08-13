@@ -40,8 +40,11 @@ export const km = {
     titleLine1: "ផលិតផលសរីរាង្គ",
     titleLine2: "ល្អបំផុតតាមអនឡាញ",
     subtitle: "សន្សំបានដល់ 50% សម្រាប់ការបញ្ជាទិញលើកទីមួយ",
-    trustBadge: "សរីរាង្គ 100%",
-    freeDelivery: "ដឹកជញ្ជូនឥតគិតថ្លៃ",
+    emailPlaceholder: "អ៊ីមែលរបស់អ្នក",
+    subscribe: "ជាវ",
+    subscribeNote: "ការជាវនេះជាគំរូបង្ហាញរូបរាងតែប៉ុណ្ណោះ",
+    subscribeThanks: "អរគុណ! យើងបានទទួលអ៊ីមែលរបស់អ្នក",
+    subscribeAgain: "ជាវម្តងទៀត",
   },
 
   sections: {
@@ -172,10 +175,6 @@ export const km = {
     back: "ត្រឡប់ក្រោយ",
     placeOrder: "បញ្ជាទិញ",
     fields: {
-      name: "ឈ្មោះពេញ",
-      namePlaceholder: "បញ្ចូលឈ្មោះរបស់អ្នក",
-      phone: "លេខទូរស័ព្ទ",
-      phonePlaceholder: "012 345 678",
       province: "ខេត្ត / រាជធានី",
       provincePlaceholder: "ជ្រើសរើសខេត្ត",
       address: "អាសយដ្ឋានលម្អិត",
@@ -184,9 +183,6 @@ export const km = {
       notePlaceholder: "ការណែនាំសម្រាប់អ្នកដឹកជញ្ជូន",
     },
     errors: {
-      nameRequired: "សូមបញ្ចូលឈ្មោះរបស់អ្នក",
-      phoneRequired: "សូមបញ្ចូលលេខទូរស័ព្ទ",
-      phoneInvalid: "លេខទូរស័ព្ទមិនត្រឹមត្រូវ (9 ដល់ 10 ខ្ទង់)",
       provinceRequired: "សូមជ្រើសរើសខេត្ត",
       addressRequired: "សូមបញ្ចូលអាសយដ្ឋាន",
     },
@@ -200,7 +196,6 @@ export const km = {
       cardNote: "Visa / Mastercard",
       cod: "បង់ប្រាក់ពេលទទួល",
       codNote: "បង់ប្រាក់ជាសាច់ប្រាក់ពេលដឹកដល់",
-      scanHint: "ស្កេន KHQR ដើម្បីបង់ប្រាក់",
       mockNotice: "គ្មានការបង់ប្រាក់ពិតប្រាកដទេ ជាគំរូ UI",
     },
     review: {

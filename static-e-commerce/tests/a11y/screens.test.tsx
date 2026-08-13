@@ -186,6 +186,7 @@ describe("axe: checkout", () => {
   it("delivery step showing validation errors", async () => {
     const user = userEvent.setup();
     const { container } = renderWithCart(<CheckoutFlow />);
+    await user.clear(screen.getByLabelText(km.checkout.fields.address));
     await user.click(
       screen.getByRole("button", { name: new RegExp(km.checkout.next) }),
     );
@@ -196,13 +197,6 @@ describe("axe: checkout", () => {
     const user = userEvent.setup();
     const { container } = renderWithCart(<CheckoutFlow />);
 
-    await user.type(screen.getByLabelText(km.checkout.fields.name), "សុខ");
-    await user.type(screen.getByLabelText(km.checkout.fields.phone), "012345678");
-    await user.selectOptions(
-      screen.getByLabelText(km.checkout.fields.province),
-      "កណ្តាល",
-    );
-    await user.type(screen.getByLabelText(km.checkout.fields.address), "ផ្លូវ 271");
     await user.click(
       screen.getByRole("button", { name: new RegExp(km.checkout.next) }),
     );
