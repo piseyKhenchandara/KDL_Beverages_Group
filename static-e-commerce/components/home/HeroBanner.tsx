@@ -63,15 +63,19 @@ export function HeroBanner() {
           </ul>
         </div>
 
-        <Image
-          src="/placeholders/hero-basket.svg"
-          alt=""
-          width={400}
-          height={310}
-          priority
-          className="mx-auto mt-1.5 w-full max-w-[200px] drop-shadow-[0_20px_30px_rgba(30,125,77,0.18)] md:mt-0 md:max-w-none lg:max-w-[420px]"
-          style={{ animation: "float 6s ease-in-out infinite" }}
-        />
+        <div className="relative mx-auto mt-2 w-full max-w-[260px] md:mt-0 md:max-w-none lg:max-w-[440px]">
+          <div className="overflow-hidden rounded-2xl shadow-xl border border-white/50 bg-white/30 backdrop-blur-sm p-1.5 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]">
+            <Image
+              src="/banners/hero-basket.jpg"
+              alt=""
+              width={500}
+              height={375}
+              priority
+              className="h-auto w-full rounded-xl object-cover"
+              style={{ animation: "float 6s ease-in-out infinite" }}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

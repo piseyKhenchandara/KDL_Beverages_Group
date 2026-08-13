@@ -38,7 +38,7 @@ export default function Home() {
         title={t.promo.leafyGreensPanelTitle}
         fromCents={cheapestInCategory("leafy-greens")}
         href="/shop?category=leafy-greens"
-        image="/banners/herbs/herb1.png"
+        image="/banners/herbs/organic-greens.jpg"
       />
       <ProductCarousel
         title={t.sections.leafyGreens}
