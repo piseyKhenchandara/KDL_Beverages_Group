@@ -128,11 +128,7 @@
 /* Shared content column width — phone chrome stays 520px; tablet/desktop go full-bleed up to 1920px. */
 @utility shell-max {
   width: 100%;
-  max-width: 520px;
-
-  @media (width >= 48rem) {
-    max-width: 1920px;
-  }
+  max-width: 979px;
 }
 
 /* Fixed bottom action bars (cart, checkout, PDP buy) align to the shell column. */
@@ -142,12 +138,8 @@
   left: 50%;
   z-index: 30;
   width: 100%;
-  max-width: 520px;
+  max-width: 979px;
   transform: translateX(-50%);
-
-  @media (width >= 48rem) {
-    max-width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

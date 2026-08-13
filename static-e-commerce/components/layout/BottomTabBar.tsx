@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CartIcon, GridIcon, HomeIcon, StoreIcon } from "@/components/ui/icons";
+import { CartIcon, GridIcon, HomeIcon, StoreIcon, UserIcon } from "@/components/ui/icons";
 import type { IconProps } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
@@ -47,6 +47,11 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
       alsoActiveFor: ["/checkout"],
       badge: true,
     },
+    {
+      label: t.nav.account,
+      Icon: UserIcon,
+      href: "/profile",
+    },
   ];
 
   function isActive(tab: Tab) {
@@ -59,7 +64,7 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
   return (
     <nav
       aria-label={t.nav.menu}
-      className="fixed bottom-0 left-1/2 z-[60] w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface shadow-bar backdrop-blur-sm pb-safe md:hidden"
+      className="fixed bottom-0 left-1/2 z-[60] w-full max-w-[979px] -translate-x-1/2 border-t border-line bg-surface shadow-bar backdrop-blur-sm pb-safe md:hidden"
     >
       <ul className="flex">
         {tabs.map((tab) => {

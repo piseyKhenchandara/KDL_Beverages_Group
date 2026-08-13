@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Button } from "@/components/ui/Button";
@@ -17,11 +17,11 @@ export interface ProductBuyPanelProps {
 }
 
 /**
- * Variant choice, quantity and the sticky add-to-cart bar.
+ * Variant choice, quantity and the sticky added-to-cart bar.
  *
  * These three are one component because they share state: the chosen variant
- * drives the displayed price and what the bar adds. Phone keeps a fixed bar;
- * tablet/desktop mounts the control in-flow so there is only one button.
+ * drives the displayed price. The item is auto-added to cart whenever the
+ * variant or quantity changes — no add-to-cart button needed.
  */
 export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
   const { t, locale } = useLocale();
@@ -34,7 +34,15 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
   const variant =
     product.variants.find((v) => v.id === variantId) ?? product.variants[0];
 
-  const addControl = added ? (
+  // Auto-add to cart whenever variant or quantity changes.
+  useEffect(() => {
+    if (!product.inStock) return;
+    add(product.id, variant.id, quantity);
+    setAdded(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variantId, quantity]);
+
+  const addControl = (
     <div className="flex items-center gap-2">
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-dark text-white">
         <CheckIcon className="size-5" strokeWidth={2.6} />
@@ -46,30 +54,6 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
       >
         {t.product.viewCart}
       </Link>
-    </div>
-  ) : (
-    <div className="flex items-center gap-3">
-      {!isMdUp && (
-        <div className="min-w-0">
-          <p className="truncate text-[0.7rem] text-ink-soft">{variant.label[locale]}</p>
-          <PriceTag
-            priceCents={variant.priceCents * quantity}
-            size="md"
-            className="leading-none"
-          />
-        </div>
-      )}
-      <Button
-        className={isMdUp ? "w-full" : "ml-auto flex-1"}
-        disabled={!product.inStock}
-        onClick={() => {
-          add(product.id, variant.id, quantity);
-          setAdded(true);
-        }}
-      >
-        <CartIcon className="size-5" />
-        {product.inStock ? t.product.addToCart : t.product.outOfStock}
-      </Button>
     </div>
   );
 
@@ -115,6 +99,19 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
         <div className="mt-4 flex items-center gap-3">
           <span className="text-sm font-semibold">{t.product.quantity}</span>
           <QuantityStepper value={quantity} onChange={setQuantity} />
+          {isMdUp && (
+            <Button
+              className="ml-2"
+              disabled={!product.inStock}
+              onClick={() => {
+                add(product.id, variant.id, quantity);
+                setAdded(true);
+              }}
+            >
+              <CartIcon className="size-5" />
+              {t.product.addToCart}
+            </Button>
+          )}
           <span
             className={cn(
               "ml-auto text-xs font-medium",
@@ -124,8 +121,6 @@ export function ProductBuyPanel({ product }: ProductBuyPanelProps) {
             {product.inStock ? t.product.inStock : t.product.outOfStock}
           </span>
         </div>
-
-        {isMdUp && <div className="mt-6">{addControl}</div>}
       </div>
 
       {!isMdUp && (

@@ -111,7 +111,9 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
         </button>
       </div>
 
-      {/* Embedded Map Card */}
+      {/* Embedded Map Card — decluttered: only the active pin renders on the
+          map itself. Other presets are no longer plotted with on-map labels;
+          they live in the chip strip below so nothing overlaps. */}
       <div className="relative w-full h-52 sm:h-60 rounded-xl overflow-hidden border border-line-strong bg-[#e4eaf0] shadow-inner select-none">
         <svg
           viewBox="0 0 400 400"
@@ -190,40 +192,8 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
           <path d="M180 0 V400" stroke="#bcc5d1" strokeWidth="9" fill="none" />
           <path d="M250 0 V400" stroke="#bcc5d1" strokeWidth="9" fill="none" />
 
-          {/* Preset location pins */}
-          {PHNOM_PENH_LOCATIONS.map((loc, idx) => {
-            const isSelected = idx === selectedIndex && !customPoint;
-            return (
-              <g
-                key={loc.id}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleSelectPreset(idx);
-                }}
-                className="cursor-pointer transition-transform duration-200 hover:scale-110"
-              >
-                <circle
-                  cx={loc.x}
-                  cy={loc.y}
-                  r={isSelected ? "14" : "9"}
-                  fill={isSelected ? "#8B0000" : "#ffffff"}
-                  stroke={isSelected ? "#ffffff" : "#8B0000"}
-                  strokeWidth={isSelected ? "3" : "2"}
-                />
-                <text
-                  x={loc.x}
-                  y={loc.y + 20}
-                  textAnchor="middle"
-                  className="text-[9px] font-bold shadow-sm"
-                  fill="#1e293b"
-                >
-                  {loc.name.split(" ")[0]}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Active Pin (with Animated Pulse) */}
+          {/* Active Pin only (with Animated Pulse) — the preset pins/labels
+              that used to clutter the map have been removed from here */}
           <g transform={`translate(${activeX}, ${activeY})`} filter="url(#embedded-loc-shadow)">
             <circle cx="0" cy="0" r="16" fill="url(#embedded-pulse)" className="pulse-location-embed" />
             <path
@@ -256,6 +226,28 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
         >
           <CrosshairIcon className="size-4 text-brand-dark" />
         </button>
+      </div>
+
+      {/* Nearby location chips — replaces the on-map pin clutter. Tapping a
+          chip does exactly what tapping its old map pin used to do. */}
+      <div className="flex gap-2 overflow-x-auto pb-1 -mx-0.5 px-0.5 [&::-webkit-scrollbar]:hidden">
+        {PHNOM_PENH_LOCATIONS.map((loc, idx) => {
+          const isSelected = idx === selectedIndex && !customPoint;
+          return (
+            <button
+              key={loc.id}
+              type="button"
+              onClick={() => handleSelectPreset(idx)}
+              className={`shrink-0 px-3 py-1.5 rounded-full border text-xs font-medium transition ${
+                isSelected
+                  ? "bg-brand-dark border-brand-dark text-white"
+                  : "bg-white border-line-strong text-ink hover:bg-surface-muted"
+              }`}
+            >
+              {loc.name}
+            </button>
+          );
+        })}
       </div>
 
       {/* Phnom Penh Location Quick Selector Dropdown */}

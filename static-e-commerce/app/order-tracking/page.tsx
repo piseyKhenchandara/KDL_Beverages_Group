@@ -24,7 +24,7 @@ const OrderTrackingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white pb-20">
+    <div className=" pb-20">
       <div className="bg-white border-b px-4 py-3 flex items-center">
         <button className="text-2xl mr-4">←</button>
         <h1 className="text-xl font-bold">{t.tracking.title}</h1>

@@ -47,7 +47,7 @@ export const products: Product[] = [
     slug: "spey-ktob",
     name: { km: "ស្ពៃក្តោបស្រស់តម្លៃសមរម្យ", en: "Fresh White Cabbage" },
     category: "leafy-greens",
-    unit: { km: "ក្បាល", en: "head" },
+    unit: { km: "ដំុ", en: "head" },
     priceCents: 99,
     rating: 4.9,
     reviewCount: 214,
@@ -57,7 +57,7 @@ export const products: Product[] = [
     addedAt: "2026-04-18",
     images: ["/products/leafy-greens/ice-berg.png", "/products/leafy-greens/radicchio.png"],
     description: {
-      km: "ស្ពៃក្តោបក្បាលធំ ស្លឹករឹងស្រស់ រក្សាបានយូរក្នុងទូទឹកកក។ សមស្របសម្រាប់ធ្វើសាឡាត់ ឆា ឬម្ជូរ។",
+      km: "ស្ពៃក្តោបដំុធំ ស្លឹករឹងស្រស់ រក្សាបានយូរក្នុងទូទឹកកក។ សមស្របសម្រាប់ធ្វើសាឡាត់ ឆា ឬម្ជូរ។",
       en: "Large white cabbage with firm, crisp leaves. Stores well in the fridge — ideal for salads, stir-fries, or soups.",
     },
     nutrition: [
@@ -67,8 +67,8 @@ export const products: Product[] = [
       { label: { km: "វីតាមីន K", en: "Vitamin K" }, value: { km: "76 mcg", en: "76 mcg" } },
     ],
     variants: [
-      { id: "v-1pc", label: { km: "1 ក្បាល", en: "1 head" }, priceCents: 99 },
-      { id: "v-2pc", label: { km: "2 ក្បាល", en: "2 heads" }, priceCents: 179 },
+      { id: "v-1pc", label: { km: "1 ដំុ", en: "1 head" }, priceCents: 99 },
+      { id: "v-2pc", label: { km: "2 ដំុ", en: "2 heads" }, priceCents: 179 },
     ],
   },
   {
@@ -552,7 +552,7 @@ export const products: Product[] = [
     slug: "herb-khmer-mix",
     name: { km: "រម្អិនខ្មែរលាយស្រស់", en: "Fresh Khmer Herb Mix" },
     category: "herbs",
-    unit: { km: "ក្បាល", en: "bunch" },
+    unit: { km: "ដំុ", en: "bunch" },
     priceCents: 79,
     rating: 4.9,
     reviewCount: 246,
@@ -572,8 +572,8 @@ export const products: Product[] = [
       { label: { km: "អង់ទីអុកស៊ីដង់", en: "Antioxidants" }, value: { km: "មាន", en: "Present" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ក្បាល", en: "1 bunch" }, priceCents: 79 },
-      { id: "v-3bunch", label: { km: "3 ក្បាល", en: "3 bunches" }, priceCents: 199 },
+      { id: "v-bunch", label: { km: "1 ដំុ", en: "1 bunch" }, priceCents: 79 },
+      { id: "v-3bunch", label: { km: "3 ដំុ", en: "3 bunches" }, priceCents: 199 },
     ],
   },
   {
@@ -639,7 +639,7 @@ export const products: Product[] = [
     slug: "herb-khmer-lemongrass",
     name: { km: "សារគុជីរស្រស់", en: "Fresh Lemongrass" },
     category: "herbs",
-    unit: { km: "ក្បាល", en: "bunch" },
+    unit: { km: "ដំុ", en: "bunch" },
     priceCents: 89,
     rating: 4.6,
     reviewCount: 134,
@@ -659,8 +659,8 @@ export const products: Product[] = [
       { label: { km: "អង់ទីអុកស៊ីដង់", en: "Antioxidants" }, value: { km: "មាន", en: "Present" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ក្បាល", en: "1 bunch" }, priceCents: 89 },
-      { id: "v-3bunch", label: { km: "3 ក្បាល", en: "3 bunches" }, priceCents: 219 },
+      { id: "v-bunch", label: { km: "1 ដំុ", en: "1 bunch" }, priceCents: 89 },
+      { id: "v-3bunch", label: { km: "3 ដំុ", en: "3 bunches" }, priceCents: 219 },
     ],
   },
   {
@@ -697,7 +697,7 @@ export const products: Product[] = [
     slug: "herb-khmer-kaffir",
     name: { km: "ស្លឹកក្រូចសើចស្រស់", en: "Fresh Makrut Lime Leaves" },
     category: "herbs",
-    unit: { km: "ក្បាល", en: "bunch" },
+    unit: { km: "ដំុ", en: "bunch" },
     priceCents: 99,
     rating: 4.5,
     reviewCount: 112,
@@ -717,8 +717,8 @@ export const products: Product[] = [
       { label: { km: "ម៉ាញេស្យូម", en: "Magnesium" }, value: { km: "12 mg", en: "12 mg" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ក្បាល", en: "1 bunch" }, priceCents: 99 },
-      { id: "v-3bunch", label: { km: "3 ក្បាល", en: "3 bunches" }, priceCents: 249 },
+      { id: "v-bunch", label: { km: "1 ដំុ", en: "1 bunch" }, priceCents: 99 },
+      { id: "v-3bunch", label: { km: "3 ដំុ", en: "3 bunches" }, priceCents: 249 },
     ],
   },
 ];

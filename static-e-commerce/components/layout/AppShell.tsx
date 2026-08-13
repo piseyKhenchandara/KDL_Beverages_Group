@@ -51,21 +51,23 @@ function ShellChrome({ children }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { itemCount } = useCart();
   const pathname = usePathname();
-  // Checkout is a focused, full-viewport flow: no site chrome around it.
+  // Checkout and cart are focused flows: no site chrome around them.
   const isCheckout = pathname.startsWith("/checkout");
+  const isCart = pathname.startsWith("/cart");
+  const hideChrome = isCheckout || isCart;
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface md:bg-surface">
-      {!isCheckout && (
+    <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface">
+      {!hideChrome && (
         <AnnouncementBar />
       )}
-      {!isCheckout && (
+      {!hideChrome && (
         <MobileHeader onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
       )}
 
       <main
         className={
-          isCheckout ? "h-dvh overflow-hidden" : "flex-1 pb-tabbar md:pb-8"
+          hideChrome ? "flex-1" : "flex-1 pb-tabbar md:pb-8"
         }
       >
         {children}

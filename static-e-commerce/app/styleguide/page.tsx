@@ -246,7 +246,7 @@ export default function StyleguidePage() {
       </Block>
 
       {/* ------------------------------------------------------ section header */}
-      <Block title="ក្បាលផ្នែក">
+      <Block title="ដំុផ្នែក">
         <SectionHeader title={km.sections.bestSeller} href="/shop" />
       </Block>
 

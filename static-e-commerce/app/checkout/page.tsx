@@ -1,7 +1,7 @@
-import { CheckoutFlow } from "@/components/checkout/CheckoutFlow";
+import { CheckoutView } from "@/components/checkout/CheckoutView";
 
 export const metadata = { title: "ពិនិត្យទំនិញ" };
 
 export default function CheckoutPage() {
-  return <CheckoutFlow />;
+  return <CheckoutView />;
 }

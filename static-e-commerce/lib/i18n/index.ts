@@ -72,6 +72,7 @@ export interface Dictionary {
     promoRemove: string; checkout: string; continueShopping: string;
     emptyTitle: string; emptyBody: string; linesRegion: string;
     removeLine: (name: string) => string; mockNotice: string;
+    addMore: string;
   };
   checkout: {
     title: string;
@@ -99,6 +100,20 @@ export interface Dictionary {
       title: string; body: string; orderNumber: string; backHome: string;
       mockNotice: string;
     };
+    deliveryMethodLabel: string;
+    delivery: string;
+    pickup: string;
+    itemsCount: (n: number) => string;
+    subtotal: string;
+    deliveryFee: string;
+    reviewAddress: string;
+    change: string;
+    deliveryInstructions: string;
+    selectPayment: string;
+    totalInclTax: string;
+    seeSummary: string;
+    home: string;
+    work: string;
   };
   footer: {
     about: string; aboutBody: string; company: string; help: string;
@@ -169,6 +184,21 @@ export interface Dictionary {
     };
     menu: { help: string; report: string; leave: string };
     driver: { yourDriver: string; rating: string; call: string; chat: string };
+    orderTime: string;
+    itemsCount: (n: number) => string;
+    stagePickedUp: string;
+    stageDelivering: string;
+    stageDelivered: string;
+    msgPickedUp: string;
+    msgDelivering: string;
+    msgDelivered: string;
+    viewReceipt: string;
+    backHome: string;
+    minutesShort: string;
+    totalTime: string;
+    deliveries: string;
+    orderSummary: string;
+    delivered: string;
   };
 }
 

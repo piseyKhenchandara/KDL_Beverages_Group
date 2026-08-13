@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IconButton } from "@/components/ui/Button";
-import { PriceTag } from "@/components/ui/PriceTag";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { TrashIcon } from "@/components/ui/icons";
 import type { CartLineDetail } from "@/lib/cart-context";
 import { useLocale } from "@/lib/locale-context";
+import { formatUsd } from "@/lib/format";
 
 export interface CartLineRowProps {
   line: CartLineDetail;
@@ -28,24 +28,24 @@ export function CartLineRow({
     <li className="flex gap-3 border-b border-line py-3">
       <Link
         href={`/product/${product.slug}`}
-        className="shrink-0 rounded-lg"
+        className="shrink-0 rounded-lg p-1"
       >
         <Image
           src={product.images[0]}
           alt={product.name[locale]}
           width={56}
           height={56}
-          className="size-12 object-contain p-1"
+          className="size-12 rounded-md object-contain"
         />
       </Link>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-start gap-2">
-          <Link href={`/product/${product.slug}`} className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1">
             <h3 className="line-clamp-2 text-sm font-semibold leading-snug">
               {product.name[locale]}
             </h3>
-          </Link>
+          </div>
           <IconButton
             label={t.cart.removeLine(product.name[locale])}
             tone="plain"
@@ -56,7 +56,7 @@ export function CartLineRow({
           </IconButton>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between gap-2">
+        <div className="mt-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <QuantityStepper
               value={quantity}
@@ -65,7 +65,9 @@ export function CartLineRow({
             />
             <span className="text-xs text-ink-soft">{variant.label[locale].replace(/^\d+\s*/, "")}</span>
           </div>
-          <PriceTag priceCents={line.totalCents} size="md" />
+          <span className="shrink-0 text-sm font-bold text-green-600">
+            {formatUsd(line.totalCents)}
+          </span>
         </div>
       </div>
     </li>

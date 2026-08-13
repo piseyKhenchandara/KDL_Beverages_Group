@@ -31,13 +31,13 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
   if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex">
+    <div className="fixed inset-0 z-50 flex justify-center">
       <div
         aria-hidden="true"
         onClick={onClose}
         data-testid="drawer-backdrop"
         className={cn(
-          "absolute inset-0 bg-ink/60",
+          "absolute inset-0",
           closing
             ? "animate-[fade-out_200ms_ease-in_forwards]"
             : "animate-[fade-in_200ms_ease-out]",
@@ -50,7 +50,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          "relative flex w-full flex-col bg-surface shadow-raised outline-none",
+          "relative flex w-full max-w-[979px] flex-col bg-surface shadow-raised outline-none",
           closing
             ? "animate-[drawer-out_200ms_ease-in_forwards]"
             : "animate-[drawer-in_240ms_cubic-bezier(0.22,1,0.36,1)]",
@@ -80,9 +80,9 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
             </Link>
           </div>
 
-          <ul className="mt-4 flex gap-4 overflow-x-auto overscroll-contain snap-x snap-mandatory">
+          <ul className="mt-4 grid grid-cols-3 gap-3">
             {categories.map((category) => (
-              <li key={category.slug} className="snap-center flex-none w-24">
+              <li key={category.slug}>
                 <Link
                   href={`/shop?category=${category.slug}`}
                   onClick={onClose}
@@ -90,7 +90,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
                 >
                   <span
                     className={cn(
-                      "grid size-20 place-items-center rounded-full shadow-sm transition-all duration-200 group-hover:shadow-md",
+                      "grid size-16 place-items-center rounded-full shadow-sm transition-all duration-200 group-hover:shadow-md",
                       categoryToneBg[category.tone],
                     )}
                   >
@@ -99,7 +99,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
                       alt=""
                       width={64}
                       height={64}
-                      className="size-14 object-contain"
+                      className="size-10 object-contain"
                     />
                   </span>
                   <span

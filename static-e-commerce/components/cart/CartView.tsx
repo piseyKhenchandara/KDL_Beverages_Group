@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, CloseIcon } from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
 import { useLocale } from "@/lib/locale-context";
 import { useMdUp } from "@/lib/use-md-up";
@@ -49,8 +50,20 @@ export function CartView() {
   return (
     // Bottom padding clears the sticky checkout bar plus the tab bar on phone.
     <div className={isMdUp ? "pb-10" : "pb-44"}>
-      {/* Step indicator */}
+      {/* Close button — top left */}
       <div className="px-4 pt-4 md:px-6 lg:px-8">
+        <Link
+          href="/"
+          aria-label={t.nav.close}
+          title={t.nav.close}
+          className="-ml-1.5 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-muted"
+        >
+          <CloseIcon className="size-5" />
+        </Link>
+      </div>
+
+      {/* Step indicator */}
+      <div className="px-4 pt-2 md:px-6 lg:px-8">
         <Stepper current={0} labels={[t.nav.cart, t.checkout.title, t.checkout.success.title]} />
       </div>
 
@@ -69,7 +82,7 @@ export function CartView() {
         <div>
           {/* Heading so the h1 -> h3 line titles do not skip a level. */}
           <h2 className="sr-only">{t.cart.linesRegion}</h2>
-          <ul className="mt-2 px-4 md:mt-0 md:px-0">
+          <ul className="mt-2 px-4 md:mt-0 md:px-0 divide-y divide-line">
             {lines.map((line) => (
               <CartLineRow
                 key={`${line.productId}-${line.variantId}`}

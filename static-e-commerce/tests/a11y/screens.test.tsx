@@ -5,7 +5,7 @@ import NotFound from "@/app/not-found";
 import ProductLoading from "@/app/product/[slug]/loading";
 import ShopLoading from "@/app/shop/loading";
 import { CartView } from "@/components/cart/CartView";
-import { CheckoutFlow } from "@/components/checkout/CheckoutFlow";
+import { CheckoutView } from "@/components/checkout/CheckoutView";
 import { AppShell } from "@/components/layout/AppShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
@@ -178,29 +178,8 @@ describe("axe: cart", () => {
 });
 
 describe("axe: checkout", () => {
-  it("delivery step", async () => {
-    const { container } = renderWithCart(<CheckoutFlow />);
-    await expectNoAxeViolations(container);
-  });
-
-  it("delivery step showing validation errors", async () => {
-    const user = userEvent.setup();
-    const { container } = renderWithCart(<CheckoutFlow />);
-    await user.clear(screen.getByLabelText(km.checkout.fields.address));
-    await user.click(
-      screen.getByRole("button", { name: new RegExp(km.checkout.next) }),
-    );
-    await expectNoAxeViolations(container);
-  });
-
-  it("payment step", async () => {
-    const user = userEvent.setup();
-    const { container } = renderWithCart(<CheckoutFlow />);
-
-    await user.click(
-      screen.getByRole("button", { name: new RegExp(km.checkout.next) }),
-    );
-
+  it("checkout step", async () => {
+    const { container } = renderWithCart(<CheckoutView />);
     await expectNoAxeViolations(container);
   });
 });

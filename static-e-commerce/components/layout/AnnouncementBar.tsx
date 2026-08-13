@@ -24,7 +24,7 @@ export function AnnouncementBar() {
 
   return (
     <div
-      className="relative overflow-hidden bg-gradient-to-r from-brand-deep via-[#1a7a48] to-brand-deep px-4 py-2 text-center text-white pt-safe md:px-6 lg:px-8"
+      className="relative flex min-h-10 items-center justify-center overflow-hidden bg-gradient-to-r from-brand-deep via-[#1a7a48] to-brand-deep px-4 py-2.5 text-white pt-safe md:px-6 lg:px-8"
       style={{
         backgroundImage: [
           "radial-gradient(circle at 15% 50%, rgba(255,255,255,0.06) 0%, transparent 50%)",
