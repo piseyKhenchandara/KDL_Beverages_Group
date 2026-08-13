@@ -38,7 +38,7 @@ export const provinces: Record<Locale, string[]> = {
   ],
 };
 
-export type PaymentMethodId = "aba" | "wing" | "card" | "cod";
+export type PaymentMethodId = "aba" | "cod";
 
 export interface PaymentMethod {
   id: PaymentMethodId;
@@ -49,8 +49,6 @@ export interface PaymentMethod {
 
 const paymentDefs = [
   { id: "aba" as const, icon: "/placeholders/pay-aba.svg" },
-  { id: "wing" as const, icon: "/placeholders/pay-wing.svg" },
-  { id: "card" as const, icon: "/placeholders/pay-visa.svg" },
   { id: "cod" as const, icon: "/placeholders/pay-cod.svg" },
 ];
 

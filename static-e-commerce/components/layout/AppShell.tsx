@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { CartProvider, useCart } from "@/lib/cart-context";
 import { LocaleProvider } from "@/lib/locale-context";
@@ -21,6 +21,22 @@ export interface AppShellProps {
  * utility; the bottom tab bar is phone-only.
  */
 export function AppShell({ children }: AppShellProps) {
+  /* Remove simulator overlay elements injected by external tools. */
+  useEffect(() => {
+    function remove() {
+      try {
+        document
+          .querySelectorAll(".simulator-pre-loader,.simulator")
+          .forEach((n) => n.parentNode?.removeChild(n));
+      } catch { /* ignore */ }
+    }
+    remove();
+    const mo = new MutationObserver(remove);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    const timer = setTimeout(() => mo.disconnect(), 5_000);
+    return () => { mo.disconnect(); clearTimeout(timer); };
+  }, []);
+
   return (
     <CartProvider>
       <LocaleProvider>

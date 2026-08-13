@@ -8,6 +8,7 @@ import { CartIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
 import { useMdUp } from "@/lib/use-md-up";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { Logo } from "./Logo";
 
 export interface MobileHeaderProps {
@@ -121,6 +122,7 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
             {searchField}
           </form>
 
+          <LanguageSwitcher />
           {cartButton}
         </div>
       </header>
@@ -136,7 +138,10 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
 
         <Logo />
 
-        <div className="ml-auto -mr-1.5">{cartButton}</div>
+        <div className="ml-auto flex items-center gap-2">
+          <LanguageSwitcher className="scale-90" />
+          {cartButton}
+        </div>
       </div>
 
       <form onSubmit={onSubmit} role="search" className="px-3 pb-2.5">

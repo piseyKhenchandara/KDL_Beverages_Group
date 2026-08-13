@@ -198,33 +198,35 @@ export function CheckoutFlow() {
               <h2 className="text-sm font-semibold">
                 {t.checkout.review.items} · {t.cart.itemCount(itemCount)}
               </h2>
-              <ul className="mt-2 divide-y divide-line rounded-card border border-line bg-surface px-3.5">
-                {lines.map((line) => (
-                  <li
-                    key={`${line.productId}-${line.variantId}`}
-                    className="flex items-center gap-3 py-2.5"
-                  >
-                    <Image
-                      src={line.product.images[0]}
-                      alt=""
-                      width={40}
-                      height={40}
-                      className="size-10 shrink-0 rounded bg-surface-muted object-contain p-1"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 text-xs font-medium">
-                        {line.product.name[locale]}
-                      </p>
-                      <p className="text-[0.7rem] text-ink-soft">
-                        {line.variant.label[locale]} × {line.quantity}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-sm font-semibold">
-                      {formatUsd(line.totalCents)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-2 rounded-card border border-line bg-surface">
+                <ul className="max-h-52 overflow-y-auto divide-y divide-line px-3.5 md:max-h-64">
+                  {lines.map((line) => (
+                    <li
+                      key={`${line.productId}-${line.variantId}`}
+                      className="flex items-center gap-3 py-2.5"
+                    >
+                      <Image
+                        src={line.product.images[0]}
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="size-10 shrink-0 rounded bg-surface-muted object-contain p-1"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="line-clamp-1 text-xs font-medium">
+                          {line.product.name[locale]}
+                        </p>
+                        <p className="text-[0.7rem] text-ink-soft">
+                          {line.variant.label[locale]} × {line.quantity}
+                        </p>
+                      </div>
+                      <span className="shrink-0 text-sm font-semibold">
+                        {formatUsd(line.totalCents)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
 
             <section className="rounded-card border border-line bg-surface p-4">
@@ -234,7 +236,7 @@ export function CheckoutFlow() {
         )}
       </div>
 
-      <div className="shrink-0 border-t border-line bg-surface px-4 py-3 md:px-6 lg:px-8">
+      <div className="sticky bottom-0 z-30 shrink-0 border-t border-line bg-surface/95 px-4 py-3 shadow-[0_-4px_16px_rgba(37,61,78,0.08)] backdrop-blur-md md:px-6 lg:px-8">
         <div className="md:mx-auto md:max-w-2xl">{actions}</div>
       </div>
     </div>
