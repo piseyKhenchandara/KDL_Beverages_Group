@@ -61,13 +61,17 @@ export function PromoPanel({
           </ButtonLink>
         </div>
 
-        <Image
-          src={image}
-          alt=""
-          width={400}
-          height={280}
-          className="mx-auto mt-3 w-[74%] max-w-[240px] md:mt-0 md:w-[42%] md:max-w-[280px] lg:max-w-[320px] md:shrink-0"
-        />
+        <div className="relative mx-auto mt-3 w-full max-w-[260px] md:mt-0 md:w-[42%] md:max-w-[320px] md:shrink-0">
+          <div className="overflow-hidden rounded-xl shadow-lg border border-white/20">
+            <Image
+              src={image}
+              alt=""
+              width={400}
+              height={280}
+              className="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

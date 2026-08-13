@@ -47,11 +47,11 @@ export default function Home() {
       />
 
       <PromoPanel
-        tone="meat"
+        tone="green"
         title={t.promo.fruitsPanelTitle}
         fromCents={cheapestInCategory("fruits")}
         href="/shop?category=fruits"
-        image="/banners/fruit/banner-fruit2.png"
+        image="/banners/fruit/fresh-fruits.jpg"
       />
       <ProductCarousel
         title={t.sections.fruits}
