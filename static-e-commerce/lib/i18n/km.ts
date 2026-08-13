@@ -86,6 +86,7 @@ export const km = {
   product: {
     addToCart: "បន្ថែមទៅរទេះ",
     addedToCart: "បានបន្ថែមទៅរទេះ",
+    topRatedBadge: "កំពូលបំផុត",
     buyNow: "ទិញឥឡូវនេះ",
     quantity: "បរិមាណ",
     increase: "បន្ថែមបរិមាណ",
@@ -112,7 +113,7 @@ export const km = {
   },
 
   shop: {
-    
+    title: "ហាងទំនិញ",
     resultCount: (n: number) => `ផលិតផល ${n}`,
     filter: "ទំនិញតាមប្រភេទ",
     sort: "តម្រៀប",

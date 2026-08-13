@@ -19,7 +19,7 @@ export function HeroBanner() {
   const [mobileActive, setMobileActive] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const isScrolling = useRef(false);
-  const scrollTimer = useRef<ReturnType<typeof setTimeout>>();
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Mobile: advance one slide every 3s
   const goToMobile = useCallback((index: number) => {

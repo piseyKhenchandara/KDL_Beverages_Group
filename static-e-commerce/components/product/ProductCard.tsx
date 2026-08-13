@@ -103,11 +103,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
       <QuickAddButton
         product={product}
-        disabled={!product.inStock}
-        className={cn(
-          "absolute bottom-2.5 right-2.5",
-          !product.inStock && "pointer-events-none opacity-40",
-        )}
+        className={cn("absolute bottom-2.5 right-2.5")}
       />
     </div>
   );

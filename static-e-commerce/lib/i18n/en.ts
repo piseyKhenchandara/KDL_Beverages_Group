@@ -83,6 +83,7 @@ export const en = {
   product: {
     addToCart: "Add to cart",
     addedToCart: "Added to cart",
+    topRatedBadge: "Top Rated",
     buyNow: "Buy now",
     quantity: "Quantity",
     increase: "Increase quantity",

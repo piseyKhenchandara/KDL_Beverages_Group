@@ -42,7 +42,7 @@ export interface Dictionary {
   };
   countdown: { days: string; hours: string; minutes: string; seconds: string };
   product: {
-    addToCart: string; addedToCart: string; buyNow: string; quantity: string;
+    addToCart: string; addedToCart: string; topRatedBadge: string; buyNow: string; quantity: string;
     increase: string; decrease: string; remove: string; inStock: string;
     outOfStock: string; unit: string; size: string; description: string;
     nutrition: string; delivery: string; deliveryBody: string; reviews: string;
