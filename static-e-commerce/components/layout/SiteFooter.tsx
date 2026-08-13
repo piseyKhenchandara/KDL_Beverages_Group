@@ -20,25 +20,14 @@ export function SiteFooter() {
       heading: t.footer.company,
       links: [
         { label: t.footer.links.aboutUs, href: "/" },
-        { label: t.footer.links.stores, href: "/shop" },
-        { label: t.footer.links.blog, href: "/" },
         { label: t.footer.links.contact, href: "/" },
-      ],
-    },
-    {
-      heading: t.footer.help,
-      links: [
-        { label: t.footer.links.shipping, href: "/checkout" },
-        { label: t.footer.links.returns, href: "/" },
-        { label: t.footer.links.faq, href: "/" },
-        { label: t.footer.links.privacy, href: "/" },
       ],
     },
   ];
 
   return (
     <footer className="mt-10 border-t border-line bg-surface-muted px-4 py-7 md:mt-14 md:px-6 md:py-10 lg:px-8">
-      <div className="md:grid md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 lg:gap-14">
+      <div className="md:grid md:grid-cols-[1.4fr_1fr] md:gap-10 lg:gap-14">
         <div>
           <Logo />
           <p className="mt-2.5 max-w-[18rem] text-xs leading-relaxed text-ink-soft md:max-w-sm md:text-sm">
@@ -50,7 +39,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-6 md:mt-0 md:contents">
+        <div className="mt-6 md:mt-0">
           {columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
               <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">

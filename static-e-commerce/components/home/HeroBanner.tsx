@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const banners = [
   { src: "/banners/hero-basket.jpg", alt: "Hero banner", href: "/shop" },
@@ -68,9 +69,10 @@ export function HeroBanner() {
       <div className="hidden md:block overflow-hidden relative">
         <div className="flex gap-1 animate-[marquee_20s_linear_infinite] hover:[animation-play-state:paused]">
           {loop.map((banner, i) => (
-            <div
+            <Link
               key={i}
-              className="relative flex-shrink-0 w-[380px] h-[200px] overflow-hidden rounded-card"
+              href={banner.href}
+              className="relative flex-shrink-0 block w-[380px] h-[200px] overflow-hidden rounded-card"
             >
               <Image
                 src={banner.src}
@@ -80,7 +82,7 @@ export function HeroBanner() {
                 sizes="380px"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -100,9 +102,10 @@ export function HeroBanner() {
         className="block md:hidden flex snap-x snap-mandatory overflow-x-auto no-scrollbar"
       >
         {MOBILE_BANNERS.map((banner, i) => (
-          <div
+          <Link
             key={i}
-            className="relative flex-shrink-0 w-full snap-center"
+            href={banner.href}
+            className="relative flex-shrink-0 block w-full snap-center"
           >
             <Image
               src={banner.src}
@@ -113,7 +116,7 @@ export function HeroBanner() {
               sizes="100vw"
               style={{ width: "100%", height: "auto" }}
             />
-          </div>
+          </Link>
         ))}
       </div>
 

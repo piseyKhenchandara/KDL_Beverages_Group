@@ -38,7 +38,7 @@ export interface Dictionary {
     blackFridayLabel: string; organicFoodsOrange: string;
     organicFoodsBlue: string; shopNow: string;
     leafyGreensPanelTitle: string; fruitsPanelTitle: string;
-    startingFrom: string; endsIn: string;
+    startingFrom: string; endsIn: string; save: string;
   };
   countdown: { days: string; hours: string; minutes: string; seconds: string };
   product: {

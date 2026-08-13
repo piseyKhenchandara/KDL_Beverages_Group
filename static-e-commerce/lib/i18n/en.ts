@@ -71,6 +71,7 @@ export const en = {
     fruitsPanelTitle: "Fresh fruits straight from the garden",
     startingFrom: "Starting from",
     endsIn: "Ends in",
+    save: "Save",
   },
 
   countdown: {

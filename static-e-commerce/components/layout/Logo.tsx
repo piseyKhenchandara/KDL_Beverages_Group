@@ -25,7 +25,7 @@ export function Logo({ className, size = "sm" }: LogoProps) {
         alt={t.brand.name}
         width={dimension}
         height={dimension}
-        className="shrink-0"
+        className="shrink-0 rounded-full"
         priority
       />
       <span

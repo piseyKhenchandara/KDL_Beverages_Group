@@ -74,6 +74,7 @@ export const km = {
     fruitsPanelTitle: "ផ្លែឈើស្រស់ៗ ផ្ញើផ្ទាល់ពីចម្ការ",
     startingFrom: "ចាប់ផ្តើមពី",
     endsIn: "នៅសល់ពេល",
+    save: "សន្សំ",
   },
 
   countdown: {
