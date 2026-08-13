@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { ShopBrowser } from "@/components/shop/ShopBrowser";
 import { ProductCardSkeleton } from "@/components/ui/Skeleton";
 
-export const metadata = { title: "ហាងទំនិញ" };
 
 /** Placeholder shown while the search-param-driven browser hydrates. */
 function ShopSkeleton() {

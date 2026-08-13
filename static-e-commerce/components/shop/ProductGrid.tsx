@@ -37,7 +37,7 @@ export function ProductGrid({ products, onClearFilters }: ProductGridProps) {
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-3 px-4 md:grid-cols-3 md:gap-4 md:px-6 lg:grid-cols-4 xl:grid-cols-5 lg:px-8">
+    <ul className="grid grid-cols-2 gap-4 px-4 md:grid-cols-3 md:gap-5 md:px-6 lg:grid-cols-4 xl:grid-cols-5 lg:gap-6 lg:px-8">
       {products.map((product) => (
         <li key={product.id}>
           <ProductCard product={product} />

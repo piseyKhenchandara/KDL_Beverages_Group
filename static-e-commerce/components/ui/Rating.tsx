@@ -42,7 +42,7 @@ export function Rating({
 
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5", className)}
+      className={cn("inline-flex items-center gap-1", className)}
       role="img"
       aria-label={`${formatRating(clamped)} / 5`}
     >

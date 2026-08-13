@@ -23,7 +23,7 @@ export default function Home() {
   if (!deal) notFound();
 
   return (
-    <div>
+    <div className="flex flex-col gap-8 md:gap-12">
       <HeroBanner />
       <CategoryCircles />
 

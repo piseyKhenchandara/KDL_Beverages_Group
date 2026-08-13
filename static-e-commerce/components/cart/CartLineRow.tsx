@@ -25,17 +25,17 @@ export function CartLineRow({
   const { product, variant, quantity } = line;
 
   return (
-    <li className="flex gap-3 border-b border-line py-3.5">
+    <li className="flex gap-3 border-b border-line py-3">
       <Link
         href={`/product/${product.slug}`}
-        className="shrink-0 rounded-lg bg-surface-muted"
+        className="shrink-0 rounded-lg"
       >
         <Image
           src={product.images[0]}
           alt={product.name[locale]}
-          width={72}
-          height={72}
-          className="size-[72px] object-contain p-1.5"
+          width={56}
+          height={56}
+          className="size-12 object-contain p-1"
         />
       </Link>
 
@@ -56,14 +56,15 @@ export function CartLineRow({
           </IconButton>
         </div>
 
-        <p className="mt-0.5 text-xs text-ink-soft">{variant.label[locale]}</p>
-
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <QuantityStepper
-            value={quantity}
-            onChange={onQuantityChange}
-            size="sm"
-          />
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <QuantityStepper
+              value={quantity}
+              onChange={onQuantityChange}
+              size="sm"
+            />
+            <span className="text-xs text-ink-soft">{variant.label[locale].replace(/^\d+\s*/, "")}</span>
+          </div>
           <PriceTag priceCents={line.totalCents} size="md" />
         </div>
       </div>

@@ -34,7 +34,6 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
 
   const tabs: Tab[] = [
     { label: t.nav.home, Icon: HomeIcon, href: "/" },
-    { label: t.nav.categories, Icon: GridIcon, action: "menu" },
     {
       label: t.nav.shop,
       Icon: StoreIcon,
@@ -60,7 +59,7 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
   return (
     <nav
       aria-label={t.nav.menu}
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface/95 shadow-bar backdrop-blur-sm pb-safe md:hidden"
+      className="fixed bottom-0 left-1/2 z-[60] w-full max-w-[520px] -translate-x-1/2 border-t border-line bg-surface shadow-bar backdrop-blur-sm pb-safe md:hidden"
     >
       <ul className="flex">
         {tabs.map((tab) => {
@@ -88,8 +87,10 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
           );
 
           const shell = cn(
-            "flex min-h-14 w-full flex-col items-center justify-center gap-1 transition-colors",
-            active ? "text-brand-dark" : "text-ink-soft hover:text-ink",
+            "flex min-h-14 w-full flex-col items-center justify-center gap-1 transition-all duration-200",
+            active
+              ? "text-brand-dark"
+              : "text-ink-soft hover:text-ink",
           );
 
           return (
@@ -100,7 +101,12 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
                   aria-current={active ? "page" : undefined}
                   className={shell}
                 >
-                  {inner}
+                  <span className={cn(
+                    "flex flex-col items-center justify-center gap-0.5 rounded-2xl px-4 py-1 transition-all duration-200",
+                    active && "bg-mint shadow-sm",
+                  )}>
+                    {inner}
+                  </span>
                 </Link>
               ) : (
                 <button type="button" onClick={onOpenMenu} className={shell}>

@@ -9,6 +9,7 @@ import { useMdUp } from "@/lib/use-md-up";
 import { CartLineRow } from "./CartLineRow";
 import { OrderSummary } from "./OrderSummary";
 import { PromoCodeInput } from "./PromoCodeInput";
+import { Stepper } from "../checkout/Stepper";
 
 /** Cart screen. Reads and mutates the in-memory mock cart. */
 export function CartView() {
@@ -48,9 +49,14 @@ export function CartView() {
   return (
     // Bottom padding clears the sticky checkout bar plus the tab bar on phone.
     <div className={isMdUp ? "pb-10" : "pb-44"}>
+      {/* Step indicator */}
+      <div className="px-4 pt-4 md:px-6 lg:px-8">
+        <Stepper current={0} labels={[t.nav.cart, t.checkout.title, t.checkout.success.title]} />
+      </div>
+
       <div className="flex items-baseline justify-between gap-3 px-4 pt-4 md:px-6 lg:px-8">
         <h1 className="text-lg font-bold md:text-xl">{t.cart.title}</h1>
-        <p className="text-xs text-ink-soft md:text-sm">
+        <p className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-semibold text-brand-dark md:text-sm">
           {t.cart.itemCount(itemCount)}
         </p>
       </div>

@@ -11,6 +11,7 @@ export interface QuantityStepperProps {
   max?: number;
   size?: "sm" | "md";
   className?: string;
+  showNumber?: boolean;
 }
 
 /**
@@ -26,6 +27,7 @@ export function QuantityStepper({
   max = 99,
   size = "md",
   className,
+  showNumber = true,
 }: QuantityStepperProps) {
   const { t } = useLocale();
   const atMin = value <= min;
@@ -40,7 +42,7 @@ export function QuantityStepper({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-pill border border-line-strong bg-surface p-0.5",
+        "inline-flex items-center gap-0.5",
         className,
       )}
     >
@@ -53,15 +55,17 @@ export function QuantityStepper({
       >
         <MinusIcon className="size-4" strokeWidth={2.4} />
       </button>
-      <output
-        aria-label={t.product.quantity}
-        className={cn(
-          "min-w-8 text-center font-semibold tabular-nums",
-          size === "md" ? "text-sm" : "text-xs",
-        )}
-      >
-        {value}
-      </output>
+      {showNumber && (
+        <output
+          aria-label={t.product.quantity}
+          className={cn(
+            "min-w-8 text-center font-semibold tabular-nums",
+            size === "md" ? "text-sm" : "text-xs",
+          )}
+        >
+          {value}
+        </output>
+      )}
       <button
         type="button"
         aria-label={t.product.increase}

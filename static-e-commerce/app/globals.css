@@ -125,13 +125,13 @@
   }
 }
 
-/* Shared content column width — phone chrome stays 520px; tablet/desktop go full-bleed. */
+/* Shared content column width — phone chrome stays 520px; tablet/desktop go full-bleed up to 1920px. */
 @utility shell-max {
   width: 100%;
   max-width: 520px;
 
   @media (width >= 48rem) {
-    max-width: 100%;
+    max-width: 1920px;
   }
 }
 
@@ -197,6 +197,24 @@
   }
   to {
     transform: translateY(100%);
+  }
+}
+
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 

@@ -24,7 +24,7 @@ export function CategoryCircles() {
         className="px-4 md:px-6 lg:px-8"
       />
 
-      <ul className="mt-2 grid grid-cols-4 gap-2.5 px-4 md:grid-cols-4 md:gap-4 lg:grid-cols-6 xl:grid-cols-8 md:px-6 lg:px-8">
+      <ul className="mt-2 flex justify-center gap-4 px-4 md:gap-6 md:px-6 lg:px-8">
         {categories.map((category) => (
           <li key={category.slug}>
             <Link

@@ -41,8 +41,8 @@ export function QuickAddButton({ product, className }: QuickAddButtonProps) {
       className={cn(
         "grid size-9 place-items-center rounded-full transition-colors",
         justAdded
-          ? "bg-brand-dark text-white"
-          : "bg-mint text-brand-deep hover:bg-brand-dark hover:text-white",
+          ? "bg-green-700 text-white"
+          : "bg-green-600 text-white hover:bg-green-700",
         className,
       )}
     >

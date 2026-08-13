@@ -24,7 +24,7 @@ export function ProductCarousel({ title, href, products }: ProductCarouselProps)
         <SectionHeader title={title} href={href} className="px-4 md:px-6 lg:px-8" />
       )}
 
-      <ul className="no-scrollbar mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 md:gap-4 md:px-6 lg:grid lg:grid-cols-4 xl:grid-cols-5 lg:overflow-visible lg:px-8 lg:snap-none">
+      <ul className="no-scrollbar mt-3 flex snap-x gap-4 overflow-x-auto px-4 pb-1 md:gap-5 md:px-6 lg:grid lg:grid-cols-4 xl:grid-cols-5 lg:overflow-visible lg:gap-6 lg:px-8 lg:snap-none">
         {products.map((product) => (
           <li
             key={product.id}

@@ -100,61 +100,6 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
       </fieldset>
 
       <fieldset className="mt-5">
-        <legend className="text-sm font-semibold">{t.shop.filterPrice}</legend>
-        <label className="mt-2 block text-xs text-ink-soft" htmlFor="max-price">
-          {t.shop.maxPrice}: {formatUsd(maxPrice)}
-        </label>
-        <input
-          id="max-price"
-          type="range"
-          min={100}
-          max={PRICE_CEILING_CENTS}
-          step={100}
-          value={maxPrice}
-          onChange={(event) =>
-            setDraft((current) => ({
-              ...current,
-              maxPriceCents:
-                Number(event.target.value) >= PRICE_CEILING_CENTS
-                  ? null
-                  : Number(event.target.value),
-            }))
-          }
-          className="mt-2 h-11 w-full accent-brand-dark"
-        />
-      </fieldset>
-
-      <fieldset className="mt-3">
-        <legend className="text-sm font-semibold">{t.shop.filterRating}</legend>
-        <div className="mt-2 space-y-0.5">
-          {[0, 4, 4.5].map((value) => (
-            <label
-              key={value}
-              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 text-sm"
-            >
-              <input
-                type="radio"
-                name="min-rating"
-                checked={draft.minRating === value}
-                onChange={() =>
-                  setDraft((current) => ({ ...current, minRating: value }))
-                }
-                className="size-5 accent-brand-dark"
-              />
-              {value === 0 ? (
-                t.shop.ratingAny
-              ) : (
-                <>
-                  <Rating value={value} showValue={false} />
-                  <span>{t.shop.ratingAndUp(value)}</span>
-                </>
-              )}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset className="mt-5">
         <legend className="text-sm font-semibold">
           {t.shop.filterAvailability}
         </legend>

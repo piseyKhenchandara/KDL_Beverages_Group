@@ -12,3 +12,16 @@ export const categoryToneBg: Record<Category["tone"], string> = {
   star: "bg-star/25",
   brand: "bg-brand/15",
 };
+
+/**
+ * Label text color per category tone. Gives each grid card a distinct accent
+ * instead of defaulting to black.
+ */
+export const categoryToneLabel: Record<Category["tone"], string> = {
+  mint: "text-brand-dark",
+  orange: "text-promo-orange-deep",
+  blue: "text-promo-blue-deep",
+  meat: "text-meat-deep",
+  star: "text-ink",
+  brand: "text-brand-deep",
+};

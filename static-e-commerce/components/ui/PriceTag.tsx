@@ -37,7 +37,7 @@ export function PriceTag({
 
   return (
     <span className={cn("inline-flex flex-wrap items-baseline gap-1.5", className)}>
-      <span className={cn("font-bold text-price", priceSize[size])}>
+      <span className={cn("font-bold text-green-600", priceSize[size])}>
         {formatUsd(priceCents)}
       </span>
       {onSale && (

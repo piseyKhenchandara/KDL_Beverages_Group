@@ -112,9 +112,9 @@ export const km = {
   },
 
   shop: {
-    title: "ហាងទំនិញ",
+    
     resultCount: (n: number) => `ផលិតផល ${n}`,
-    filter: "តម្រង",
+    filter: "ទំនិញតាមប្រភេទ",
     sort: "តម្រៀប",
     clearAll: "សម្អាតទាំងអស់",
     apply: "អនុវត្ត",
@@ -156,7 +156,7 @@ export const km = {
     promoApplied: (code: string) => `បានប្រើកូដ ${code}`,
     promoInvalid: "កូដនេះមិនត្រឹមត្រូវទេ",
     promoRemove: "លុបកូដ",
-    checkout: "បន្តទៅការទូទាត់",
+    checkout: "បន្តទៅពិនិត្យទំនិញ",
     continueShopping: "បន្តទិញទំនិញ",
     emptyTitle: "រទេះរបស់អ្នកទំនេរ",
     emptyBody: "សូមបន្ថែមផលិតផលដែលអ្នកចូលចិត្តទៅរទេះ។",
@@ -166,7 +166,7 @@ export const km = {
   },
 
   checkout: {
-    title: "ការទូទាត់",
+    title: "ពិនិត្យទំនិញ",
     steps: {
       delivery: "ការដឹកជញ្ជូន",
       payment: "ការបង់ប្រាក់",
@@ -209,7 +209,7 @@ export const km = {
       edit: "កែសម្រួល",
     },
     success: {
-      title: "បញ្ជាទិញបានជោគជ័យ",
+      title: "ការបញ្ជាទិញ",
       body: "អរគុណសម្រាប់ការបញ្ជាទិញ។ យើងនឹងទាក់ទងអ្នកឆាប់ៗ។",
       orderNumber: "លេខបញ្ជាទិញ",
       backHome: "ពិនិត្យមើលវឌ្ឍនភាពការដឹកជញ្ជូន",

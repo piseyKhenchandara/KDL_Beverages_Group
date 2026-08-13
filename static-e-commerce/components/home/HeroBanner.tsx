@@ -1,81 +1,135 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { LeafIcon, StarIcon, TruckIcon } from "@/components/ui/icons";
-import { useLocale } from "@/lib/locale-context";
+
+const banners = [
+  { src: "/banners/hero-basket.jpg", alt: "Hero banner", href: "/shop" },
+  { src: "/banners/second banner.webp", alt: "Promotion banner", href: "/shop" },
+  { src: "/banners/meat/banner-meat2.png", alt: "Meat banner", href: "/shop" },
+] as const;
+
+const MOBILE_BANNERS = [banners[0], banners[1]];
 
 /**
- * Mint hero with the headline and subtitle.
- *
- * Mobile keeps the stacked layout. From `md` the copy and basket sit side by side.
+ * Hero banner — marquee on desktop, auto-advance every 3s on mobile with finger scroll support.
  */
 export function HeroBanner() {
-  const { t } = useLocale();
+  const loop = [...banners, ...banners];
+  const [mobileActive, setMobileActive] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isScrolling = useRef(false);
+  const scrollTimer = useRef<ReturnType<typeof setTimeout>>();
+
+  // Mobile: advance one slide every 3s
+  const goToMobile = useCallback((index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const target = ((index % MOBILE_BANNERS.length) + MOBILE_BANNERS.length) % MOBILE_BANNERS.length;
+    setMobileActive(target);
+    track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+  }, []);
+
+  // Auto-scroll every 3s
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (isScrolling.current) return; // skip if user is scrolling
+      setMobileActive((prev) => {
+        const next = (prev + 1) % MOBILE_BANNERS.length;
+        const track = trackRef.current;
+        if (track) {
+          track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+        }
+        return next;
+      });
+    }, 3000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Detect manual scroll and update active dot
+  function handleScroll() {
+    const track = trackRef.current;
+    if (!track) return;
+    isScrolling.current = true;
+    if (scrollTimer.current) clearTimeout(scrollTimer.current);
+
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    setMobileActive(index);
+
+    // Resume auto-scroll after 2s of no interaction
+    scrollTimer.current = setTimeout(() => {
+      isScrolling.current = false;
+    }, 2000);
+  }
 
   return (
-    <section className="relative overflow-hidden bg-mint px-4 pt-3 pb-2 md:px-6 lg:px-8 md:pt-6 md:pb-4">
-      {/* Decorative background: soft glow blobs + fading dot grid. */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -right-16 -top-20 size-72 rounded-full bg-brand/20 blur-3xl" />
-        <div className="absolute -left-20 bottom-0 size-64 rounded-full bg-mint-deep/70 blur-3xl" />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, var(--color-brand) 1px, transparent 1px)",
-            backgroundSize: "18px 18px",
-            maskImage:
-              "radial-gradient(circle at 72% 35%, black, transparent 70%)",
-            WebkitMaskImage:
-              "radial-gradient(circle at 72% 35%, black, transparent 70%)",
-            opacity: 0.4,
-          }}
-        />
+    <section className="relative w-full">
+      {/* Desktop: auto-scrolling marquee */}
+      <div className="hidden md:block overflow-hidden relative">
+        <div className="flex gap-1 animate-[marquee_20s_linear_infinite] hover:[animation-play-state:paused]">
+          {loop.map((banner, i) => (
+            <div
+              key={i}
+              className="relative flex-shrink-0 w-[380px] h-[200px] overflow-hidden rounded-card"
+            >
+              <Image
+                src={banner.src}
+                alt={banner.alt}
+                width={380}
+                height={200}
+                sizes="380px"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Progress bar */}
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+          <div
+            className="h-full bg-brand animate-[progress_20s_linear_infinite]"
+            style={{ width: "100%" }}
+          />
+        </div>
       </div>
 
-      <div className="relative md:grid md:grid-cols-2 md:items-center md:gap-8 lg:gap-12">
-        <div className="md:pb-6">
-          {/* Trust badge */}
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface/80 px-3 py-1.5 text-xs font-semibold text-brand-deep shadow-card">
-            <LeafIcon className="size-4" strokeWidth={2} />
-            {t.hero.trustBadge}
-          </span>
-
-          <h1 className="mt-1.5 text-[1.35rem] font-bold leading-tight md:text-3xl lg:text-4xl lg:leading-tight">
-            {t.hero.titleLine1}
-            <br />
-            <span className="text-brand-dark">{t.hero.titleLine2}</span>
-          </h1>
-          <p className="mt-1 text-sm text-ink-soft md:mt-3 md:text-base">
-            {t.hero.subtitle}
-          </p>
-
-          {/* Trust signals */}
-          <ul className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-5">
-            <li className="flex items-center gap-1.5 text-xs font-medium text-ink-soft">
-              <StarIcon className="size-4 text-star" strokeWidth={0} />
-              4.9/5
-            </li>
-            <li className="flex items-center gap-1.5 text-xs font-medium text-ink-soft">
-              <TruckIcon className="size-4 text-brand-dark" strokeWidth={1.8} />
-              {t.hero.freeDelivery}
-            </li>
-          </ul>
-        </div>
-
-        <div className="relative mx-auto mt-2 w-full max-w-[260px] md:mt-0 md:max-w-none lg:max-w-[440px]">
-          <div className="overflow-hidden rounded-2xl shadow-xl border border-white/50 bg-white/30 backdrop-blur-sm p-1.5 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]">
+      {/* Mobile: finger scrollable + auto-advance every 3s */}
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        className="block md:hidden flex snap-x snap-mandatory overflow-x-auto no-scrollbar"
+      >
+        {MOBILE_BANNERS.map((banner, i) => (
+          <div
+            key={i}
+            className="relative flex-shrink-0 w-full snap-center"
+          >
             <Image
-              src="/banners/hero-basket.jpg"
-              alt=""
-              width={500}
-              height={375}
-              priority
-              className="h-auto w-full rounded-xl object-cover"
-              style={{ animation: "float 6s ease-in-out infinite" }}
+              src={banner.src}
+              alt={banner.alt}
+              width={1200}
+              height={500}
+              priority={i === 0}
+              sizes="100vw"
+              style={{ width: "100%", height: "auto" }}
             />
           </div>
-        </div>
+        ))}
+      </div>
+
+      {/* Dot indicators (mobile) */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 md:hidden">
+        {MOBILE_BANNERS.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Slide ${i + 1}`}
+            onClick={() => goToMobile(i)}
+            className={`size-2 rounded-full transition-colors ${
+              i === mobileActive ? "bg-white" : "bg-white/50"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

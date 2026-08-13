@@ -17,7 +17,7 @@ const routes = [
   ["/shop?category=meat&sale=1", "ហាង + តម្រង", 200],
   ["/product/brocoli-sroh", "ព័ត៌មានផលិតផល", 200],
   ["/cart", "រទេះ", 200],
-  ["/checkout", "ការទូទាត់", 200],
+  ["/checkout", "ពិនិត្យទំនិញ", 200],
   ["/styleguide", "សៀវភៅរចនា", 200],
   // A static host answers an unknown path with 404.html and a 404 status.
   ["/does-not-exist", "404", 404],

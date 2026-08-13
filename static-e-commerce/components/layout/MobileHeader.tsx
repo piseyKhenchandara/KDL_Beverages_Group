@@ -131,15 +131,19 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
-      <div className="flex h-14 items-center gap-1 px-3">
-        <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
-          <MenuIcon className="size-6" />
-        </IconButton>
+      <div className="grid h-14 grid-cols-[auto_1fr_auto] items-center px-3">
+        <div className="flex items-center">
+          <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
+            <MenuIcon className="size-6" />
+          </IconButton>
+        </div>
 
-        <Logo />
+        <div className="flex justify-center">
+          <Logo size="md" />
+        </div>
 
-        <div className="ml-auto flex items-center gap-2">
-          <LanguageSwitcher className="scale-90" />
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           {cartButton}
         </div>
       </div>
