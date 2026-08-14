@@ -90,7 +90,7 @@ export interface Dictionary {
     payment: {
       title: string; aba: string; abaNote: string; wing: string;
       wingNote: string; card: string; cardNote: string; cod: string;
-      codNote: string; scanHint: string; mockNotice: string;
+      codNote: string; scanHint: string; mockNotice: string; pay: string;
     };
     review: {
       title: string; deliverTo: string; payWith: string; items: string;

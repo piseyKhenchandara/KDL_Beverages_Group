@@ -201,6 +201,7 @@ export const en = {
       codNote: "Pay in cash when your order arrives",
       scanHint: "Scan QR code to pay",
       mockNotice: "No real payment is taken — UI demo only",
+      pay: "Pay now",
     },
     review: {
       title: "Review your order",
