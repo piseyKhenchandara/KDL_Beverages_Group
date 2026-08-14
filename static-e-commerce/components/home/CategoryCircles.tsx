@@ -25,10 +25,10 @@ export function CategoryCircles() {
         className="px-4 md:px-6 lg:px-8"
       />
 
-      <div className="mt-2 overflow-x-auto px-4 md:overflow-visible md:px-6 lg:px-8">
-        <ul className="flex flex-nowrap justify-start gap-5 pb-1 md:flex-wrap md:justify-center md:gap-10">
+      <div className="mt-2 px-4 md:px-6 lg:px-8">
+        <ul className="flex flex-wrap justify-center gap-5 md:gap-10">
           {categories.map((category) => (
-            <li key={category.slug} className="shrink-0">
+            <li key={category.slug}>
               <Link
                 href={`/shop?category=${category.slug}`}
                 className="flex flex-col items-center gap-2"

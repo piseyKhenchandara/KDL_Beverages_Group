@@ -2,19 +2,15 @@
 
 import "leaflet/dist/leaflet.css";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { BottomSheet } from "@/components/ui/BottomSheet";
+import { ButtonLink } from "@/components/ui/Button";
 import {
   ArrowRightIcon,
-  BanknoteIcon,
   CheckIcon,
   ChevronUpIcon,
-  CreditCardIcon,
   MapPinIcon,
   PhoneIcon,
   TruckIcon,
 } from "@/components/ui/icons";
-import type { IconProps } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import {
   getActiveDeliveries,
@@ -25,8 +21,6 @@ import { formatUsd } from "@/lib/format";
 import { useLocale } from "@/lib/locale-context";
 
 type Stage = "picked_up" | "delivering" | "delivered";
-type PaymentChoice = "qr" | "cash";
-type RecordedPayment = NonNullable<Delivery["paymentMethod"]>;
 
 const STAGE_ORDER: Stage[] = ["picked_up", "delivering", "delivered"];
 
@@ -74,9 +68,6 @@ export default function DriverDeliveryPage() {
   const [stageIndex, setStageIndex] = useState(0);
   const [eta, setEta] = useState(STAGE_ETA.picked_up);
   const [deliveredToast, setDeliveredToast] = useState(false);
-  const [paymentOpen, setPaymentOpen] = useState(false);
-  const [paymentChoice, setPaymentChoice] = useState<PaymentChoice>("qr");
-  const [paymentConfirmed, setPaymentConfirmed] = useState(false);
 
   const mapContainerRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -105,7 +96,6 @@ export default function DriverDeliveryPage() {
   }, []);
 
   const stage = STAGE_ORDER[stageIndex];
-  const recorded = delivery?.paymentMethod ?? null;
 
   const stageLabel = {
     picked_up: t.delivery.statusLabels.picked_up,
@@ -244,28 +234,14 @@ export default function DriverDeliveryPage() {
     return () => clearTimeout(timer);
   }, [deliveredToast]);
 
-  // Every time the sheet opens for an order, start at the QR default with the
-  // bank confirmation still pending. Cash is the manual fallback the driver
-  // switches to.
-  function openPaymentSheet() {
-    setPaymentChoice("qr");
-    setPaymentConfirmed(false);
-    setPaymentOpen(true);
-  }
-
   function handleConfirmDelivered() {
-    console.log("[Driver] handleConfirmDelivered clicked", delivery?.id);
     if (!delivery) return;
     markDelivered(delivery.id);
     const next = activeList.filter((d) => d.id !== delivery.id);
     setActiveList(next);
     setSelectedId(next[0]?.id ?? "");
-    setPaymentOpen(false);
     setDeliveredToast(true);
   }
-
-  const recordedLabel = (m: RecordedPayment) =>
-    m === "cash" ? t.delivery.cash : t.delivery.qrBank;
 
   return (
     <div className="relative h-full min-h-[70vh]">
@@ -443,7 +419,7 @@ export default function DriverDeliveryPage() {
             <div className="shrink-0 border-t border-line px-4 py-3">
               <button
                 type="button"
-                onClick={openPaymentSheet}
+                onClick={handleConfirmDelivered}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-brand-deep px-6 text-base font-semibold text-white transition-colors select-none hover:bg-brand-dark active:bg-brand-dark"
               >
                 {t.delivery.markDelivered} · {formatUsd(delivery.totalCents)}
@@ -488,117 +464,6 @@ export default function DriverDeliveryPage() {
         </div>
       </div>
 
-      {/* Payment confirmation sheet */}
-      <BottomSheet
-        open={paymentOpen && !!delivery}
-        onClose={() => setPaymentOpen(false)}
-        title={t.delivery.confirmDelivery}
-        footer={
-          <Button fullWidth onClick={handleConfirmDelivered}>
-            {t.delivery.markDelivered}
-          </Button>
-        }
-      >
-        {delivery && (
-          <div className="space-y-4">
-            <div className="rounded-card bg-surface-muted p-4 text-center">
-              <p className="text-xs text-ink-soft">{t.delivery.total}</p>
-              <p className="mt-0.5 text-2xl font-bold">
-                {formatUsd(delivery.totalCents)}
-              </p>
-            </div>
-
-            {recorded ? (
-              // Payment already recorded upstream — read-only state.
-              <div className="rounded-card border border-mint-deep bg-mint/40 p-4">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-mint text-brand-dark">
-                    <CheckIcon className="size-5" strokeWidth={3} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-brand-dark">
-                      {t.delivery.paymentAlreadyConfirmed}
-                    </p>
-                    <p className="text-xs text-ink-soft">
-                      {recordedLabel(recorded)} · {formatUsd(delivery.totalCents)}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
-                    {t.delivery.paymentMethod}
-                  </p>
-                  <div className="mt-2 space-y-2">
-                    <MethodRow
-                      selected={paymentChoice === "qr"}
-                      onSelect={() => setPaymentChoice("qr")}
-                      Icon={CreditCardIcon}
-                      label={t.delivery.qrBank}
-                      note={t.delivery.qrBankNote}
-                    />
-                    <MethodRow
-                      selected={paymentChoice === "cash"}
-                      onSelect={() => setPaymentChoice("cash")}
-                      Icon={BanknoteIcon}
-                      label={t.delivery.cash}
-                      note={t.delivery.cashNote}
-                    />
-                  </div>
-                </div>
-
-                {paymentChoice === "qr" ? (
-                  paymentConfirmed ? (
-                    <div className="flex items-center gap-3 rounded-card border border-mint-deep bg-mint/40 p-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint text-brand-dark">
-                        <CheckIcon className="size-4" strokeWidth={3} />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-brand-dark">
-                          {t.delivery.paymentConfirmed}
-                        </p>
-                        <p className="text-xs text-ink-soft">
-                          {formatUsd(delivery.totalCents)}
-                        </p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="rounded-card border border-line bg-surface-muted p-4">
-                      <div className="flex items-center gap-2">
-                        <span className="relative flex size-2.5" aria-hidden="true">
-                          <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-dark opacity-70" />
-                          <span className="relative inline-flex size-2.5 rounded-full bg-brand-dark" />
-                        </span>
-                        <p className="text-sm font-semibold">
-                          {t.delivery.awaitingConfirmation}
-                        </p>
-                      </div>
-                      <p className="mt-1 text-xs text-ink-soft">
-                        {t.delivery.awaitingHint}
-                      </p>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        fullWidth
-                        className="mt-3"
-                        onClick={() => setPaymentConfirmed(true)}
-                      >
-                        {t.delivery.paymentReceived}
-                      </Button>
-                    </div>
-                  )
-                ) : (
-                  <div className="rounded-card border border-line bg-surface-muted p-3">
-                    <p className="text-xs text-ink-soft">{t.delivery.cashNote}</p>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        )}
-      </BottomSheet>
     </div>
   );
 }
@@ -680,52 +545,3 @@ function StageProgress({ stage }: { stage: Stage }) {
   );
 }
 
-/** Selectable payment-method row used inside the confirmation sheet. */
-function MethodRow({
-  selected,
-  onSelect,
-  Icon,
-  label,
-  note,
-}: {
-  selected: boolean;
-  onSelect: () => void;
-  Icon: (props: IconProps) => React.ReactElement;
-  label: string;
-  note: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      className={cn(
-        "flex w-full items-center gap-3 rounded-card border p-3 text-left transition-colors",
-        selected ? "border-brand-dark bg-mint/50" : "border-line-strong bg-surface",
-      )}
-    >
-      <span
-        className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-full",
-          selected ? "bg-brand-dark text-white" : "bg-surface-muted text-ink-soft",
-        )}
-      >
-        <Icon className="size-5" strokeWidth={2} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold">{label}</span>
-        <span className="block text-xs text-ink-soft">{note}</span>
-      </span>
-      <span
-        className={cn(
-          "grid size-5 shrink-0 place-items-center rounded-full border-2",
-          selected
-            ? "border-brand-dark bg-brand-dark text-white"
-            : "border-line-strong",
-        )}
-      >
-        {selected && <CheckIcon className="size-3" strokeWidth={3.5} />}
-      </span>
-    </button>
-  );
-}
