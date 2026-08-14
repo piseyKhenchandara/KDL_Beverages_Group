@@ -65,6 +65,8 @@
        default line-height clips them. */
     line-height: 1.7;
     -webkit-text-size-adjust: 100%;
+    /* Prevent horizontal overflow on mobile — no sideways scroll ever. */
+    overflow-x: hidden;
   }
 
   body {
@@ -73,6 +75,18 @@
     font-family: var(--font-sans);
     /* Khmer must never be letter-spaced — it breaks glyph clustering. */
     letter-spacing: normal;
+    /* Belt-and-suspenders: stop any stray wide element from breaking the
+       viewport width on mobile. */
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Images never force the page wider than the viewport. */
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 
   /* Khmer numerals/diacritics render poorly when synthetically bolded. */
