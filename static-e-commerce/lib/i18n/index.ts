@@ -156,6 +156,21 @@ export interface Dictionary {
     title: string; online: string; offline: string; rating: string;
     assigned: string; completed: string; earnings: string; today: string;
     activeList: string; history: string; call: string; navigate: string;
+    live: string; account: string; driverApp: string;
+    customerInfo: string; orderSummary: string; instructions: string;
+    deliveryFee: string; total: string; phone: string;
+    itemsCount: (n: number) => string;
+    markDelivered: string; confirmDelivery: string; paymentMethod: string;
+    qrBank: string; qrBankNote: string; cash: string; cashNote: string;
+    awaitingConfirmation: string; awaitingHint: string; paymentConfirmed: string;
+    paymentAlreadyConfirmed: string; paymentReceived: string;
+    deliveryComplete: string; noActive: string; noActiveHint: string;
+    historyList: string; thisWeek: string; thisMonth: string; noHistory: string;
+    driverProfile: string; driverId: string; totalDeliveries: string;
+    todayEarnings: string; cashCollected: string; bankCollected: string;
+    collectedToday: string; vehicleInfo: string; plate: string;
+    signOut: string; signedOutNote: string;
+    expandOrder: string; swipeUp: string; swipeUpMore: string; swipeDown: string;
     statusActions: {
       pickUp: string; startDelivery: string; markArrived: string; complete: string;
     };

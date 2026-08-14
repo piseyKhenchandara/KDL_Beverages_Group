@@ -3,9 +3,7 @@
 import { useState } from "react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
-import { Rating } from "@/components/ui/Rating";
 import { categories } from "@/lib/data/categories";
-import { formatUsd } from "@/lib/format";
 import { useLocale } from "@/lib/locale-context";
 import {
   PRICE_CEILING_CENTS,
@@ -56,10 +54,13 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
       onClose={onClose}
       title={t.shop.filterTitle}
       footer={
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            fullWidth
+        <div className="flex flex-col gap-2">
+          <Button fullWidth onClick={() => onApply(draft)}>
+            {t.shop.apply}
+          </Button>
+          <button
+            type="button"
+            className="text-sm font-medium text-ink-soft underline"
             onClick={() =>
               setDraft({
                 ...draft,
@@ -72,10 +73,7 @@ export function FilterSheet({ open, onClose, filters, onApply }: FilterSheetProp
             }
           >
             {t.shop.clearAll}
-          </Button>
-          <Button fullWidth onClick={() => onApply(draft)}>
-            {t.shop.apply}
-          </Button>
+          </button>
         </div>
       }
     >

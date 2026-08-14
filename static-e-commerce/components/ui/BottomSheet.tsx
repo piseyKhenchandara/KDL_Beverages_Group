@@ -39,7 +39,7 @@ export function BottomSheet({
   if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-[70] flex flex-col justify-end">
       <div
         // Backdrop: presentational, the close affordance is the button below.
         aria-hidden="true"

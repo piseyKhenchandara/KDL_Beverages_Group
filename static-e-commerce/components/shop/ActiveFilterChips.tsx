@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { categoryName } from "@/lib/data/categories";
 import { formatUsd } from "@/lib/format";
@@ -72,7 +71,7 @@ export function ActiveFilterChips({ filters, onChange }: ActiveFilterChipsProps)
   }
 
   return (
-    <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pb-1 md:flex-wrap md:overflow-visible md:px-6 lg:px-8">
+    <div className="no-scrollbar flex items-center gap-2 overflow-x-auto bg-brand-light/30 px-4 py-2 md:flex-wrap md:overflow-visible md:px-6 lg:px-8">
       {chips.map((chip) => (
         <Chip
           key={chip.key}
@@ -81,27 +80,9 @@ export function ActiveFilterChips({ filters, onChange }: ActiveFilterChipsProps)
           removeLabel={t.shop.removeFilter(chip.label)}
           className="shrink-0"
         >
-          {chip.label}
+          ✓ {chip.label}
         </Chip>
       ))}
-      <Button
-        variant="ghost"
-        size="sm"
-        className="shrink-0 text-ink-soft"
-        onClick={() =>
-          onChange({
-            ...filters,
-            categories: [],
-            maxPriceCents: null,
-            minRating: 0,
-            inStockOnly: false,
-            onSaleOnly: false,
-            query: "",
-          })
-        }
-      >
-        {t.shop.clearAll}
-      </Button>
     </div>
   );
 }

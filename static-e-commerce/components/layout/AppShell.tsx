@@ -51,10 +51,12 @@ function ShellChrome({ children }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { itemCount } = useCart();
   const pathname = usePathname();
-  // Checkout and cart are focused flows: no site chrome around them.
+  // Checkout and cart are focused flows: no site chrome around them. The
+  // driver app is a self-contained flow with its own header + tab bar.
   const isCheckout = pathname.startsWith("/checkout");
   const isCart = pathname.startsWith("/cart");
-  const hideChrome = isCheckout || isCart;
+  const isDriver = pathname.startsWith("/driver");
+  const hideChrome = isCheckout || isCart || isDriver;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface">
@@ -73,7 +75,7 @@ function ShellChrome({ children }: AppShellProps) {
         {children}
       </main>
 
-      {!isCheckout && (
+      {!isCheckout && !isDriver && (
         <BottomTabBar onOpenMenu={() => setMenuOpen(true)} cartCount={itemCount} />
       )}
       <CategoryDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />

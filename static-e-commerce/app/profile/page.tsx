@@ -280,6 +280,28 @@ export default function ProfilePage() {
         )}
       </section>
 
+      {/* Driver app */}
+      <section className="px-4 pt-8 md:px-6 lg:px-8">
+        <Link
+          href="/driver"
+          className="flex items-center gap-3 rounded-card border border-line bg-brand-dark p-4 text-white shadow-card transition-colors hover:bg-brand-deep"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
+              <path d="M3 7h10v9H3z" />
+              <path d="M13 10h4l3 3v3h-7z" />
+              <circle cx="7" cy="18.5" r="1.8" />
+              <circle cx="16.5" cy="18.5" r="1.8" />
+            </svg>
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold">{t.delivery.driverApp}</p>
+            <p className="text-xs text-white/70">{t.delivery.title}</p>
+          </div>
+          <ChevronRightIcon className="size-5 shrink-0 text-white/60" />
+        </Link>
+      </section>
+
       {/* Actions */}
       <section className="px-4 pt-8 md:px-6 lg:px-8">
         <Link

@@ -231,6 +231,14 @@ export const PackageIcon = (p: IconProps) => (
   </Outline>
 );
 
+export const BanknoteIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
+    <circle cx="12" cy="12" r="2.8" />
+    <path d="M6.5 9.5h.01M17.5 14.5h.01" />
+  </Outline>
+);
+
 export const TagIcon = (p: IconProps) => (
   <Outline {...p}>
     <path d="M12.5 3.5H20v7.5l-8.5 8.5a2 2 0 0 1-2.8 0L4 14.3a2 2 0 0 1 0-2.8l8.5-8Z" />
