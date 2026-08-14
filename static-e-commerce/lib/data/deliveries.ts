@@ -276,6 +276,7 @@ const deliveredOverride = new Set<string>();
 
 /** Record that the driver has delivered an order (live view). */
 export function markDelivered(id: string): void {
+  console.log("[Data] markDelivered called", id);
   deliveredOverride.add(id);
 }
 

@@ -70,15 +70,19 @@ export function useModalBehaviour<T extends HTMLElement>(
     };
   }, [active]);
 
-  // Move focus into the panel once it is on screen.
+  // Move focus into the panel once it is on screen. Deferred to the next frame
+  // so it doesn't steal the user's first tap on mobile (iOS Safari focus issue).
   useEffect(() => {
     if (!active) return;
     const panel = panelRef.current;
     if (!panel) return;
-    const first = panel.querySelector<HTMLElement>(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-    );
-    (first ?? panel).focus({ preventScroll: true });
+    const id = requestAnimationFrame(() => {
+      const first = panel.querySelector<HTMLElement>(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      (first ?? panel).focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(id);
   }, [active]);
 
   // Escape closes; Tab cycles inside the panel.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
 import { useExitAnimation, useModalBehaviour } from "@/lib/use-overlay";
@@ -38,15 +39,16 @@ export function BottomSheet({
 
   if (!mounted) return null;
 
-  return (
-    <div className="fixed inset-0 z-[70] flex flex-col justify-end">
+  return createPortal(
+    <div className="fixed inset-0 z-[10000] flex flex-col justify-end">
       <div
-        // Backdrop: presentational, the close affordance is the button below.
+        // Backdrop: covers the entire viewport with a semi-transparent scrim so
+        // the sheet behind it cannot be seen or interacted with.
         aria-hidden="true"
         onClick={onClose}
         data-testid="sheet-backdrop"
         className={cn(
-          "absolute inset-0 bg-ink/45",
+          "absolute inset-0 bg-ink/50",
           closing
             ? "animate-[fade-out_200ms_ease-in_forwards]"
             : "animate-[fade-in_200ms_ease-out]",
@@ -91,6 +93,7 @@ export function BottomSheet({
           <div className="border-t border-line px-4 py-3 pb-safe">{footer}</div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

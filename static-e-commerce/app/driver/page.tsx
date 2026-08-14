@@ -106,8 +106,6 @@ export default function DriverDeliveryPage() {
 
   const stage = STAGE_ORDER[stageIndex];
   const recorded = delivery?.paymentMethod ?? null;
-  const canConfirm =
-    !!delivery && (Boolean(recorded) || paymentChoice === "cash" || paymentConfirmed);
 
   const stageLabel = {
     picked_up: t.delivery.statusLabels.picked_up,
@@ -256,7 +254,8 @@ export default function DriverDeliveryPage() {
   }
 
   function handleConfirmDelivered() {
-    if (!delivery || !canConfirm) return;
+    console.log("[Driver] handleConfirmDelivered clicked", delivery?.id);
+    if (!delivery) return;
     markDelivered(delivery.id);
     const next = activeList.filter((d) => d.id !== delivery.id);
     setActiveList(next);
@@ -495,7 +494,7 @@ export default function DriverDeliveryPage() {
         onClose={() => setPaymentOpen(false)}
         title={t.delivery.confirmDelivery}
         footer={
-          <Button fullWidth disabled={!canConfirm} onClick={handleConfirmDelivered}>
+          <Button fullWidth onClick={handleConfirmDelivered}>
             {t.delivery.markDelivered}
           </Button>
         }
