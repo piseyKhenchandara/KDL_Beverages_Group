@@ -21,7 +21,7 @@ export function Logo({ className, size = "sm" }: LogoProps) {
       aria-label={t.brand.name}
     >
       <Image
-        src="/logo.png"
+        src="/company logo.png"
         alt={t.brand.name}
         width={dimension}
         height={dimension}
