@@ -12,7 +12,7 @@ export interface LogoProps {
 export function Logo({ className, size = "sm" }: LogoProps) {
   const { t } = useLocale();
 
-  const dimension = size === "sm" ? 40 : 56;
+  const dimension = size === "sm" ? 56 : 72;
 
   return (
     <Link
