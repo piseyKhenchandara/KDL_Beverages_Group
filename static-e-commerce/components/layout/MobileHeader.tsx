@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { IconButton } from "@/components/ui/Button";
-import { CartIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
+import { MenuIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
 import { useMdUp } from "@/lib/use-md-up";
@@ -56,24 +56,6 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
     return pathname.startsWith(href);
   }
 
-  const cartButton = (
-    <IconButton
-      label={t.header.cartLabel}
-      onClick={() => router.push("/cart")}
-      className="relative"
-    >
-      <CartIcon className="size-6" />
-      {cartCount > 0 && (
-        <span
-          aria-hidden="true"
-          className="absolute right-1 top-1 grid min-w-4.5 place-items-center rounded-full bg-price px-1 text-[0.65rem] font-bold leading-4 text-white"
-        >
-          {cartCount}
-        </span>
-      )}
-    </IconButton>
-  );
-
   const desktopNav = [
     { href: "/", label: t.nav.home },
     { href: "/shop", label: t.nav.shop },
@@ -84,10 +66,6 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
     return (
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm md:border-x md:border-line">
         <div className="mx-auto flex h-16 items-center gap-4 px-5 shell-max lg:px-8">
-          <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
-            <MenuIcon className="size-6" />
-          </IconButton>
-
           <Logo size="md" />
 
           <nav
@@ -159,7 +137,9 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
           >
             <UserIcon className="size-5" strokeWidth={1.8} />
           </Link>
-          {cartButton}
+          <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-mr-1.5">
+            <MenuIcon className="size-6" />
+          </IconButton>
         </div>
       </header>
     );
@@ -167,20 +147,16 @@ export function MobileHeader({ onOpenMenu, cartCount = 0 }: MobileHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
-      <div className="grid h-14 grid-cols-[auto_1fr_auto] items-center px-3">
+      <div className="flex h-14 items-center justify-between px-3">
         <div className="flex items-center">
-          <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-ml-1.5">
-            <MenuIcon className="size-6" />
-          </IconButton>
-        </div>
-
-        <div className="flex justify-center">
           <Logo size="md" />
         </div>
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          {cartButton}
+          <IconButton label={t.header.openMenu} onClick={onOpenMenu} className="-mr-1.5">
+            <MenuIcon className="size-6" />
+          </IconButton>
         </div>
       </div>
 
