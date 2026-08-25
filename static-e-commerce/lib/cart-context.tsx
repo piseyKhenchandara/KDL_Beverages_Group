@@ -42,12 +42,7 @@ const CartContext = createContext<CartState | null>(null);
  */
 const seedLines: CartLine[] = [
   { productId: "p01", variantId: "v-1kg", quantity: 1 },
-  { productId: "p02", variantId: "v-1pc", quantity: 2 },
-  { productId: "p03", variantId: "v-1kg", quantity: 1 },
-  { productId: "p05", variantId: "v-bunch", quantity: 3 },
   { productId: "p09", variantId: "v-bunch", quantity: 2 },
-  { productId: "p12", variantId: "v-bunch", quantity: 1 },
-  { productId: "p15", variantId: "v-1kg", quantity: 2 },
   { productId: "p19", variantId: "v-bunch", quantity: 1 },
 ];
 

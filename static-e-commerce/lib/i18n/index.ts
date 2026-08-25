@@ -72,7 +72,7 @@ export interface Dictionary {
     promoRemove: string; checkout: string; continueShopping: string;
     emptyTitle: string; emptyBody: string; linesRegion: string;
     removeLine: (name: string) => string; mockNotice: string;
-    addMore: string;
+    addMore: string; size: string; each: string;
   };
   checkout: {
     title: string;
@@ -214,6 +214,67 @@ export interface Dictionary {
     deliveries: string;
     orderSummary: string;
     delivered: string;
+  };
+  about: {
+    heroTag: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    stats: {
+      years: { value: string; label: string };
+      farmers: { value: string; label: string };
+      products: { value: string; label: string };
+      satisfaction: { value: string; label: string };
+    };
+    dealership: {
+      badge: string;
+      title: string;
+      description: string;
+      bullet1: string;
+      bullet2: string;
+      bullet3: string;
+    };
+    farmerSourcing: {
+      badge: string;
+      title: string;
+      description: string;
+      bullet1: string;
+      bullet2: string;
+      bullet3: string;
+    };
+    pillars: {
+      title: string;
+      subtitle: string;
+      pillar1Title: string;
+      pillar1Desc: string;
+      pillar2Title: string;
+      pillar2Desc: string;
+      pillar3Title: string;
+      pillar3Desc: string;
+      pillar4Title: string;
+      pillar4Desc: string;
+    };
+    farmerStory: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      body: string;
+      quote: string;
+    };
+    contact: {
+      title: string;
+      subtitle: string;
+      hotline: string;
+      phone: string;
+      secondaryPhone: string;
+      telegram: string;
+      addressLabel: string;
+      addressValue: string;
+      hoursLabel: string;
+      hoursValue: string;
+      callNow: string;
+      chatTelegram: string;
+      shopNow: string;
+    };
   };
 }
 

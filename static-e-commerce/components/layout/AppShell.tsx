@@ -55,7 +55,7 @@ function ShellChrome({ children }: AppShellProps) {
   const hideChrome = isCheckout || isCart || isDriver;
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface">
+    <div className="mx-auto flex min-h-dvh w-full shell-max flex-col bg-surface shadow-[0_0_50px_rgba(0,0,0,0.08)] md:border-x md:border-line/80">
       {!hideChrome && <AnnouncementBar />}
       {!hideChrome && <MobileHeader cartCount={itemCount} />}
 

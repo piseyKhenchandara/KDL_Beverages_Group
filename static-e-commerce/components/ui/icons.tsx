@@ -288,3 +288,41 @@ export const CrosshairIcon = (p: IconProps) => (
     <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
   </Outline>
 );
+
+export const ShieldCheckIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <path d="M12 3s7 3 7 8c0 5-4.5 8.5-7 9.8-2.5-1.3-7-4.8-7-9.8 0-5 7-8 7-8Z" />
+    <path d="m9 11.5 2 2 4-4" />
+  </Outline>
+);
+
+export const AwardIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <circle cx="12" cy="8.5" r="5.5" />
+    <path d="m8 13.5-2.5 7.5L12 18l6.5 3-2.5-7.5" />
+  </Outline>
+);
+
+export const UsersIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </Outline>
+);
+
+export const SparklesIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <path d="m12 3 1.9 4.8L18.7 9.7l-4.8 1.9L12 16.4l-1.9-4.8-4.8-1.9 4.8-1.9L12 3Z" />
+    <path d="M5 3v4M3 5h4M19 17v4M17 19h4" />
+  </Outline>
+);
+
+export const SendIcon = (p: IconProps) => (
+  <Outline {...p}>
+    <path d="m22 2-11 11" />
+    <path d="M22 2 15 22l-4-9-9-4 20-7Z" />
+  </Outline>
+);
+

@@ -11,10 +11,22 @@ const khmer = Kantumruy_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "Fresh Grocery — The freshest organic produce",
-    template: "%s | Fresh Grocery",
+    default: "KDL Beverages Group — ផលិតផលស្រស់ និងតំណាងចែកចាយ ជីប ម៉ុង",
+    template: "%s | KDL Beverages Group",
   },
-  description: "A Khmer-language UI demo storefront showcasing organic grocery design.",
+  description:
+    "KDL Beverages Group — តំណាងចែកចាយផលិតផល ជីប ម៉ុង ផ្លូវការជាង ១០ ឆ្នាំ និងជាប្រភពផ្គត់ផ្គង់បន្លែផ្លែឈើស្រស់ៗពីកសិករខ្មែរ។",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/company logo.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png" },
+      { url: "/company logo.png" },
+    ],
+    shortcut: "/favicon.ico",
+  },
 };
 
 export const viewport: Viewport = {
@@ -44,7 +56,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-full bg-surface-muted text-ink md:bg-[linear-gradient(180deg,var(--color-surface-muted)_0%,#e8edf5_100%)]"
+        className="min-h-full bg-surface text-ink md:bg-[#f2f4f7]"
         suppressHydrationWarning
       ><AppShell>{children}</AppShell>
       </body>

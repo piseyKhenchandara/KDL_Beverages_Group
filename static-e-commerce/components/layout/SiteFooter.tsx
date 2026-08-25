@@ -19,14 +19,14 @@ export function SiteFooter() {
     {
       heading: t.footer.company,
       links: [
-        { label: t.footer.links.aboutUs, href: "/" },
-        { label: t.footer.links.contact, href: "/" },
+        { label: t.footer.links.aboutUs, href: "/about" },
+        { label: t.footer.links.contact, href: "/about#contact" },
       ],
     },
   ];
 
   return (
-    <footer className="mt-10 border-t border-line bg-surface-muted px-4 py-7 md:mt-14 md:px-6 md:py-10 lg:px-8">
+    <footer className="mt-10 border-t border-line bg-surface px-4 py-7 md:mt-14 md:px-6 md:py-10 lg:px-8">
       <div className="md:grid md:grid-cols-[1.4fr_1fr] md:gap-10 lg:gap-14">
         <div>
           <Logo />

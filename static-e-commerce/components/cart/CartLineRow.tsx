@@ -25,45 +25,63 @@ export function CartLineRow({
   const { product, variant, quantity } = line;
 
   return (
-    <li className="flex gap-3 border-b border-line py-3">
+    <li className="flex gap-3 border-b border-line py-3.5">
       <Link
         href={`/product/${product.slug}`}
-        className="shrink-0 rounded-lg p-1"
+        className="shrink-0 rounded-lg p-1 transition-opacity hover:opacity-80"
       >
         <Image
           src={product.images[0]}
           alt={product.name[locale]}
-          width={56}
-          height={56}
-          className="size-12 rounded-md object-contain"
+          width={64}
+          height={64}
+          className="size-14 rounded-md object-contain bg-surface-muted p-1"
         />
       </Link>
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-start gap-2">
-          <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <Link
+            href={`/product/${product.slug}`}
+            className="min-w-0 flex-1 transition-colors hover:text-brand-dark"
+          >
             <h3 className="line-clamp-2 text-sm font-semibold leading-snug">
               {product.name[locale]}
             </h3>
-          </div>
+          </Link>
           <IconButton
             label={t.cart.removeLine(product.name[locale])}
             tone="plain"
             onClick={onRemove}
-            className="-mr-2 -mt-2 size-9 text-ink-faint hover:text-price"
+            className="-mr-1.5 -mt-1.5 size-8 text-ink-faint hover:text-price"
           >
             <TrashIcon className="size-4.5" />
           </IconButton>
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+        {/* Selected Package Size / Variant Badge & Unit Price */}
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center rounded-full bg-mint px-2.5 py-0.5 text-xs font-semibold text-brand-deep">
+            {variant.label[locale]}
+          </span>
+          <span className="text-xs text-ink-soft">
+            {formatUsd(variant.priceCents)} {t.cart.each ? `/ ${t.cart.each}` : ""}
+          </span>
+        </div>
+
+        {/* Quantity Stepper and Line Total */}
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             <QuantityStepper
               value={quantity}
               onChange={onQuantityChange}
               size="sm"
             />
-            <span className="text-xs text-ink-soft">{variant.label[locale].replace(/^\d+\s*/, "")}</span>
+            {quantity > 1 && (
+              <span className="text-xs text-ink-soft">
+                {quantity} × {formatUsd(variant.priceCents)}
+              </span>
+            )}
           </div>
           <span className="shrink-0 text-sm font-bold text-green-600">
             {formatUsd(line.totalCents)}

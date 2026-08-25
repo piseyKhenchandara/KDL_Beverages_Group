@@ -82,7 +82,7 @@ export function CartView() {
         <div>
           {/* Heading so the h1 -> h3 line titles do not skip a level. */}
           <h2 className="sr-only">{t.cart.linesRegion}</h2>
-          <ul className="mt-2 px-4 md:mt-0 md:px-0 divide-y divide-line">
+          <ul aria-label={t.cart.linesRegion} className="mt-2 px-4 md:mt-0 md:px-0 divide-y divide-line">
             {lines.map((line) => (
               <CartLineRow
                 key={`${line.productId}-${line.variantId}`}

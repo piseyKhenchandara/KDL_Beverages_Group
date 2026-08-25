@@ -33,8 +33,8 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
         src={flagSrc}
         alt={flagAlt}
         width={30}
-        height={22}
-        className="rounded-sm object-contain shadow-xs transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95"
+        height={20}
+        className="h-5 w-auto rounded-sm object-contain shadow-xs transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95"
       />
     </button>
   );

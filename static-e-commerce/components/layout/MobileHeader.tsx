@@ -151,8 +151,8 @@ export function MobileHeader({ cartCount = 0 }: MobileHeaderProps) {
 
   if (isMdUp) {
     return (
-      <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm md:border-x md:border-line">
-        <div className="mx-auto flex h-16 items-center gap-4 px-5 shell-max lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
+        <div className="flex h-16 items-center gap-4 px-5 lg:px-8">
           <Logo size="xs" />
 
           <div className="ml-auto flex min-w-0 items-center gap-2">

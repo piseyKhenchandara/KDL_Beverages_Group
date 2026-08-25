@@ -45,7 +45,7 @@ export function ReviewView() {
     setOrderSnapshot({
       items: lines.map((line) => ({
         id: line.productId,
-        name: line.product.name[locale],
+        name: `${line.product.name[locale]} (${line.variant.label[locale]})`,
         qty: line.quantity,
         priceCents: line.variant.priceCents,
       })),

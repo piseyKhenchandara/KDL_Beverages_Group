@@ -7,7 +7,8 @@ import { km } from "@/lib/i18n/km";
 import { DELIVERY_FEE_CENTS } from "@/lib/promo-codes";
 import { renderWithCart } from "../helpers/render";
 
-const rows = () => screen.getAllByRole("listitem");
+const rows = () =>
+  within(screen.getByRole("list", { name: km.cart.linesRegion })).getAllByRole("listitem");
 
 /** Removes every line, leaving the cart empty. */
 async function emptyTheCart(user: ReturnType<typeof userEvent.setup>) {
