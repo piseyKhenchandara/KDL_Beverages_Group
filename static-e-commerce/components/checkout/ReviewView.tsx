@@ -16,6 +16,7 @@ import { formatUsd } from "@/lib/format";
 import { paymentMethods, makeOrderNumber, type PaymentMethodId } from "@/lib/checkout";
 import { mockUser } from "@/lib/mock-user";
 import { Stepper } from "./Stepper";
+import { AddressMapModal } from "./AddressMapModal";
 import dynamic from "next/dynamic";
 import { type OrderSnapshot } from "./OrderTracking";
 
@@ -32,6 +33,9 @@ export function ReviewView() {
   const [payment, setPayment] = useState<PaymentMethodId>("aba");
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [orderSnapshot, setOrderSnapshot] = useState<OrderSnapshot | null>(null);
+  const [address, setAddress] = useState("ផ្លូវ ៥១, សង្កាត់បឹងកេងកង ១, ខណ្ឌបឹងកេងកង, ភ្នំពេញ");
+  const [deliveryNote, setDeliveryNote] = useState("");
+  const [isMapModalOpen, setIsMapModalOpen] = useState(false);
 
   const methods = paymentMethods(locale);
 
@@ -52,6 +56,8 @@ export function ReviewView() {
       subtotalCents: totals.subtotalCents,
       deliveryFeeCents: totals.deliveryCents,
       totalCents: totals.totalCents,
+      address,
+      note: deliveryNote,
     });
     setOrderNumber(makeOrderNumber());
     clear();
@@ -86,11 +92,19 @@ export function ReviewView() {
           <section className="rounded-card border border-line bg-surface p-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">{t.checkout.reviewAddress}</h2>
-              <button type="button" className="text-xs font-semibold text-brand-dark">
+              <button
+                type="button"
+                onClick={() => setIsMapModalOpen(true)}
+                className="text-xs font-semibold text-brand-dark hover:underline"
+              >
                 {t.checkout.change}
               </button>
             </div>
-            <div className="mt-3 flex gap-3">
+            <button
+              type="button"
+              onClick={() => setIsMapModalOpen(true)}
+              className="mt-3 flex w-full gap-3 text-left p-1 -m-1 rounded-lg hover:bg-surface-muted transition-colors"
+            >
               <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-mint text-brand-dark">
                 <MapPinIcon className="size-5" strokeWidth={2} />
               </div>
@@ -98,19 +112,36 @@ export function ReviewView() {
                 <p className="text-sm font-medium">{t.checkout.home}</p>
                 <p className="text-sm font-medium">{mockUser.name[locale]}</p>
                 <p className="text-xs text-ink-soft">{mockUser.phone}</p>
-                <p className="mt-1 text-xs text-ink-soft">
-                  ផ្លូវ ៥១, សង្កាត់បឹងកេងកង ១, ខណ្ឌបឹងកេងកង, ភ្នំពេញ
+                <p className="mt-1 text-xs text-ink-soft leading-relaxed">
+                  {address}
                 </p>
               </div>
               <ChevronRightIcon className="size-5 shrink-0 self-center text-ink-faint" />
-            </div>
-            <button
-              type="button"
-              className="mt-3 flex w-full items-center gap-2 rounded-lg border border-dashed border-line px-3 py-2.5 text-sm text-ink-soft transition-colors hover:border-brand-dark hover:text-brand-dark"
-            >
-              <MapPinIcon className="size-4 shrink-0" strokeWidth={2} />
-              {t.checkout.deliveryInstructions}
             </button>
+
+            {deliveryNote ? (
+              <button
+                type="button"
+                onClick={() => setIsMapModalOpen(true)}
+                className="mt-3 flex w-full items-start gap-2 rounded-lg border border-mint-deep bg-mint/30 p-2.5 text-left text-xs text-brand-deep transition-colors hover:border-brand-dark"
+              >
+                <MapPinIcon className="size-4 shrink-0 text-brand-dark mt-0.5" strokeWidth={2} />
+                <div className="flex-1 min-w-0">
+                  <span className="font-semibold block text-brand-dark">{t.checkout.deliveryInstructions}</span>
+                  <span className="text-ink mt-0.5 block">{deliveryNote}</span>
+                </div>
+                <span className="text-xs font-semibold text-brand-dark underline shrink-0">{t.checkout.change}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsMapModalOpen(true)}
+                className="mt-3 flex w-full items-center gap-2 rounded-lg border border-dashed border-line px-3 py-2.5 text-sm text-ink-soft transition-colors hover:border-brand-dark hover:text-brand-dark"
+              >
+                <MapPinIcon className="size-4 shrink-0" strokeWidth={2} />
+                {t.checkout.deliveryInstructions}
+              </button>
+            )}
           </section>
 
           {/* Payment method card */}
@@ -137,14 +168,16 @@ export function ReviewView() {
                       onChange={() => setPayment(method.id)}
                       className="size-4 shrink-0 accent-brand-dark"
                     />
-                    <Image
-                      src={method.icon}
-                      alt=""
-                      width={44}
-                      height={28}
-                      className="h-6 w-10 shrink-0 rounded border border-line bg-surface"
-                    />
-                    <span className="min-w-0">
+                    <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white p-1">
+                      <Image
+                        src={method.icon}
+                        alt={method.label}
+                        width={40}
+                        height={40}
+                        className="size-full object-contain"
+                      />
+                    </div>
+                    <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold">{method.label}</span>
                       <span className="block text-xs text-ink-soft">{method.note}</span>
                     </span>
@@ -183,6 +216,18 @@ export function ReviewView() {
           </div>
         </div>
       </div>
+
+      {/* Interactive Map Picker Modal */}
+      <AddressMapModal
+        open={isMapModalOpen}
+        onClose={() => setIsMapModalOpen(false)}
+        currentAddress={address}
+        currentNote={deliveryNote}
+        onConfirm={({ address: newAddr, note: newNote }) => {
+          setAddress(newAddr);
+          setDeliveryNote(newNote);
+        }}
+      />
     </div>
   );
 }

@@ -259,6 +259,8 @@ export interface Dictionary {
       subtitle: string;
       body: string;
       quote: string;
+      photoProofBadge: string;
+      provincesTitle: string;
     };
     contact: {
       title: string;

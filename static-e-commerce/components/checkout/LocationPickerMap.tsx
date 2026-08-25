@@ -111,10 +111,8 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
         </button>
       </div>
 
-      {/* Embedded Map Card — decluttered: only the active pin renders on the
-          map itself. Other presets are no longer plotted with on-map labels;
-          they live in the chip strip below so nothing overlaps. */}
-      <div className="relative w-full h-52 sm:h-60 rounded-xl overflow-hidden border border-line-strong bg-[#e4eaf0] shadow-inner select-none">
+      {/* Embedded Map Card */}
+      <div className="relative w-full h-36 sm:h-40 rounded-xl overflow-hidden border border-line-strong bg-[#e4eaf0] shadow-inner select-none">
         <svg
           viewBox="0 0 400 400"
           preserveAspectRatio="xMidYMid slice"
@@ -192,8 +190,7 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
           <path d="M180 0 V400" stroke="#bcc5d1" strokeWidth="9" fill="none" />
           <path d="M250 0 V400" stroke="#bcc5d1" strokeWidth="9" fill="none" />
 
-          {/* Active Pin only (with Animated Pulse) — the preset pins/labels
-              that used to clutter the map have been removed from here */}
+          {/* Active Pin only (with Animated Pulse) */}
           <g transform={`translate(${activeX}, ${activeY})`} filter="url(#embedded-loc-shadow)">
             <circle cx="0" cy="0" r="16" fill="url(#embedded-pulse)" className="pulse-location-embed" />
             <path
@@ -226,28 +223,6 @@ export function LocationPickerMap({ onSelectLocation, selectedAddress }: Locatio
         >
           <CrosshairIcon className="size-4 text-brand-dark" />
         </button>
-      </div>
-
-      {/* Nearby location chips — replaces the on-map pin clutter. Tapping a
-          chip does exactly what tapping its old map pin used to do. */}
-      <div className="flex gap-2 overflow-x-auto pb-1 -mx-0.5 px-0.5 [&::-webkit-scrollbar]:hidden">
-        {PHNOM_PENH_LOCATIONS.map((loc, idx) => {
-          const isSelected = idx === selectedIndex && !customPoint;
-          return (
-            <button
-              key={loc.id}
-              type="button"
-              onClick={() => handleSelectPreset(idx)}
-              className={`shrink-0 px-3 py-1.5 rounded-full border text-xs font-medium transition ${
-                isSelected
-                  ? "bg-brand-dark border-brand-dark text-white"
-                  : "bg-white border-line-strong text-ink hover:bg-surface-muted"
-              }`}
-            >
-              {loc.name}
-            </button>
-          );
-        })}
       </div>
 
       {/* Phnom Penh Location Quick Selector Dropdown */}

@@ -47,9 +47,14 @@ describe("reference data", () => {
     }
   });
 
-  it("offers the two expected payment methods with unique ids", () => {
-    expect(paymentMethods("km").map((m) => m.id)).toEqual(["aba", "cod"]);
-    expect(new Set(paymentMethods("km").map((m) => m.id)).size).toBe(2);
+  it("offers the four expected payment methods with unique ids", () => {
+    expect(paymentMethods("km").map((m) => m.id)).toEqual([
+      "aba",
+      "acelida",
+      "chipmong",
+      "wing",
+    ]);
+    expect(new Set(paymentMethods("km").map((m) => m.id)).size).toBe(4);
   });
 });
 

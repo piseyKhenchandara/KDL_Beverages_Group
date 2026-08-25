@@ -22,9 +22,16 @@ import { useLocale } from "@/lib/locale-context";
 export default function AboutPage() {
   const { t } = useLocale();
 
+  const provinces = [
+    { km: "ខេត្តកណ្តាល", en: "Kandal Province", type: { km: "បន្លែស្លឹក និងត្រកួន", en: "Leafy Greens & Spinach" } },
+    { km: "ខេត្តកំពត", en: "Kampot Province", type: { km: "ម្រេច និងបន្លែសរីរាង្គ", en: "Organic Herbs & Pepper" } },
+    { km: "ខេត្តបាត់ដំបង", en: "Battambang", type: { km: "ផ្លែឈើ និងបន្លែឫស", en: "Fruits & Root Crops" } },
+    { km: "ខេត្តមណ្ឌលគិរី", en: "Mondulkiri", type: { km: "ការ៉ុត និងផ្កាខាត់ណា", en: "Carrots & Broccoli" } },
+  ];
+
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Main Content */}
+      {/* Main Content Container */}
       <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 md:py-10 space-y-10 md:space-y-14">
         
         {/* ================================================================= */}
@@ -187,8 +194,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Card 2: Fresh Farm Produce Direct from Cambodian Farmers */}
-          <div className="flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 sm:p-8 shadow-card transition-all hover:shadow-raised">
+          {/* Card 2: Fresh Farm Produce Direct from Cambodian Farmers (WITH PHOTO PROOF) */}
+          <div className="flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 sm:p-8 shadow-card transition-all hover:shadow-raised overflow-hidden">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-mint border border-brand/20 px-3 py-1 text-xs font-bold text-brand-dark">
@@ -196,6 +203,23 @@ export default function AboutPage() {
                   {t.about.farmerSourcing.badge}
                 </span>
                 <span className="text-xs font-semibold text-ink-faint">Fresh Daily</span>
+              </div>
+
+              {/* Photo Proof: Farmer Harvest */}
+              <div className="relative overflow-hidden rounded-2xl border border-line shadow-xs group">
+                <Image
+                  src="/about/cambodian-farmer-harvest.jpg"
+                  alt="Cambodian farmer proudly holding fresh vegetable harvest basket"
+                  width={600}
+                  height={450}
+                  className="h-48 sm:h-52 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute bottom-2 left-2 right-2 rounded-xl bg-black/60 backdrop-blur-md px-3 py-1.5 text-white flex items-center gap-2">
+                  <UsersIcon className="size-3.5 text-mint" />
+                  <span className="text-[0.7rem] font-medium leading-tight line-clamp-1">
+                    {t.about.farmerStory.photoProofBadge}
+                  </span>
+                </div>
               </div>
 
               <h2 className="text-lg sm:text-xl font-bold text-ink leading-snug">
@@ -234,7 +258,7 @@ export default function AboutPage() {
               </div>
               <p className="text-xs text-ink-soft">
                 <strong className="font-semibold text-ink block">Direct Farmer Support</strong>
-                Empowering Cambodian farmers across Kandal, Kampot & Battambang.
+                Empowering Cambodian farmers across Kandal, Kampot, Battambang & Mondulkiri.
               </p>
             </div>
           </div>
@@ -309,27 +333,64 @@ export default function AboutPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* LOCAL FARMER STORY                                                */}
+        {/* LOCAL FARMER STORY & PLANTATION FIELD PROOF                       */}
         {/* ================================================================= */}
-        <section className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-r from-surface via-mint/30 to-surface p-6 sm:p-10 shadow-xs">
-          <div className="max-w-3xl mx-auto space-y-4 text-center sm:text-left">
+        <section className="relative overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-10 shadow-card space-y-6">
+          <div className="max-w-3xl space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-dark">
               <UsersIcon className="size-3.5" />
               {t.about.farmerStory.badge}
             </span>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-ink">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-ink">
               {t.about.farmerStory.title}
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-ink-soft font-normal">
               {t.about.farmerStory.body}
             </p>
+          </div>
 
-            <div className="rounded-2xl bg-white p-4 sm:p-5 border border-brand/20 shadow-xs">
-              <p className="text-xs sm:text-sm font-medium italic text-brand-dark">
-                &ldquo;{t.about.farmerStory.quote}&rdquo;
+          {/* Big Plantation Proof Banner */}
+          <div className="relative overflow-hidden rounded-2xl border border-line shadow-md group">
+            <Image
+              src="/about/cambodia-organic-farm.jpg"
+              alt="Cambodian organic vegetable farm plantation harvest during sunrise"
+              width={1200}
+              height={675}
+              className="h-64 sm:h-80 md:h-96 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-mint">
+                <LeafIcon className="size-4" />
+                <span>{t.about.farmerStory.photoProofBadge}</span>
+              </div>
+              <p className="mt-1 text-xs sm:text-sm text-white/90 font-medium">
+                {t.about.farmerStory.quote}
               </p>
+            </div>
+          </div>
+
+          {/* Key Farming Provinces Grid */}
+          <div className="space-y-3 pt-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft">
+              {t.about.farmerStory.provincesTitle}
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {provinces.map((prov) => (
+                <div
+                  key={prov.en}
+                  className="flex flex-col gap-1 rounded-xl bg-surface-muted p-3 border border-line"
+                >
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                    <MapPinIcon className="size-3.5 text-brand-dark" />
+                    {prov.km}
+                  </span>
+                  <span className="text-[0.7rem] text-ink-soft">
+                    {prov.type.km}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </section>

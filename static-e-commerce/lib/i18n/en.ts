@@ -511,6 +511,8 @@ export const en = {
       subtitle: "Empowering local agriculture and sustainable farming",
       body: "At KDL Beverages Group, we deeply believe in the power of Cambodian agriculture. Every time you order fresh produce from us, you directly help create jobs, sustain local farming communities, and support family farms across Cambodia. We promise to bring only the safest, freshest produce to your dining table.",
       quote: "Eat fresh, support Cambodian farmers, and build a thriving national economy together.",
+      photoProofBadge: "Authentic Proof: Partner Cambodian Farmers",
+      provincesTitle: "Farming Partner Provinces",
     },
     contact: {
       title: "Contact & Ordering",

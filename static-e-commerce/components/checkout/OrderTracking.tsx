@@ -73,6 +73,8 @@ export type OrderSnapshot = {
   subtotalCents: number;
   deliveryFeeCents: number;
   totalCents: number;
+  address?: string;
+  note?: string;
 };
 
 export function OrderTracking({
