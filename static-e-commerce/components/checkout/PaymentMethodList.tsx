@@ -12,22 +12,23 @@ export interface PaymentMethodListProps {
   compact?: boolean;
 }
 
-/** Radio cards for the payment step. Nothing is processed. */
 export function PaymentMethodList({ value, onChange, compact = false }: PaymentMethodListProps) {
   const { t, locale } = useLocale();
   const methods = paymentMethods(locale);
+
   return (
     <div>
-      <div className={compact ? "space-y-2" : "mt-3 space-y-2"}>
+      <div className={cn("grid grid-cols-2 gap-3", compact ? "mt-0" : "mt-3")}>
         {methods.map((method) => {
           const selected = method.id === value;
           return (
             <label
               key={method.id}
               className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-card border transition-colors",
-                compact ? "p-2.5" : "p-3",
-                selected ? "border-brand-dark bg-mint/50" : "border-line-strong bg-surface",
+                "relative flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 p-4 transition-all duration-200 min-h-[140px] justify-center",
+                selected
+                  ? "border-brand-dark bg-mint/40 shadow-md"
+                  : "border-line bg-surface hover:border-brand/40 hover:bg-surface-muted",
               )}
             >
               <input
@@ -36,26 +37,40 @@ export function PaymentMethodList({ value, onChange, compact = false }: PaymentM
                 value={method.id}
                 checked={selected}
                 onChange={() => onChange(method.id)}
-                className="size-4 shrink-0 accent-brand-dark"
+                className="sr-only"
               />
-              <Image
-                src={method.icon}
-                alt=""
-                width={44}
-                height={28}
-                className="h-6 w-10 shrink-0 rounded border border-line bg-surface"
-              />
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold">{method.label}</span>
-                <span className="block text-xs text-ink-soft">{method.note}</span>
+
+              {selected && (
+                <span className="absolute right-2.5 top-2.5 flex size-5 items-center justify-center rounded-full bg-brand-dark text-white text-[0.65rem] font-bold">
+                  ✓
+                </span>
+              )}
+
+              <div className="flex h-16 w-full items-center justify-center rounded-xl bg-white shadow-sm border border-line px-2">
+                <Image
+                  src={method.icon}
+                  alt={method.label}
+                  width={120}
+                  height={60}
+                  className="max-h-12 w-full object-contain"
+                />
+              </div>
+
+              <span className="text-center w-full">
+                <span className={cn("block text-sm font-bold", selected ? "text-brand-dark" : "text-ink")}>
+                  {method.label}
+                </span>
+                <span className="block text-[0.65rem] text-ink-soft leading-tight mt-0.5">
+                  {method.note}
+                </span>
               </span>
             </label>
           );
         })}
       </div>
 
-      {!compact && value !== "cod" && (
-        <div className="mt-4 text-center">
+      {!compact && (
+        <div className="mt-5 rounded-2xl bg-surface-muted p-4 text-center">
           <p className="text-xs font-semibold text-ink-soft">
             {t.checkout.payment.scanHint}
           </p>
@@ -64,7 +79,7 @@ export function PaymentMethodList({ value, onChange, compact = false }: PaymentM
             alt={t.checkout.payment.scanHint}
             width={907}
             height={1280}
-            className="mx-auto mt-2 h-auto max-h-72 w-full max-w-[240px]"
+            className="mx-auto mt-3 h-auto max-h-64 w-full max-w-[200px]"
             priority
           />
         </div>

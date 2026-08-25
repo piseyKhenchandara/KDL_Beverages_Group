@@ -5,42 +5,36 @@ import { useLocale } from "@/lib/locale-context";
 
 export interface LogoProps {
   className?: string;
-  /** Larger treatment for the drawer header. */
-  size?: "sm" | "md";
+  size?: "xs" | "sm" | "md";
 }
 
 export function Logo({ className, size = "sm" }: LogoProps) {
   const { t } = useLocale();
 
-  const brandName = t.brand.name || t.brand.short || "Phsar Khmer";
+  const dimension = size === "xs" ? 36 : size === "sm" ? 56 : 72;
 
   return (
     <Link
       href="/"
       className={cn("inline-flex items-center gap-2", className)}
-      aria-label={brandName}
+      aria-label={t.brand.name}
     >
       <Image
-        src="/phsar-khmer-logo.png"
-        alt={brandName}
-        width={size === "sm" ? 40 : 52}
-        height={size === "sm" ? 52 : 68}
-        className={cn(
-          "shrink-0 object-contain",
-          size === "sm" ? "h-9 w-auto md:h-10" : "h-11 w-auto md:h-12",
-        )}
+        src="/company logo.png"
+        alt={t.brand.name}
+        width={dimension}
+        height={dimension}
+        className="shrink-0 rounded-full"
         priority
       />
-      {t.brand.name && (
-        <span
-          className={cn(
-            "font-bold leading-tight text-brand-dark",
-            size === "sm" ? "text-base" : "text-lg",
-          )}
-        >
-          {t.brand.name}
-        </span>
-      )}
+      <span
+        className={cn(
+          "font-bold leading-tight text-brand-dark",
+          size === "xs" ? "text-sm" : size === "sm" ? "text-base" : "text-lg",
+        )}
+      >
+        {t.brand.name}
+      </span>
     </Link>
   );
 }

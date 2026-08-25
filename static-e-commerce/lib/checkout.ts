@@ -38,7 +38,7 @@ export const provinces: Record<Locale, string[]> = {
   ],
 };
 
-export type PaymentMethodId = "aba" | "cod";
+export type PaymentMethodId = "aba" | "acelida" | "chipmong" | "wing";
 
 export interface PaymentMethod {
   id: PaymentMethodId;
@@ -47,17 +47,39 @@ export interface PaymentMethod {
   icon: string;
 }
 
-const paymentDefs = [
-  { id: "aba" as const, icon: "/placeholders/pay-aba.svg" },
-  { id: "cod" as const, icon: "/placeholders/pay-cod.svg" },
+const paymentDefs: { id: PaymentMethodId; icon: string; label: Record<Locale, string>; note: Record<Locale, string> }[] = [
+  {
+    id: "aba",
+    icon: "/bank/aba_logo.png",
+    label: { km: "ABA Bank", en: "ABA Bank" },
+    note: { km: "បង់ប្រាក់តាម ABA Mobile", en: "Pay via ABA Mobile" },
+  },
+  {
+    id: "acelida",
+    icon: "/bank/acelida.png",
+    label: { km: "Acelida Bank", en: "Acelida Bank" },
+    note: { km: "បង់ប្រាក់តាម Acelida", en: "Pay via Acelida" },
+  },
+  {
+    id: "chipmong",
+    icon: "/bank/chipmong_bank.png",
+    label: { km: "Chipmong Bank", en: "Chipmong Bank" },
+    note: { km: "បង់ប្រាក់តាម Chipmong", en: "Pay via Chipmong" },
+  },
+  {
+    id: "wing",
+    icon: "/bank/wing_bank logo.png",
+    label: { km: "Wing Bank", en: "Wing Bank" },
+    note: { km: "បង់ប្រាក់តាម Wing Bank", en: "Pay via Wing Bank" },
+  },
 ];
 
 /** Returns the payment methods localized for the active locale. */
 export function paymentMethods(locale: Locale): PaymentMethod[] {
   return paymentDefs.map((p) => ({
     id: p.id,
-    label: locale === "km" ? km.checkout.payment[p.id] : en.checkout.payment[p.id],
-    note: locale === "km" ? km.checkout.payment[`${p.id}Note` as const] : en.checkout.payment[`${p.id}Note` as const],
+    label: p.label[locale],
+    note: p.note[locale],
     icon: p.icon,
   }));
 }

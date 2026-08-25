@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CartIcon, GridIcon, HomeIcon, StoreIcon, UserIcon } from "@/components/ui/icons";
+import { CartIcon, HomeIcon, StoreIcon, UserIcon } from "@/components/ui/icons";
 import type { IconProps } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
 
 export interface BottomTabBarProps {
-  onOpenMenu: () => void;
   cartCount?: number;
 }
 
@@ -18,7 +17,6 @@ interface Tab {
   href?: string;
   /** Extra path prefixes that should also light this tab up. */
   alsoActiveFor?: string[];
-  action?: "menu";
   badge?: boolean;
 }
 
@@ -28,7 +26,7 @@ interface Tab {
  * Deliberately no Account or Wishlist tab: those screens are out of scope for
  * this UI build, and a tab that goes nowhere reads worse than four that work.
  */
-export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
+export function BottomTabBar({ cartCount = 0 }: BottomTabBarProps) {
   const { t } = useLocale();
   const pathname = usePathname();
 
@@ -114,7 +112,7 @@ export function BottomTabBar({ onOpenMenu, cartCount = 0 }: BottomTabBarProps) {
                   </span>
                 </Link>
               ) : (
-                <button type="button" onClick={onOpenMenu} className={shell}>
+                <button type="button" className={shell}>
                   {inner}
                 </button>
               )}
