@@ -15,7 +15,9 @@ import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
 import { Stepper } from "./Stepper";
 
-/** Checkout step 2: delivery method + order review. */
+
+
+
 export function CheckoutView() {
   const { t, locale } = useLocale();
   const { lines, itemCount, totals } = useCart();
