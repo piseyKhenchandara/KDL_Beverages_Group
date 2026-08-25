@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
 
 interface LanguageSwitcherProps {
@@ -23,14 +24,17 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       onClick={() => setLocale(isKm ? "en" : "km")}
       aria-label={`Switch to ${isKm ? "English" : "Khmer"}`}
       aria-pressed={isKm}
-      className={`group relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md ${className ?? ""}`}
+      className={cn(
+        "group relative inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-surface-muted active:bg-line",
+        className,
+      )}
     >
       <Image
         src={flagSrc}
         alt={flagAlt}
-        width={36}
-        height={26}
-        className="rounded-md transition-all duration-300 ease-out group-hover:scale-110"
+        width={30}
+        height={22}
+        className="rounded-sm object-contain shadow-xs transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95"
       />
     </button>
   );

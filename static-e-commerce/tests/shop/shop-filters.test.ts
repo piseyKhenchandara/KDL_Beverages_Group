@@ -206,3 +206,39 @@ describe("PRICE_CEILING_CENTS", () => {
     );
   });
 });
+
+describe("bilingual search engine", () => {
+  it("matches English queries like cabbage, broccoli, mango", () => {
+    const cabbage = applyFilters({ ...emptyFilters, query: "cabbage" });
+    expect(cabbage.length).toBeGreaterThan(0);
+    expect(cabbage[0].name.en.toLowerCase()).toContain("cabbage");
+
+    const broccoli = applyFilters({ ...emptyFilters, query: "broccoli" });
+    expect(broccoli.length).toBeGreaterThan(0);
+
+    const mango = applyFilters({ ...emptyFilters, query: "mango" });
+    expect(mango.length).toBeGreaterThan(0);
+  });
+
+  it("matches Khmer queries like ស្ពៃ, ខាត់ណា, ស្វាយ", () => {
+    const spey = applyFilters({ ...emptyFilters, query: "ស្ពៃ" });
+    expect(spey.length).toBeGreaterThan(0);
+
+    const khna = applyFilters({ ...emptyFilters, query: "ខាត់ណា" });
+    expect(khna.length).toBeGreaterThan(0);
+
+    const svay = applyFilters({ ...emptyFilters, query: "ស្វាយ" });
+    expect(svay.length).toBeGreaterThan(0);
+  });
+
+  it("matches category terms in Khmer like បន្លែ, ផ្លែឈើ, សាច់", () => {
+    const veg = applyFilters({ ...emptyFilters, query: "បន្លែ" });
+    expect(veg.length).toBeGreaterThan(0);
+
+    const fruit = applyFilters({ ...emptyFilters, query: "ផ្លែឈើ" });
+    expect(fruit.length).toBeGreaterThan(0);
+
+    const meat = applyFilters({ ...emptyFilters, query: "សាច់" });
+    expect(meat.length).toBeGreaterThan(0);
+  });
+});

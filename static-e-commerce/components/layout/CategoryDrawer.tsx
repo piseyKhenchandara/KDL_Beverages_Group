@@ -37,7 +37,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
         onClick={onClose}
         data-testid="drawer-backdrop"
         className={cn(
-          "absolute inset-0",
+          "absolute inset-0 bg-ink/50 backdrop-blur-xs",
           closing
             ? "animate-[fade-out_200ms_ease-in_forwards]"
             : "animate-[fade-in_200ms_ease-out]",
@@ -57,7 +57,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
         )}
       >
         <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3 pt-safe">
-          <Logo size="md" />
+          <Logo size="sm" />
           <IconButton label={t.nav.close} onClick={onClose} className="-mr-2">
             <CloseIcon className="size-5" />
           </IconButton>
@@ -68,7 +68,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-20"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-ink-faint">
+            <h2 id={titleId} className="text-sm font-semibold text-ink-faint">
               {t.nav.browseAll}
             </h2>
             <Link
@@ -76,7 +76,7 @@ export function CategoryDrawer({ open, onClose }: CategoryDrawerProps) {
               onClick={onClose}
               className="text-sm font-medium text-brand-dark hover:underline"
             >
-              {t.nav.browseAll}
+              {t.shop.title}
             </Link>
           </div>
 

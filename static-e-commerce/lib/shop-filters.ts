@@ -1,4 +1,4 @@
-import { categoryBySlug } from "@/lib/data/categories";
+import { categoryBySlug, categoryName } from "@/lib/data/categories";
 import { products } from "@/lib/data/products";
 import type { CategorySlug, Product, SortKey } from "@/lib/types";
 
@@ -105,6 +105,35 @@ export function paramsFromFilters(filters: ShopFilters): string {
   return params.toString().replace(/%2C/g, ",");
 }
 
+
+export function normalizeSearchText(text: string): string {
+  return text
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .trim();
+}
+
+export function searchMatchesProduct(product: Product, query: string): boolean {
+  const normQuery = normalizeSearchText(query);
+  if (!normQuery) return false;
+
+  const tokens = normQuery.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return false;
+
+  const kmName = normalizeSearchText(product.name.km);
+  const enName = normalizeSearchText(product.name.en);
+  const kmDesc = normalizeSearchText(product.description.km);
+  const enDesc = normalizeSearchText(product.description.en);
+  const kmCat = normalizeSearchText(categoryName(product.category, "km"));
+  const enCat = normalizeSearchText(categoryName(product.category, "en"));
+  const slug = normalizeSearchText(product.slug);
+
+  const searchable = `${kmName} ${enName} ${kmDesc} ${enDesc} ${kmCat} ${enCat} ${slug}`;
+
+  return tokens.every((token) => searchable.includes(token));
+}
+
 const comparators: Record<SortKey, (a: Product, b: Product) => number> = {
   popular: (a, b) => b.popularity - a.popularity,
   priceAsc: (a, b) => a.priceCents - b.priceCents,
@@ -115,8 +144,6 @@ const comparators: Record<SortKey, (a: Product, b: Product) => number> = {
 
 /** Applies filters then sorting. Pure, so it is cheap to run on every render. */
 export function applyFilters(filters: ShopFilters): Product[] {
-  const query = filters.query.toLowerCase();
-
   const matched = products.filter((product) => {
     if (
       filters.categories.length > 0 &&
@@ -135,11 +162,7 @@ export function applyFilters(filters: ShopFilters): Product[] {
     if (filters.onSaleOnly && product.originalPriceCents === undefined) {
       return false;
     }
-    if (
-      query &&
-      !product.name.km.toLowerCase().includes(query) &&
-      !product.name.en.toLowerCase().includes(query)
-    ) {
+    if (filters.query && !searchMatchesProduct(product, filters.query)) {
       return false;
     }
     return true;

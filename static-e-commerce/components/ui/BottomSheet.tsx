@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useId, useState, useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/lib/locale-context";
+import { useModalBehaviour } from "@/lib/use-overlay";
 import { IconButton } from "./Button";
 import { CloseIcon } from "./icons";
 
@@ -35,29 +36,10 @@ export function BottomSheet({
   const { t } = useLocale();
   const titleId = useId();
   const [mounted, setMounted] = useState(false);
+  const panelRef = useModalBehaviour<HTMLDivElement>(open && mounted, onClose);
 
   // Wait for hydration before rendering the portal.
   useEffect(() => setMounted(true), []);
-
-  // Lock background scrolling while open.
-  useEffect(() => {
-    if (!open) return;
-    const original = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = original;
-    };
-  }, [open]);
-
-  // Close on Escape.
-  useEffect(() => {
-    if (!open) return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
 
   if (!mounted || !open) return null;
 
@@ -65,15 +47,18 @@ export function BottomSheet({
     <div className="fixed inset-0 z-[10000] flex flex-col justify-end">
       {/* Backdrop: full-viewport semi-transparent scrim */}
       <div
+        data-testid="sheet-backdrop"
         className="absolute inset-0 bg-ink/50"
         onClick={onClose}
         aria-hidden="true"
       />
       {/* Sheet panel */}
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        tabIndex={-1}
         className={cn(
           "relative flex max-h-[85vh] w-full flex-col rounded-t-3xl bg-surface shadow-raised outline-none md:mx-auto md:mb-6 md:max-h-[80vh] md:max-w-lg md:rounded-3xl",
           className,
