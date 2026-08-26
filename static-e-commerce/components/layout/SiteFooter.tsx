@@ -23,6 +23,13 @@ export function SiteFooter() {
         { label: t.footer.links.contact, href: "/about#contact" },
       ],
     },
+    {
+      heading: t.footer.help,
+      links: [
+        { label: t.footer.links.shipping, href: "/about" },
+        { label: t.footer.links.faq, href: "/about" },
+      ],
+    },
   ];
 
   return (
@@ -39,7 +46,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-6 md:mt-0">
+        <div className="mt-6 md:mt-0 flex gap-10">
           {columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
               <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
