@@ -24,7 +24,7 @@ export interface CartState {
   /** Total number of units across all lines. */
   itemCount: number;
   subtotalCents: number;
-  /** Applied discount code, shared with checkout. */
+
   promo: PromoCode | null;
   totals: OrderTotals;
   add: (productId: string, variantId: string, quantity?: number) => void;
