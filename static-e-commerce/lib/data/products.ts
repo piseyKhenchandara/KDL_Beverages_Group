@@ -74,9 +74,9 @@ export const products: Product[] = [
   {
     id: "p03",
     slug: "spey-nat",
-    name: { km: "ស្ពៃណាតស្លឹកខ្ចីមានទឹកសន្សើម", en: "Fresh Spinach Bunch" },
+    name: { km: "ស្ពៃណាតស្រស់ស្លឹកខ្ចី", en: "Fresh Spinach Bunch" },
     category: "leafy-greens",
-    unit: { km: "ចង្កោម", en: "bunch" },
+    unit: { km: "បាច់", en: "bunch" },
     priceCents: 69,
     rating: 4.6,
     reviewCount: 74,
@@ -96,8 +96,8 @@ export const products: Product[] = [
       { label: { km: "វីតាមីន A", en: "Vitamin A" }, value: { km: "469 mcg", en: "469 mcg" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ចង្កោម", en: "1 bunch" }, priceCents: 69 },
-      { id: "v-3bunch", label: { km: "3 ចង្កោម", en: "3 bunches" }, priceCents: 189 },
+      { id: "v-bunch", label: { km: "1 បាច់", en: "1 bunch" }, priceCents: 69 },
+      { id: "v-3bunch", label: { km: "3 បាច់", en: "3 bunches" }, priceCents: 189 },
     ],
   },
   {
@@ -163,7 +163,7 @@ export const products: Product[] = [
   {
     id: "p06",
     slug: "beetroot-sroh",
-    name: { km: "ប៊ីតរូតស្រស់រាងមូលពណ៌ស្វាយ", en: "Fresh Purple Beetroot" },
+    name: { km: "មើមប៊ីតរូតស្រស់", en: "Fresh Purple Beetroot" },
     category: "root-vegetables",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 299,
@@ -193,7 +193,7 @@ export const products: Product[] = [
   {
     id: "p07",
     slug: "pengpoah-sroh",
-    name: { km: "ប៉េងប៉ោះទុំពណ៌ក្រហមស្រស់", en: "Fresh Red Tomato" },
+    name: { km: "ប៉េងប៉ោះក្រហមស្រស់", en: "Fresh Red Tomato" },
     category: "root-vegetables",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 149,
@@ -222,7 +222,7 @@ export const products: Product[] = [
   {
     id: "p08",
     slug: "yuca-sroh",
-    name: { km: "ដំឡូងមីស្រស់ពីចម្ការក្នុងស្រុក", en: "Fresh Yuca (Cassava)" },
+    name: { km: "ដំឡូងមីស្រស់ពីចម្ការ", en: "Fresh Yuca (Cassava)" },
     category: "root-vegetables",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 179,
@@ -312,7 +312,7 @@ export const products: Product[] = [
   {
     id: "p11",
     slug: "ovlek-sroh",
-    name: { km: "ឪឡឹកសាច់ក្រហមផ្អែមត្រជាក់", en: "Sweet Red Watermelon" },
+    name: { km: "ឪឡឹកសាច់ក្រហមផ្អែមស្រស់", en: "Sweet Red Watermelon" },
     category: "fruits",
     unit: { km: "ផ្លែ", en: "piece" },
     priceCents: 99,
@@ -372,7 +372,7 @@ export const products: Product[] = [
     slug: "tompeang-baychu",
     name: { km: "ទំពាំងបាយជូរគ្មានគ្រាប់", en: "Seedless Grapes" },
     category: "fruits",
-    unit: { km: "ថង់", en: "pack" },
+    unit: { km: "កញ្ចប់", en: "pack" },
     priceCents: 549,
     originalPriceCents: 699,
     rating: 4.8,
@@ -400,9 +400,9 @@ export const products: Product[] = [
   {
     id: "p14",
     slug: "strawberry-sroh",
-    name: { km: "ស្ត្របឺរីស្រស់ពីសួនតំបន់ខ្ពង់រលួស", en: "Fresh Highland Strawberries" },
+    name: { km: "ផ្លែស្ត្របឺរីស្រស់ធម្មជាតិ", en: "Fresh Highland Strawberries" },
     category: "fruits",
-    unit: { km: "កែស", en: "pack" },
+    unit: { km: "ប្រអប់", en: "pack" },
     priceCents: 429,
     rating: 4.7,
     reviewCount: 134,
@@ -422,8 +422,8 @@ export const products: Product[] = [
       { label: { km: "ស្ករធម្មជាតិ", en: "Natural sugars" }, value: { km: "4.9 ក្រាម", en: "4.9 g" } },
     ],
     variants: [
-      { id: "v-250g", label: { km: "250 ក្រាម", en: "250 g" }, priceCents: 429 },
-      { id: "v-500g", label: { km: "500 ក្រាម", en: "500 g" }, priceCents: 799 },
+      { id: "v-250g", label: { km: "250 ក្រាម (1 ប្រអប់)", en: "250 g" }, priceCents: 429 },
+      { id: "v-500g", label: { km: "500 ក្រាម (2 ប្រអប់)", en: "500 g" }, priceCents: 799 },
     ],
   },
 
@@ -519,7 +519,7 @@ export const products: Product[] = [
   {
     id: "p18",
     slug: "chicken-drumsticks",
-    name: { km: "ស្គរមាន់ស្រស់កាត់ស្រាប់", en: "Fresh Chicken Drumsticks" },
+    name: { km: "ដុំភ្លៅមាន់ស្រស់កាត់ស្រាប់", en: "Fresh Chicken Drumsticks" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 2599,
@@ -531,7 +531,7 @@ export const products: Product[] = [
     addedAt: "2026-04-20",
     images: ["/products/pre-cut-packaged/chicken-drumsticks.png", "/products/pre-cut-packaged/chicken-breast.png"],
     description: {
-      km: "ស្គរមាន់ស្រស់កាត់ស្អាតរួចរាល់ សាច់ទន់ស្រស់។ សមស្របសម្រាប់អាំង ចៀន ឬស្ងោរ។",
+      km: "ដុំភ្លៅមាន់ស្រស់កាត់ស្អាតរួចរាល់ សាច់ទន់ស្រស់។ សមស្របសម្រាប់អាំង ចៀន ឬស្ងោរ។",
       en: "Freshly trimmed chicken drumsticks with tender meat. Great for roasting, pan-frying, or grilling.",
     },
     nutrition: [
@@ -552,7 +552,7 @@ export const products: Product[] = [
     slug: "herb-khmer-mix",
     name: { km: "គ្រឿងផ្សំខ្មែរស្រស់ចម្រុះ", en: "Fresh Khmer Herb Mix" },
     category: "herbs",
-    unit: { km: "ដុំ", en: "bunch" },
+    unit: { km: "ឈុត", en: "pack" },
     priceCents: 79,
     rating: 4.9,
     reviewCount: 246,
@@ -572,8 +572,8 @@ export const products: Product[] = [
       { label: { km: "អង់ទីអុកស៊ីដង់", en: "Antioxidants" }, value: { km: "មាន", en: "Present" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ដុំ", en: "1 bunch" }, priceCents: 79 },
-      { id: "v-3bunch", label: { km: "3 ដុំ", en: "3 bunches" }, priceCents: 199 },
+      { id: "v-bunch", label: { km: "1 ឈុត", en: "1 pack" }, priceCents: 79 },
+      { id: "v-3bunch", label: { km: "3 ឈុត", en: "3 packs" }, priceCents: 199 },
     ],
   },
   {
@@ -610,7 +610,7 @@ export const products: Product[] = [
     slug: "herb-khmer-basil",
     name: { km: "ស្លឹកជីរនាងវងស្រស់ពីសួន", en: "Fresh Basil Leaves" },
     category: "herbs",
-    unit: { km: "ចង្កោម", en: "bunch" },
+    unit: { km: "បាច់", en: "bunch" },
     priceCents: 69,
     rating: 4.7,
     reviewCount: 156,
@@ -630,8 +630,8 @@ export const products: Product[] = [
       { label: { km: "កាល់ស្យូម", en: "Calcium" }, value: { km: "56 mg", en: "56 mg" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ចង្កោម", en: "1 bunch" }, priceCents: 69 },
-      { id: "v-3bunch", label: { km: "3 ចង្កោម", en: "3 bunches" }, priceCents: 179 },
+      { id: "v-bunch", label: { km: "1 បាច់", en: "1 bunch" }, priceCents: 69 },
+      { id: "v-3bunch", label: { km: "3 បាច់", en: "3 bunches" }, priceCents: 179 },
     ],
   },
   {
@@ -639,7 +639,7 @@ export const products: Product[] = [
     slug: "herb-khmer-lemongrass",
     name: { km: "គល់ស្លឹកគ្រៃស្រស់", en: "Fresh Lemongrass" },
     category: "herbs",
-    unit: { km: "ដុំ", en: "bunch" },
+    unit: { km: "បាច់", en: "bunch" },
     priceCents: 89,
     rating: 4.6,
     reviewCount: 134,
@@ -659,8 +659,8 @@ export const products: Product[] = [
       { label: { km: "អង់ទីអុកស៊ីដង់", en: "Antioxidants" }, value: { km: "មាន", en: "Present" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ដុំ", en: "1 bunch" }, priceCents: 89 },
-      { id: "v-3bunch", label: { km: "3 ដុំ", en: "3 bunches" }, priceCents: 219 },
+      { id: "v-bunch", label: { km: "1 បាច់", en: "1 bunch" }, priceCents: 89 },
+      { id: "v-3bunch", label: { km: "3 បាច់", en: "3 bunches" }, priceCents: 219 },
     ],
   },
   {
@@ -668,7 +668,7 @@ export const products: Product[] = [
     slug: "herb-khmer-mint",
     name: { km: "ជីរអង្កាមស្រស់", en: "Fresh Mint Leaves" },
     category: "herbs",
-    unit: { km: "ចង្កោម", en: "bunch" },
+    unit: { km: "បាច់", en: "bunch" },
     priceCents: 59,
     rating: 4.8,
     reviewCount: 198,
@@ -688,8 +688,8 @@ export const products: Product[] = [
       { label: { km: "ហ្វូឡាត", en: "Folate" }, value: { km: "32 mcg", en: "32 mcg" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ចង្កោម", en: "1 bunch" }, priceCents: 59 },
-      { id: "v-3bunch", label: { km: "3 ចង្កោម", en: "3 bunches" }, priceCents: 149 },
+      { id: "v-bunch", label: { km: "1 បាច់", en: "1 bunch" }, priceCents: 59 },
+      { id: "v-3bunch", label: { km: "3 បាច់", en: "3 bunches" }, priceCents: 149 },
     ],
   },
   {
@@ -697,7 +697,7 @@ export const products: Product[] = [
     slug: "herb-khmer-kaffir",
     name: { km: "ស្លឹកក្រូចសើចស្រស់", en: "Fresh Makrut Lime Leaves" },
     category: "herbs",
-    unit: { km: "ដុំ", en: "bunch" },
+    unit: { km: "កញ្ចប់", en: "pack" },
     priceCents: 99,
     rating: 4.5,
     reviewCount: 112,
@@ -717,8 +717,8 @@ export const products: Product[] = [
       { label: { km: "ម៉ាញេស្យូម", en: "Magnesium" }, value: { km: "12 mg", en: "12 mg" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ដុំ", en: "1 bunch" }, priceCents: 99 },
-      { id: "v-3bunch", label: { km: "3 ដុំ", en: "3 bunches" }, priceCents: 249 },
+      { id: "v-bunch", label: { km: "1 កញ្ចប់", en: "1 pack" }, priceCents: 99 },
+      { id: "v-3bunch", label: { km: "3 កញ្ចប់", en: "3 packs" }, priceCents: 249 },
     ],
   },
 ];

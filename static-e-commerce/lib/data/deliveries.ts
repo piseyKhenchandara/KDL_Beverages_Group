@@ -113,8 +113,8 @@ export const deliveries: Delivery[] = [
     customer: { km: "រតនៈ សុខុម", en: "Rothana Sokhom" },
     phone: "088 555 123",
     address: {
-      km: "ផ្ទះលេខ ៣៤, ផ្លូវ ៣៦០, បឹងប្រាក់, ភ្នំពេញ",
-      en: "House 34, Street 360, Boeung Prokat, Phnom Penh",
+      km: "ផ្ទះលេខ ៣៤, ផ្លូវ ៣៦០, បឹងត្របែក, ភ្នំពេញ",
+      en: "House 34, Street 360, Boeung Trabek, Phnom Penh",
     },
     instructions: { km: "ទូរស័ព្ទមុនពេលដឹកមកដល់", en: "Call before delivering" },
     items: 2,
@@ -166,8 +166,8 @@ export const deliveries: Delivery[] = [
     customer: { km: "ហ៊ុន ម៉េង", en: "Hun Meng" },
     phone: "085 333 222",
     address: {
-      km: "ផ្ទះលេខ ៥៦, ផ្លូវ ២៧៨, កំពង់ស្ពឺ, ភ្នំពេញ",
-      en: "House 56, Street 278, Kampong Speu, Phnom Penh",
+      km: "ផ្ទះលេខ ៥៦, ផ្លូវ ២៧៨, បឹងកេងកង ១, ភ្នំពេញ",
+      en: "House 56, Street 278, Boeung Keng Kang 1, Phnom Penh",
     },
     items: 1,
     itemDetails: [
@@ -198,7 +198,7 @@ export const deliveries: Delivery[] = [
     items: 2,
     itemDetails: [
       { name: { km: "សាច់ជ្រូកស្រស់", en: "Fresh Pork" }, quantity: 1, priceCents: 2899 },
-      { name: { km: "ផ្លែក្រូចពោធិសាត់", en: "Pursat Orange" }, quantity: 2, priceCents: 249 },
+      { name: { km: "ផ្លែក្រូចពោធិ៍សាត់", en: "Pursat Orange" }, quantity: 2, priceCents: 249 },
     ],
     deliveryFeeCents: 150,
     totalCents: 1099,
@@ -215,7 +215,7 @@ export const deliveries: Delivery[] = [
     customer: { km: "វណ្ណា សុខា", en: "Vanna Sokha" },
     phone: "012 888 456",
     address: {
-      km: "ផ្ទះលេខ ៤៥, ផ្លូវ ៣០០, បឹងធំ, ភ្នំពេញ",
+      km: "ផ្ទះលេខ ៤៥, ផ្លូវ ៣០០, បឹងទំពន់, ភ្នំពេញ",
       en: "House 45, Street 300, Boeng Tompong, Phnom Penh",
     },
     instructions: { km: "ទុកកញ្ចប់នៅមាត់ទ្វារ", en: "Leave the package at the gate" },
