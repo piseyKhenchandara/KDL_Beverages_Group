@@ -25,7 +25,7 @@ export const categories: Category[] = [
   },
   {
     slug: "pre-cut-packaged",
-    name: { km: "គ្រាប់ធញ្ញជាតិ", en: "Nuts & Grains" },
+    name: { km: "សាច់ស្រស់", en: "Fresh Meat" },
     icon: "/icons/pre-cut-packaged.png",
     tone: "meat",
   },

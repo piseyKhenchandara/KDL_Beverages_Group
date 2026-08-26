@@ -427,11 +427,11 @@ export const products: Product[] = [
     ],
   },
 
-  /* ------------------------------------------------------------ pre-cut-packaged */
+  /* ------------------------------------------------------------ pre-cut-packaged (Fresh Meat) */
   {
     id: "p15",
-    slug: "sach-ko-sroh",
-    name: { km: "សាច់គោស្រស់ពីកសិដ្ឋាន", en: "Fresh Beef from the Farm" },
+    slug: "chicken-thighs",
+    name: { km: "សាច់ភ្លៅមាន់ស្រស់ពីកសិដ្ឋាន", en: "Fresh Farm Chicken Thighs" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 4099,
@@ -443,14 +443,14 @@ export const products: Product[] = [
     addedAt: "2026-05-26",
     images: ["/products/pre-cut-packaged/british-chicken.png", "/products/pre-cut-packaged/chicken-breast.png"],
     description: {
-      km: "សាច់គោស្រស់កាត់ថ្មីៗ គ្មានសារធាតុគីមី ឬសារធាតុរក្សាទុក។ សាច់ទន់ សម្បូរប្រូតេអ៊ីន សម្រាប់អាំង ឬឆា។",
-      en: "Freshly cut beef with no additives. Tender and protein-rich — ideal for grilling or stir-frying.",
+      km: "សាច់ភ្លៅមាន់ស្រស់គុណភាពខ្ពស់ គ្មានសារធាតុគីមី ឬសារធាតុរក្សាទុក។ សាច់ទន់ផ្អែម សម្បូរប្រូតេអ៊ីន សមស្របសម្រាប់អាំង ដុត ឬបំពង។",
+      en: "Fresh chicken thighs with no additives. Tender and protein-rich — ideal for grilling, roasting, or frying.",
     },
     nutrition: [
-      { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "250 kcal", en: "250 kcal" } },
-      { label: { km: "ប្រូតេអ៊ីន", en: "Protein" }, value: { km: "26 ក្រាម", en: "26 g" } },
-      { label: { km: "ជាតិខ្លាញ់", en: "Fat" }, value: { km: "15 ក្រាម", en: "15 g" } },
-      { label: { km: "ជាតិដែក", en: "Iron" }, value: { km: "2.6 mg", en: "2.6 mg" } },
+      { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "195 kcal", en: "195 kcal" } },
+      { label: { km: "ប្រូតេអ៊ីន", en: "Protein" }, value: { km: "24 ក្រាម", en: "24 g" } },
+      { label: { km: "ជាតិខ្លាញ់", en: "Fat" }, value: { km: "11 ក្រាម", en: "11 g" } },
+      { label: { km: "ជាតិដែក", en: "Iron" }, value: { km: "1.4 mg", en: "1.4 mg" } },
     ],
     variants: [
       { id: "v-500g", label: { km: "500 ក្រាម", en: "500 g" }, priceCents: 4099 },
@@ -459,8 +459,8 @@ export const products: Product[] = [
   },
   {
     id: "p16",
-    slug: "phlov-moan",
-    name: { km: "ភ្លៅមាន់ស្រស់គុណភាពខ្ពស់", en: "Fresh Whole Chicken" },
+    slug: "chicken-breast-strips",
+    name: { km: "សាច់ទ្រូងមាន់បន្ទះកាត់ស្រាប់", en: "Pre-cut Chicken Breast Strips" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 3099,
@@ -473,14 +473,14 @@ export const products: Product[] = [
     addedAt: "2026-05-30",
     images: ["/products/pre-cut-packaged/chicken-breast.png", "/products/pre-cut-packaged/chicken-drumsticks.png"],
     description: {
-      km: "ភ្លៅមាន់ស្រស់ត្រជាក់ សាច់ក្រាស់ ស្បែកស្អាត។ សមស្របសម្រាប់អាំង ចៀន ឬស្ងោរ។",
-      en: "Chilled whole chicken with firm, clean skin. Great for roasting, pan-frying, or grilling.",
+      km: "សាច់ទ្រូងមាន់កាត់ជាបន្ទះៗស្រាប់ ងាយស្រួលចម្អិន សាច់ទន់គ្មានខ្លាញ់។ សមស្របសម្រាប់ឆា សាឡាត់ ឬធ្វើម្ហូបសុខភាព។",
+      en: "Pre-cut fresh chicken breast strips, ready to cook. Lean, tender, and high in protein — perfect for stir-fries and salads.",
     },
     nutrition: [
-      { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "172 kcal", en: "172 kcal" } },
-      { label: { km: "ប្រូតេអ៊ីន", en: "Protein" }, value: { km: "28 ក្រាម", en: "28 g" } },
-      { label: { km: "ជាតិខ្លាញ់", en: "Fat" }, value: { km: "6 ក្រាម", en: "6 g" } },
-      { label: { km: "វីតាមីន B6", en: "Vitamin B6" }, value: { km: "0.5 mg", en: "0.5 mg" } },
+      { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "165 kcal", en: "165 kcal" } },
+      { label: { km: "ប្រូតេអ៊ីន", en: "Protein" }, value: { km: "31 ក្រាម", en: "31 g" } },
+      { label: { km: "ជាតិខ្លាញ់", en: "Fat" }, value: { km: "3.6 ក្រាម", en: "3.6 g" } },
+      { label: { km: "វីតាមីន B6", en: "Vitamin B6" }, value: { km: "0.6 mg", en: "0.6 mg" } },
     ],
     variants: [
       { id: "v-500g", label: { km: "500 ក្រាម", en: "500 g" }, priceCents: 3099, originalPriceCents: 3599 },
@@ -489,8 +489,8 @@ export const products: Product[] = [
   },
   {
     id: "p17",
-    slug: "sach-chrouk",
-    name: { km: "សាច់ជ្រូកបីជាន់ស្រស់", en: "Fresh Pork Belly" },
+    slug: "organic-chicken-tenderloins",
+    name: { km: "សាច់ទ្រូងមាន់សរីរាង្គស្រស់ (Tenderloins)", en: "Organic Chicken Breast Tenderloins" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 2899,
@@ -502,14 +502,14 @@ export const products: Product[] = [
     addedAt: "2026-05-04",
     images: ["/products/pre-cut-packaged/pork-breast.png", "/products/pre-cut-packaged/british-chicken.png"],
     description: {
-      km: "សាច់ជ្រូកបីជាន់កាត់ថ្មី មានខ្លាញ់និងសាច់សមល្មម។ សមស្របសម្រាប់អាំង ចៀន ខ ឬធ្វើម្ហូបខ្មែរ។",
-      en: "Freshly cut pork belly with a lean-to-fat balance. Ideal for roasting, pan-frying, or Khmer dishes.",
+      km: "សាច់ទ្រូងមាន់សរីរាង្គទន់ពិសេស ដាំដុះតាមបែបធម្មជាតិ គ្មានសារធាតុគីមី ឬអង់ទីប៊ីយ៉ូទិក។ សាច់ផុយទន់ ផ្តល់សុខភាពល្អ។",
+      en: "Organic chicken breast tenderloins from free-range farms. Tender, succulent, and chemical-free.",
     },
     nutrition: [
-      { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "242 kcal", en: "242 kcal" } },
-      { label: { km: "ប្រូតេអ៊ីន", en: "Protein" }, value: { km: "27 ក្រាម", en: "27 g" } },
-      { label: { km: "ជាតិខ្លាញ់", en: "Fat" }, value: { km: "14 ក្រាម", en: "14 g" } },
-      { label: { km: "ធីអាមីន", en: "Thiamine" }, value: { km: "0.9 mg", en: "0.9 mg" } },
+      { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "150 kcal", en: "150 kcal" } },
+      { label: { km: "ប្រូតេអ៊ីន", en: "Protein" }, value: { km: "30 ក្រាម", en: "30 g" } },
+      { label: { km: "ជាតិខ្លាញ់", en: "Fat" }, value: { km: "2.5 ក្រាម", en: "2.5 g" } },
+      { label: { km: "វីតាមីន B12", en: "Vitamin B12" }, value: { km: "0.4 µg", en: "0.4 µg" } },
     ],
     variants: [
       { id: "v-500g", label: { km: "500 ក្រាម", en: "500 g" }, priceCents: 2899 },
@@ -519,7 +519,7 @@ export const products: Product[] = [
   {
     id: "p18",
     slug: "chicken-drumsticks",
-    name: { km: "ដុំភ្លៅមាន់ស្រស់កាត់ស្រាប់", en: "Fresh Chicken Drumsticks" },
+    name: { km: "ភ្លៅមាន់មូលស្រស់ (Drumsticks)", en: "Fresh Chicken Drumsticks" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 2599,
@@ -531,8 +531,8 @@ export const products: Product[] = [
     addedAt: "2026-04-20",
     images: ["/products/pre-cut-packaged/chicken-drumsticks.png", "/products/pre-cut-packaged/chicken-breast.png"],
     description: {
-      km: "ដុំភ្លៅមាន់ស្រស់កាត់ស្អាតរួចរាល់ សាច់ទន់ស្រស់។ សមស្របសម្រាប់អាំង ចៀន ឬស្ងោរ។",
-      en: "Freshly trimmed chicken drumsticks with tender meat. Great for roasting, pan-frying, or grilling.",
+      km: "ដុំភ្លៅមាន់មូលស្រស់ៗពីកសិដ្ឋាន សាច់ណែនទន់ ស្បែកស្អាត។ សមស្របសម្រាប់អាំង បំពងក្រៀម ឬស្ងោរ។",
+      en: "Fresh chicken drumsticks with tender, juicy meat. Ideal for roasting, frying, or boiling in soups.",
     },
     nutrition: [
       { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "185 kcal", en: "185 kcal" } },
