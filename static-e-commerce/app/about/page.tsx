@@ -61,7 +61,7 @@ export default function AboutPage() {
               />
             </div>
 
-            {/* Hero Text */}
+         
             <div className="flex-1 space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
                 <SparklesIcon className="size-3.5 text-yellow-300" />
