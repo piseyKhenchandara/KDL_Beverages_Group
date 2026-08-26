@@ -264,7 +264,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ================================================================= */}
+    
         {/* WHY CHOOSE PHSAR KHMER: 4 TRUST & QUALITY PILLARS               */}
         {/* ================================================================= */}
         <section className="space-y-6 rounded-3xl bg-surface-muted p-6 sm:p-10 border border-line">
