@@ -281,8 +281,8 @@ export const products: Product[] = [
   },
   {
     id: "p10",
-    slug: "svay-keo-romiet",
-    name: { km: "ស្វាយកែវរមៀតទុំក្រអូប", en: "Keo Romiet Mango" },
+    slug: "dragon-fruit",
+    name: { km: "ផ្លែស្រកានាគ", en: "Fresh Dragon Fruit" },
     category: "fruits",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 399,
@@ -295,8 +295,8 @@ export const products: Product[] = [
     addedAt: "2026-06-02",
     images: ["/products/fruits/dragon_fruit.png", "/products/fruits/orange.png"],
     description: {
-      km: "ស្វាយកែវរមៀតទុំដើម សាច់ក្រាស់ គ្រាប់តូច ផ្អែមក្រអូបខ្លាំង។ ជម្រើសល្អបំផុតសម្រាប់ធ្វើទឹកក្រឡុក។",
-      en: "Tree-ripe Keo Romiet mangoes with firm, fibrous flesh and an intensely sweet, rich flavour. Perfect for smoothies.",
+      km: "ផ្លែស្រកានាគសាច់ក្រហមស្រស់ៗពីចម្ការ រសជាតិផ្អែមឆ្ងាញ់ ផ្ទុកវីតាមីន C និងសារធាតុប្រឆាំងអុកស៊ីតកម្មខ្ពស់។ ជម្រើសល្អបំផុតសម្រាប់សុខភាព និងធ្វើទឹកក្រឡុក។",
+      en: "Fresh red dragon fruit with sweet, vibrant flesh. Rich in vitamin C and antioxidants, perfect for healthy snacking and smoothies.",
     },
     nutrition: [
       { label: { km: "កាឡូរី", en: "Calories" }, value: { km: "60 kcal", en: "60 kcal" } },

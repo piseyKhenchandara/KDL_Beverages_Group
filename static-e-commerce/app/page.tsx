@@ -19,7 +19,7 @@ import { useLocale } from "@/lib/locale-context";
 export default function Home() {
   const { t } = useLocale();
 
-  const deal = productBySlug.get("svay-keo-romiet");
+  const deal = productBySlug.get("dragon-fruit");
   if (!deal) notFound();
 
   return (

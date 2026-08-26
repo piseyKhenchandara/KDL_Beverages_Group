@@ -11,7 +11,7 @@ import { renderWithCart } from "../helpers/render";
 
 const onSale = productBySlug.get("brocoli-sroh")!; // 299 from 399
 const plain = productBySlug.get("spey-ktob")!; // no discount
-const isNew = productBySlug.get("svay-keo-romiet")!;
+const isNew = productBySlug.get("dragon-fruit")!;
 const soldOut = productBySlug.get("trasork-sroh")!; // inStock: false
 
 describe("ProductCard", () => {

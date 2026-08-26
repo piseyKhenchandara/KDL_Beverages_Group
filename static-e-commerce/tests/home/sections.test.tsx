@@ -66,7 +66,7 @@ describe("PromoPanel", () => {
 });
 
 describe("DealOfTheMonth", () => {
-  const product = productBySlug.get("svay-keo-romiet")!;
+  const product = productBySlug.get("dragon-fruit")!;
 
   it("renders the featured product", () => {
     render(<DealOfTheMonth product={product} />);
