@@ -202,7 +202,6 @@ export function CheckoutView() {
 
       <div className="h-28" />
 
-     {/* Fixed bottom bar — total + Continue */}
 <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-surface/95 shadow-[0_-4px_16px_rgba(37,61,78,0.08)] backdrop-blur-md">
   <div className="w-full max-w-[979px] px-4 pt-3 pb-5 md:px-6 lg:px-8">
     {/* Row 1: total */}
