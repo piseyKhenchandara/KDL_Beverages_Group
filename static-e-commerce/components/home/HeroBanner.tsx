@@ -5,12 +5,29 @@ import Image from "next/image";
 import Link from "next/link";
 
 const banners = [
-  { src: "/banners/hero-basket.jpg", alt: "Hero banner", href: "/shop" },
-  { src: "/banners/second banner.webp", alt: "Promotion banner", href: "/shop" },
-  { src: "/banners/meat/banner-meat2.png", alt: "Meat banner", href: "/shop" },
+  {
+    src: "/banners/hero-basket.jpg",
+    alt: "Fresh Meat and Poultry",
+    href: "/shop?category=pre-cut-packaged",
+  },
+  {
+    src: "/banners/herbs/organic-greens.jpg",
+    alt: "Fresh Vegetables",
+    href: "/shop?category=leafy-greens",
+  },
+  {
+    src: "/banners/fruit/fresh-fruits.jpg",
+    alt: "Fresh Fruits",
+    href: "/shop?category=fruits",
+  },
+  {
+    src: "/banners/second banner.webp",
+    alt: "Best online deals",
+    href: "/shop",
+  },
 ] as const;
 
-const MOBILE_BANNERS = [banners[0], banners[1]];
+const MOBILE_BANNERS = banners;
 
 /**
  * Hero banner — marquee on desktop, auto-advance every 3s on mobile with finger scroll support.

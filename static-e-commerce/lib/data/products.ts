@@ -113,7 +113,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 66,
     addedAt: "2026-03-22",
-    images: ["/products/leafy-greens/celery.png", "/products/leafy-greens/spinach.png"],
+    images: ["/products/leafy-greens/cucumber.jpg", "/products/leafy-greens/spinach.png"],
     description: {
       km: "ត្រសក់ខ្ចី សាច់ក្រាស់ គ្រាប់តិច។ ស្រស់ត្រជាក់ សមស្របសម្រាប់សាឡាត់ និងទឹកជ្រលក់។",
       en: "Crisp, firm cucumber with few seeds. Cool and refreshing — perfect for salads and dips.",
@@ -203,7 +203,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 90,
     addedAt: "2026-05-08",
-    images: ["/products/root-vegetables/red-radish.png", "/products/root-vegetables/yuca.png"],
+    images: ["/products/root-vegetables/tomato.jpg", "/products/root-vegetables/yuca.png"],
     description: {
       km: "ប៉េងប៉ោះទុំល្មម សំបកតឹង រសជាតិផ្អែមជូរស្រាល។ សម្បូរលីកូពែន ល្អសម្រាប់សុខភាពបេះដូង។",
       en: "Juicy, ripe red tomatoes with a balanced sweet-tangy flavour. Rich in lycopene, good for heart health.",
@@ -322,7 +322,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 86,
     addedAt: "2026-05-20",
-    images: ["/products/fruits/papaya.png", "/products/fruits/coconut.png"],
+    images: ["/products/fruits/watermelon.jpg", "/products/fruits/coconut.png"],
     description: {
       km: "ឪឡឹកសាច់ក្រហម ផ្អែមស្រស់ ជាតិទឹកច្រើន។ ជម្រើសល្អបំផុតសម្រាប់រដូវក្តៅ។",
       en: "Sweet, juicy red watermelon. The best choice for hot weather.",
@@ -560,7 +560,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 97,
     addedAt: "2026-05-22",
-    images: ["/products/herbs/herb_khmer1.png", "/products/herbs/herb_khmer2.png"],
+    images: ["/products/herbs/khmer-mix.jpg", "/products/herbs/chili.jpg"],
     description: {
       km: "គ្រឿងផ្សំខ្មែរស្រស់ចម្រុះ រួមមានស្លឹកខ្ទឹម ស្លឹកក្រូចសើច និងម្ទេស។ សមស្របសម្រាប់ចម្អិនម្ហូបខ្មែរ។",
       en: "A fresh Khmer herb mix — green onion, makrut lime leaf, and chili. Essential for Khmer dishes.",
@@ -589,7 +589,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 91,
     addedAt: "2026-05-10",
-    images: ["/products/herbs/herb_khmer2.png", "/products/herbs/herb_khmer3.png"],
+    images: ["/products/herbs/chili.jpg", "/products/herbs/basil.jpg"],
     description: {
       km: "ម្ទេសស្រស់ ឈ្ងុយខ្លាំង ពណ៌ក្រហមភ្លឺ។ សមស្របសម្រាប់ធ្វើម្ជូរ ឆា និងទឹកជ្រលក់។",
       en: "Fresh, aromatic red chilies. Perfect for soups, stir-fries, and dipping sauces.",
@@ -618,7 +618,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 88,
     addedAt: "2026-04-15",
-    images: ["/products/herbs/herb_khmer3.png", "/products/herbs/herb_khmer4.png"],
+    images: ["/products/herbs/basil.jpg", "/products/herbs/mint.jpg"],
     description: {
       km: "ស្លឹកជីរនាងវងស្រស់ ក្លិនឈ្ងុយប្រហើរ សម្បូរអង់ទីអុកស៊ីដង់។ សមស្របសម្រាប់បន្ថែមលើម្ហូប និងស៊ុប។",
       en: "Fresh, aromatic basil leaves rich in antioxidants. Great for garnishing and desserts.",
@@ -647,7 +647,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 83,
     addedAt: "2026-04-08",
-    images: ["/products/herbs/herb1.png", "/products/herbs/herb2.png"],
+    images: ["/products/herbs/lemongrass.jpg", "/products/herbs/kaffir.jpg"],
     description: {
       km: "គល់ស្លឹកគ្រៃស្រស់ ក្លិនឈ្ងុយប្រហើរ សម្បូរអង់ទីអុកស៊ីដង់។ សមស្របសម្រាប់ធ្វើទឹកស៊ុប ឆា និងស្លម្ជូរ ឬការី។",
       en: "Fresh, fragrant lemongrass rich in antioxidants. Ideal for soups, stir-fries, and curries.",
@@ -676,7 +676,7 @@ export const products: Product[] = [
     isNew: true,
     popularity: 90,
     addedAt: "2026-06-12",
-    images: ["/products/herbs/herb2.png", "/products/herbs/herb_khmer1.png"],
+    images: ["/products/herbs/mint.jpg", "/products/herbs/basil.jpg"],
     description: {
       km: "ជីរអង្កាមស្រស់ ត្រជាក់និងក្លិនក្រអូបឈ្ងុយ។ សមស្របសម្រាប់ភេសជ្ជៈ សាឡាត់ និងតុបតែងម្ហូប។",
       en: "Cool, fragrant fresh mint. Perfect for fruit drinks, salads, and garnishing.",
@@ -705,7 +705,7 @@ export const products: Product[] = [
     isNew: false,
     popularity: 76,
     addedAt: "2026-03-28",
-    images: ["/products/herbs/herb_khmer4.png"],
+    images: ["/products/herbs/kaffir.jpg", "/products/herbs/lemongrass.jpg"],
     description: {
       km: "ស្លឹកក្រូចសើចស្រស់ ឈ្ងុយខ្លាំង។ សមស្របសម្រាប់ធ្វើការី ម្ជូរ និងទឹកស៊ុប។",
       en: "Fresh, strongly aromatic makrut lime leaves. Essential for curries, soups, and broths.",

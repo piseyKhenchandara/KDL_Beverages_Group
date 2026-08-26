@@ -71,18 +71,11 @@ export function CartLineRow({
 
         {/* Quantity Stepper and Line Total */}
         <div className="mt-2.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <QuantityStepper
-              value={quantity}
-              onChange={onQuantityChange}
-              size="sm"
-            />
-            {quantity > 1 && (
-              <span className="text-xs text-ink-soft">
-                {quantity} × {formatUsd(variant.priceCents)}
-              </span>
-            )}
-          </div>
+          <QuantityStepper
+            value={quantity}
+            onChange={onQuantityChange}
+            size="sm"
+          />
           <span className="shrink-0 text-sm font-bold text-green-600">
             {formatUsd(line.totalCents)}
           </span>
