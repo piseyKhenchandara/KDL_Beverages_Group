@@ -51,14 +51,14 @@ const ROUTE: [number, number][] = [
 const mockDriver = {
   name: "Sok Dara",
   phone: "012 345 678",
-  plate: "រ្យ៉េត ១២៣៤",
+  plate: "ភ្នំពេញ 1AB-1234",
   // Real driver photo. If it 404s / fails to load, we fall back to an
   // initials avatar automatically (see `avatarFailed` below) so this never
   // breaks — just point this at your real driver-photo asset or API field.
   avatarUrl: "/map_delivery_demo/driver_avatar.jpg",
   rating: 4.9,
   deliveries: 1240,
-  vehicle: "Motorbike",
+  vehicle: "Honda Wave",
 };
 
 export type OrderSummaryItem = {
@@ -405,7 +405,9 @@ export function OrderTracking({
                   {t.tracking.deliveries ?? "deliveries"}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-ink-soft">{mockDriver.plate}</p>
+              <p className="mt-0.5 text-xs text-ink-soft">
+                {t.delivery.plate}: {mockDriver.plate}
+              </p>
             </div>
             <a
               href={`tel:${mockDriver.phone.replace(/\s/g, "")}`}

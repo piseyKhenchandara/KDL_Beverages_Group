@@ -5,8 +5,7 @@
  */
 export const en = {
   brand: {
-    name: "",
-    // name: "Fresh Grocery",
+    name: "KDL Beverages Group",
     short: "Fresh Grocery",
     tagline: "The freshest organic produce",
   },

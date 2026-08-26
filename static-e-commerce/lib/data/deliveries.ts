@@ -116,7 +116,7 @@ export const deliveries: Delivery[] = [
       km: "ផ្ទះលេខ ៣៤, ផ្លូវ ៣៦០, បឹងប្រាក់, ភ្នំពេញ",
       en: "House 34, Street 360, Boeung Prokat, Phnom Penh",
     },
-    instructions: { km: "ទូរស័ព្ទមុនទំនលើក", en: "Call before delivering" },
+    instructions: { km: "ទូរស័ព្ទមុនពេលដឹកមកដល់", en: "Call before delivering" },
     items: 2,
     itemDetails: [
       { name: { km: "ប៊ីតរូតស្រស់", en: "Fresh Beetroot" }, quantity: 2, priceCents: 299 },
@@ -166,7 +166,7 @@ export const deliveries: Delivery[] = [
     customer: { km: "ហ៊ុន ម៉េង", en: "Hun Meng" },
     phone: "085 333 222",
     address: {
-      km: "ផ្ទះលេខ ៥៦, ផ្លូវ ២៧៨, កំពងស្ពឺ, ភ្នំពេញ",
+      km: "ផ្ទះលេខ ៥៦, ផ្លូវ ២៧៨, កំពង់ស្ពឺ, ភ្នំពេញ",
       en: "House 56, Street 278, Kampong Speu, Phnom Penh",
     },
     items: 1,

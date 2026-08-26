@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { CheckIcon, PlusIcon } from "@/components/ui/icons";
 import { useCart } from "@/lib/cart-context";
 import { cn } from "@/lib/cn";
@@ -19,34 +18,31 @@ export interface QuickAddButtonProps {
  */
 export function QuickAddButton({ product, className }: QuickAddButtonProps) {
   const { t, locale } = useLocale();
-  const { add } = useCart();
-  const [justAdded, setJustAdded] = useState(false);
-
-  useEffect(() => {
-    if (!justAdded) return;
-    const timer = window.setTimeout(() => setJustAdded(false), 1400);
-    return () => window.clearTimeout(timer);
-  }, [justAdded]);
+  const { lines, add } = useCart();
+  const isInCart = lines.some((line) => line.productId === product.id);
 
   if (!product.inStock) return null;
 
   return (
     <button
       type="button"
-      aria-label={`${t.product.addToCart}: ${product.name[locale]}`}
+      aria-label={
+        isInCart
+          ? `${t.product.addedToCart}: ${product.name[locale]}`
+          : `${t.product.addToCart}: ${product.name[locale]}`
+      }
       onClick={() => {
         add(product.id, product.variants[0].id);
-        setJustAdded(true);
       }}
       className={cn(
         "grid size-9 place-items-center rounded-full transition-colors",
-        justAdded
+        isInCart
           ? "bg-green-700 text-white"
           : "bg-green-600 text-white hover:bg-green-700",
         className,
       )}
     >
-      {justAdded ? (
+      {isInCart ? (
         <CheckIcon className="size-4.5" strokeWidth={2.6} />
       ) : (
         <PlusIcon className="size-4.5" strokeWidth={2.4} />

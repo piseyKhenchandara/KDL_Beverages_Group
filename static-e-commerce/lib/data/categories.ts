@@ -25,13 +25,13 @@ export const categories: Category[] = [
   },
   {
     slug: "pre-cut-packaged",
-    name: { km: "សាច់កាត់ចំណឹកហាង", en: "Pre-cut & Packaged" },
+    name: { km: "បន្លែ និងសាច់កាត់ស្រាប់", en: "Pre-cut & Packaged" },
     icon: "/icons/pre-cut-packaged.png",
     tone: "meat",
   },
   {
     slug: "herbs",
-    name: { km: "រម្អិនផ្សំ", en: "Herbs & Spices" },
+    name: { km: "គ្រឿងទេស និងគ្រឿងផ្សំ", en: "Herbs & Spices" },
     icon: "/icons/herbs-spices.png",
     tone: "star",
   },

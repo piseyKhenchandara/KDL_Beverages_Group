@@ -96,6 +96,11 @@ describe("ProductCard", () => {
     );
 
     expect(Number(screen.getByLabelText("count").textContent)).toBe(before + 1);
+    expect(
+      screen.getByRole("button", {
+        name: `${km.product.addedToCart}: ${plain.name.km}`,
+      }),
+    ).toBeInTheDocument();
   });
 
   it("does not nest the quick-add button inside the product link", () => {

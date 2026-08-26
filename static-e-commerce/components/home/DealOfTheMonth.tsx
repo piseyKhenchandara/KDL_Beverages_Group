@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { Rating } from "@/components/ui/Rating";
@@ -24,8 +23,8 @@ export interface DealOfTheMonthProps {
  */
 export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
   const { t, locale } = useLocale();
-  const { add } = useCart();
-  const [justAdded, setJustAdded] = useState(false);
+  const { lines, add } = useCart();
+  const isInCart = lines.some((line) => line.productId === product.id);
 
   const discount = 80;
   const savings =
@@ -35,8 +34,6 @@ export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
 
   function handleAddToCart() {
     add(product.id, product.variants[0].id);
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1800);
   }
 
   return (
@@ -92,7 +89,7 @@ export function DealOfTheMonth({ product }: DealOfTheMonthProps) {
             className="mt-6 md:mt-8 md:max-w-xs"
             onClick={handleAddToCart}
           >
-            {justAdded ? (
+            {isInCart ? (
               <>
                 <CheckIcon className="size-5" strokeWidth={2.6} />
                 {t.product.addedToCart}

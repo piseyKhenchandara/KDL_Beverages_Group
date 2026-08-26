@@ -22,8 +22,8 @@ const DRIVER_PROFILE = {
   phone: "012 345 678",
   rating: 4.9,
   deliveries: 1240,
-  vehicle: "Motorbike",
-  plate: "រ្យ៉េត ១២៣៤",
+  vehicle: "Honda Wave",
+  plate: "ភ្នំពេញ 1AB-1234",
 };
 
 function localDateKey(d: Date): string {

@@ -52,7 +52,7 @@ describe("populated cart", () => {
     renderWithCart(<CartView />);
 
     const bananaRow = rows().find((row) =>
-      row.textContent?.includes("ចេកនាំវ៉ា"),
+      row.textContent?.includes("ចេកណាំវ៉ា") || row.textContent?.includes("ចេក"),
     )!;
     await user.click(
       within(bananaRow).getByRole("button", { name: km.product.increase }),

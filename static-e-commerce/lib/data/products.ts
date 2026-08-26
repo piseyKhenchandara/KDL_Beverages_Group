@@ -47,7 +47,7 @@ export const products: Product[] = [
     slug: "spey-ktob",
     name: { km: "ស្ពៃក្តោបស្រស់តម្លៃសមរម្យ", en: "Fresh White Cabbage" },
     category: "leafy-greens",
-    unit: { km: "ដំុ", en: "head" },
+    unit: { km: "ដុំ", en: "head" },
     priceCents: 99,
     rating: 4.9,
     reviewCount: 214,
@@ -57,7 +57,7 @@ export const products: Product[] = [
     addedAt: "2026-04-18",
     images: ["/products/leafy-greens/ice-berg.png", "/products/leafy-greens/radicchio.png"],
     description: {
-      km: "ស្ពៃក្តោបដំុធំ ស្លឹករឹងស្រស់ រក្សាបានយូរក្នុងទូទឹកកក។ សមស្របសម្រាប់ធ្វើសាឡាត់ ឆា ឬម្ជូរ។",
+      km: "ស្ពៃក្តោបដុំធំ ស្លឹករឹងស្រស់ រក្សាបានយូរក្នុងទូទឹកកក។ សមស្របសម្រាប់ធ្វើសាឡាត់ ឆា ឬម្ជូរ។",
       en: "Large white cabbage with firm, crisp leaves. Stores well in the fridge — ideal for salads, stir-fries, or soups.",
     },
     nutrition: [
@@ -67,8 +67,8 @@ export const products: Product[] = [
       { label: { km: "វីតាមីន K", en: "Vitamin K" }, value: { km: "76 mcg", en: "76 mcg" } },
     ],
     variants: [
-      { id: "v-1pc", label: { km: "1 ដំុ", en: "1 head" }, priceCents: 99 },
-      { id: "v-2pc", label: { km: "2 ដំុ", en: "2 heads" }, priceCents: 179 },
+      { id: "v-1pc", label: { km: "1 ដុំ", en: "1 head" }, priceCents: 99 },
+      { id: "v-2pc", label: { km: "2 ដុំ", en: "2 heads" }, priceCents: 179 },
     ],
   },
   {
@@ -222,7 +222,7 @@ export const products: Product[] = [
   {
     id: "p08",
     slug: "yuca-sroh",
-    name: { km: "យូកាស្រស់ពីសួនក្នុងស្រុក", en: "Fresh Yuca (Cassava)" },
+    name: { km: "ដំឡូងមីស្រស់ពីចម្ការក្នុងស្រុក", en: "Fresh Yuca (Cassava)" },
     category: "root-vegetables",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 179,
@@ -234,7 +234,7 @@ export const products: Product[] = [
     addedAt: "2026-06-08",
     images: ["/products/root-vegetables/yuca.png", "/products/root-vegetables/carrot.png"],
     description: {
-      km: "យូកាស្រស់ សាច់សុទ្ធស្រស់ សម្បូរកាបូអ៊ីដ្រាត។ សមស្របសម្រាប់ចៀន ចំហុយ ឬធ្វើស៊ុប។",
+      km: "ដំឡូងមីស្រស់ សាច់សម៉ដ្ឋល្អ សម្បូរកាបូអ៊ីដ្រាត។ សមស្របសម្រាប់ចៀន ចំហុយ ឬស្លស៊ុប។",
       en: "Fresh yuca with clean white flesh, rich in carbohydrates. Great for frying, steaming, or soups.",
     },
     nutrition: [
@@ -253,9 +253,9 @@ export const products: Product[] = [
   {
     id: "p09",
     slug: "chek-namvar",
-    name: { km: "ចេកនាំវ៉ាទុំផ្អែមធម្មជាតិ", en: "Sweet Namwah Banana Bunch" },
+    name: { km: "ចេកណាំវ៉ាទុំផ្អែមធម្មជាតិ", en: "Sweet Namwah Banana Bunch" },
     category: "fruits",
-    unit: { km: "ចង្កោម", en: "bunch" },
+    unit: { km: "ស្និត", en: "bunch" },
     priceCents: 179,
     rating: 4.9,
     reviewCount: 302,
@@ -265,7 +265,7 @@ export const products: Product[] = [
     addedAt: "2026-05-14",
     images: ["/products/fruits/banana.png", "/products/fruits/grapes.png"],
     description: {
-      km: "ចេកនាំវ៉ាទុំល្មម ផ្អែមក្រអូប។ ជាប្រភពថាមពលរហ័ស សម្បូរប៉ូតាស្យូម សម្រាប់អាហារពេលព្រឹក។",
+      km: "ចេកណាំវ៉ាទុំល្មម ផ្អែមក្រអូប។ ជាប្រភពថាមពលរហ័ស សម្បូរប៉ូតាស្យូម សម្រាប់អាហារពេលព្រឹក។",
       en: "Ripe, sweet Namwah bananas. A quick energy source rich in potassium — perfect for breakfast.",
     },
     nutrition: [
@@ -275,8 +275,8 @@ export const products: Product[] = [
       { label: { km: "ជាតិសរសៃ", en: "Fibre" }, value: { km: "2.6 ក្រាម", en: "2.6 g" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ចង្កោម", en: "1 bunch" }, priceCents: 179 },
-      { id: "v-2bunch", label: { km: "2 ចង្កោម", en: "2 bunches" }, priceCents: 329 },
+      { id: "v-bunch", label: { km: "1 ស្និត", en: "1 bunch" }, priceCents: 179 },
+      { id: "v-2bunch", label: { km: "2 ស្និត", en: "2 bunches" }, priceCents: 329 },
     ],
   },
   {
@@ -295,7 +295,7 @@ export const products: Product[] = [
     addedAt: "2026-06-02",
     images: ["/products/fruits/dragon_fruit.png", "/products/fruits/orange.png"],
     description: {
-      km: "ស្វាយកែវរមៀតទុំដើម សាច់ក្រាស់ គ្រាប់តូច ផ្អែមក្រអូបខ្លាំង។ ជម្រើសល្អសម្រាប់ទឹកកកឡាយ។",
+      km: "ស្វាយកែវរមៀតទុំដើម សាច់ក្រាស់ គ្រាប់តូច ផ្អែមក្រអូបខ្លាំង។ ជម្រើសល្អបំផុតសម្រាប់ធ្វើទឹកក្រឡុក។",
       en: "Tree-ripe Keo Romiet mangoes with firm, fibrous flesh and an intensely sweet, rich flavour. Perfect for smoothies.",
     },
     nutrition: [
@@ -314,7 +314,7 @@ export const products: Product[] = [
     slug: "ovlek-sroh",
     name: { km: "ឪឡឹកសាច់ក្រហមផ្អែមត្រជាក់", en: "Sweet Red Watermelon" },
     category: "fruits",
-    unit: { km: "ដុំ", en: "piece" },
+    unit: { km: "ផ្លែ", en: "piece" },
     priceCents: 99,
     rating: 4.7,
     reviewCount: 156,
@@ -334,14 +334,14 @@ export const products: Product[] = [
       { label: { km: "លីកូពែន", en: "Lycopene" }, value: { km: "4.5 mg", en: "4.5 mg" } },
     ],
     variants: [
-      { id: "v-half", label: { km: "កន្លះដុំ", en: "½ piece" }, priceCents: 99 },
-      { id: "v-whole", label: { km: "1 ដុំពេញ", en: "Whole" }, priceCents: 179 },
+      { id: "v-half", label: { km: "កន្លះផ្លែ", en: "½ piece" }, priceCents: 99 },
+      { id: "v-whole", label: { km: "1 ផ្លែពេញ", en: "Whole" }, priceCents: 179 },
     ],
   },
   {
     id: "p12",
     slug: "kroch-pursat",
-    name: { km: "ក្រូចពោធិសាត់ស្រស់ជូរផ្អែម", en: "Fresh Pursat Orange" },
+    name: { km: "ក្រូចពោធិ៍សាត់ស្រស់ជូរផ្អែម", en: "Fresh Pursat Orange" },
     category: "fruits",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 249,
@@ -353,7 +353,7 @@ export const products: Product[] = [
     addedAt: "2026-04-30",
     images: ["/products/fruits/orange.png", "/products/fruits/banana.png"],
     description: {
-      km: "ក្រូចពោធិសាត់សំបកស្តើង ជាតិទឹកច្រើន។ សម្បូរវីតាមីន C ជួយបង្កើនភាពស៊ាំ។",
+      km: "ក្រូចពោធិ៍សាត់សំបកស្តើង ជាតិទឹកច្រើន។ សម្បូរវីតាមីន C ជួយបង្កើនភាពស៊ាំ។",
       en: "Thick-skinned Pursat oranges full of juice. Rich in vitamin C to boost immunity.",
     },
     nutrition: [
@@ -443,7 +443,7 @@ export const products: Product[] = [
     addedAt: "2026-05-26",
     images: ["/products/pre-cut-packaged/british-chicken.png", "/products/pre-cut-packaged/chicken-breast.png"],
     description: {
-      km: "សាច់គោស្រស់កាត់ថ្មី គ្មានការបំពុលសារធាតុ។ សាច់ទន់ សម្បូរប្រូតេអ៊ីន សម្រាប់អាំង ឬឆា។",
+      km: "សាច់គោស្រស់កាត់ថ្មីៗ គ្មានសារធាតុគីមី ឬសារធាតុរក្សាទុក។ សាច់ទន់ សម្បូរប្រូតេអ៊ីន សម្រាប់អាំង ឬឆា។",
       en: "Freshly cut beef with no additives. Tender and protein-rich — ideal for grilling or stir-frying.",
     },
     nutrition: [
@@ -490,7 +490,7 @@ export const products: Product[] = [
   {
     id: "p17",
     slug: "sach-chrouk",
-    name: { km: "សាច់ជ្រូកសាច់ក្រាស់ស្រស់", en: "Fresh Pork Belly" },
+    name: { km: "សាច់ជ្រូកបីជាន់ស្រស់", en: "Fresh Pork Belly" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 2899,
@@ -502,7 +502,7 @@ export const products: Product[] = [
     addedAt: "2026-05-04",
     images: ["/products/pre-cut-packaged/pork-breast.png", "/products/pre-cut-packaged/british-chicken.png"],
     description: {
-      km: "សាច់ជ្រូកកាត់ថ្មី មានខ្លាញ់ស្តើងល្មម។ សមស្របសម្រាប់អាំង ចៀន ឬធ្វើម្ហូបខ្មែរ។",
+      km: "សាច់ជ្រូកបីជាន់កាត់ថ្មី មានខ្លាញ់និងសាច់សមល្មម។ សមស្របសម្រាប់អាំង ចៀន ខ ឬធ្វើម្ហូបខ្មែរ។",
       en: "Freshly cut pork belly with a lean-to-fat balance. Ideal for roasting, pan-frying, or Khmer dishes.",
     },
     nutrition: [
@@ -519,7 +519,7 @@ export const products: Product[] = [
   {
     id: "p18",
     slug: "chicken-drumsticks",
-    name: { km: "ស្គរមាន់ស្រស់កាត់ចំណឹកហាង", en: "Fresh Chicken Drumsticks" },
+    name: { km: "ស្គរមាន់ស្រស់កាត់ស្រាប់", en: "Fresh Chicken Drumsticks" },
     category: "pre-cut-packaged",
     unit: { km: "គីឡូក្រាម", en: "kg" },
     priceCents: 2599,
@@ -550,9 +550,9 @@ export const products: Product[] = [
   {
     id: "p19",
     slug: "herb-khmer-mix",
-    name: { km: "រម្អិនខ្មែរលាយស្រស់", en: "Fresh Khmer Herb Mix" },
+    name: { km: "គ្រឿងផ្សំខ្មែរស្រស់ចម្រុះ", en: "Fresh Khmer Herb Mix" },
     category: "herbs",
-    unit: { km: "ដំុ", en: "bunch" },
+    unit: { km: "ដុំ", en: "bunch" },
     priceCents: 79,
     rating: 4.9,
     reviewCount: 246,
@@ -562,7 +562,7 @@ export const products: Product[] = [
     addedAt: "2026-05-22",
     images: ["/products/herbs/herb_khmer1.png", "/products/herbs/herb_khmer2.png"],
     description: {
-      km: "រម្អិនខ្មែរលាយស្រស់ រួមមានខ្ញីបៃតង ស្លឹកក្រូច និងម្រេច។ សមស្របសម្រាប់ដាក់ជាម្ហូបខ្មែរ។",
+      km: "គ្រឿងផ្សំខ្មែរស្រស់ចម្រុះ រួមមានស្លឹកខ្ទឹម ស្លឹកក្រូចសើច និងម្ទេស។ សមស្របសម្រាប់ចម្អិនម្ហូបខ្មែរ។",
       en: "A fresh Khmer herb mix — green onion, makrut lime leaf, and chili. Essential for Khmer dishes.",
     },
     nutrition: [
@@ -572,8 +572,8 @@ export const products: Product[] = [
       { label: { km: "អង់ទីអុកស៊ីដង់", en: "Antioxidants" }, value: { km: "មាន", en: "Present" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ដំុ", en: "1 bunch" }, priceCents: 79 },
-      { id: "v-3bunch", label: { km: "3 ដំុ", en: "3 bunches" }, priceCents: 199 },
+      { id: "v-bunch", label: { km: "1 ដុំ", en: "1 bunch" }, priceCents: 79 },
+      { id: "v-3bunch", label: { km: "3 ដុំ", en: "3 bunches" }, priceCents: 199 },
     ],
   },
   {
@@ -608,7 +608,7 @@ export const products: Product[] = [
   {
     id: "p21",
     slug: "herb-khmer-basil",
-    name: { km: "ស្លឹកជីរស្រស់ពីសួន", en: "Fresh Basil Leaves" },
+    name: { km: "ស្លឹកជីរនាងវងស្រស់ពីសួន", en: "Fresh Basil Leaves" },
     category: "herbs",
     unit: { km: "ចង្កោម", en: "bunch" },
     priceCents: 69,
@@ -620,7 +620,7 @@ export const products: Product[] = [
     addedAt: "2026-04-15",
     images: ["/products/herbs/herb_khmer3.png", "/products/herbs/herb_khmer4.png"],
     description: {
-      km: "ស្លឹកជីរស្រស់ ឈ្ងុយផ្អាប់ សម្បូរអង់ទីអុកស៊ីដង់។ សមស្របសម្រាប់ដាក់លើម្ហូប និងផ្អែម។",
+      km: "ស្លឹកជីរនាងវងស្រស់ ក្លិនឈ្ងុយប្រហើរ សម្បូរអង់ទីអុកស៊ីដង់។ សមស្របសម្រាប់បន្ថែមលើម្ហូប និងស៊ុប។",
       en: "Fresh, aromatic basil leaves rich in antioxidants. Great for garnishing and desserts.",
     },
     nutrition: [
@@ -637,9 +637,9 @@ export const products: Product[] = [
   {
     id: "p22",
     slug: "herb-khmer-lemongrass",
-    name: { km: "សារគុជីរស្រស់", en: "Fresh Lemongrass" },
+    name: { km: "គល់ស្លឹកគ្រៃស្រស់", en: "Fresh Lemongrass" },
     category: "herbs",
-    unit: { km: "ដំុ", en: "bunch" },
+    unit: { km: "ដុំ", en: "bunch" },
     priceCents: 89,
     rating: 4.6,
     reviewCount: 134,
@@ -649,7 +649,7 @@ export const products: Product[] = [
     addedAt: "2026-04-08",
     images: ["/products/herbs/herb1.png", "/products/herbs/herb2.png"],
     description: {
-      km: "សារគុជីរស្រស់ ឈ្ងុយផ្អាប់ សម្បូរអង់ទីអុកស៊ីដង់។ សមស្របសម្រាប់ធ្វើទឹកស៊ុប ឆា និងម្ជូរ។",
+      km: "គល់ស្លឹកគ្រៃស្រស់ ក្លិនឈ្ងុយប្រហើរ សម្បូរអង់ទីអុកស៊ីដង់។ សមស្របសម្រាប់ធ្វើទឹកស៊ុប ឆា និងស្លម្ជូរ ឬការី។",
       en: "Fresh, fragrant lemongrass rich in antioxidants. Ideal for soups, stir-fries, and curries.",
     },
     nutrition: [
@@ -659,14 +659,14 @@ export const products: Product[] = [
       { label: { km: "អង់ទីអុកស៊ីដង់", en: "Antioxidants" }, value: { km: "មាន", en: "Present" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ដំុ", en: "1 bunch" }, priceCents: 89 },
-      { id: "v-3bunch", label: { km: "3 ដំុ", en: "3 bunches" }, priceCents: 219 },
+      { id: "v-bunch", label: { km: "1 ដុំ", en: "1 bunch" }, priceCents: 89 },
+      { id: "v-3bunch", label: { km: "3 ដុំ", en: "3 bunches" }, priceCents: 219 },
     ],
   },
   {
     id: "p23",
     slug: "herb-khmer-mint",
-    name: { km: "ស្លឹកជូរស្រស់ត្រជាក់", en: "Fresh Mint Leaves" },
+    name: { km: "ជីរអង្កាមស្រស់", en: "Fresh Mint Leaves" },
     category: "herbs",
     unit: { km: "ចង្កោម", en: "bunch" },
     priceCents: 59,
@@ -678,7 +678,7 @@ export const products: Product[] = [
     addedAt: "2026-06-12",
     images: ["/products/herbs/herb2.png", "/products/herbs/herb_khmer1.png"],
     description: {
-      km: "ស្លឹកជូរស្រស់ ត្រជាក់ឈ្ងុយ។ សមស្របសម្រាប់ធ្វើទឹកផ្លែឈើ សាឡាត់ និងតុបតែងម្ហូប។",
+      km: "ជីរអង្កាមស្រស់ ត្រជាក់និងក្លិនក្រអូបឈ្ងុយ។ សមស្របសម្រាប់ភេសជ្ជៈ សាឡាត់ និងតុបតែងម្ហូប។",
       en: "Cool, fragrant fresh mint. Perfect for fruit drinks, salads, and garnishing.",
     },
     nutrition: [
@@ -697,7 +697,7 @@ export const products: Product[] = [
     slug: "herb-khmer-kaffir",
     name: { km: "ស្លឹកក្រូចសើចស្រស់", en: "Fresh Makrut Lime Leaves" },
     category: "herbs",
-    unit: { km: "ដំុ", en: "bunch" },
+    unit: { km: "ដុំ", en: "bunch" },
     priceCents: 99,
     rating: 4.5,
     reviewCount: 112,
@@ -717,8 +717,8 @@ export const products: Product[] = [
       { label: { km: "ម៉ាញេស្យូម", en: "Magnesium" }, value: { km: "12 mg", en: "12 mg" } },
     ],
     variants: [
-      { id: "v-bunch", label: { km: "1 ដំុ", en: "1 bunch" }, priceCents: 99 },
-      { id: "v-3bunch", label: { km: "3 ដំុ", en: "3 bunches" }, priceCents: 249 },
+      { id: "v-bunch", label: { km: "1 ដុំ", en: "1 bunch" }, priceCents: 99 },
+      { id: "v-3bunch", label: { km: "3 ដុំ", en: "3 bunches" }, priceCents: 249 },
     ],
   },
 ];
