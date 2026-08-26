@@ -54,7 +54,7 @@ export const km = {
     leafyGreens: "បន្លែស្លឹកបៃតង",
     rootVegetables: "បន្លែឫស",
     fruits: "ផ្លែឈើ",
-    preCutPackaged: "បន្លែ និងសាច់កាត់ស្រាប់",
+    preCutPackaged: "គ្រាប់ធញ្ញជាតិ",
     herbs: "គ្រឿងទេស និងគ្រឿងផ្សំ",
     dealOfTheMonth: "ការផ្តល់ជូនប្រចាំខែ",
     relatedProducts: "ផលិតផលពាក់ព័ន្ធ",

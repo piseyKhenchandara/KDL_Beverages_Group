@@ -53,7 +53,7 @@ export const en = {
     leafyGreens: "Leafy Greens",
     rootVegetables: "Root Vegetables",
     fruits: "Fruits",
-    preCutPackaged: "Pre-cut & Packaged",
+    preCutPackaged: "Nuts & Grains",
     herbs: "Herbs & Spices",
     dealOfTheMonth: "Deal of the month",
     relatedProducts: "Related products",
