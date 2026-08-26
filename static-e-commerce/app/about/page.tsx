@@ -53,7 +53,7 @@ export default function AboutPage() {
             <div className="relative flex size-28 shrink-0 items-center justify-center rounded-full bg-white p-2.5 shadow-2xl ring-4 ring-white/20 sm:size-32 md:size-36">
               <Image
                 src="/company logo.png"
-                alt="KDL Beverages Group Logo"
+                alt="Phsar Khmer Logo"
                 width={120}
                 height={120}
                 className="h-full w-full object-contain rounded-full"
@@ -265,7 +265,7 @@ export default function AboutPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* WHY CHOOSE KDL: 4 TRUST & QUALITY PILLARS                         */}
+        {/* WHY CHOOSE PHSAR KHMER: 4 TRUST & QUALITY PILLARS               */}
         {/* ================================================================= */}
         <section className="space-y-6 rounded-3xl bg-surface-muted p-6 sm:p-10 border border-line">
           <div className="text-center space-y-1.5 max-w-xl mx-auto">
@@ -448,7 +448,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <a
-                href="https://t.me/kdlbeverages"
+                href="https://t.me/phsarkhmer"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0088cc] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#0077b5] active:scale-98"

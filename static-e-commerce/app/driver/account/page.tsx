@@ -18,7 +18,7 @@ import { useLocale } from "@/lib/locale-context";
 
 const DRIVER_PROFILE = {
   name: "Sok Dara",
-  driverId: "KDL-DRV-1024",
+  driverId: "PK-DRV-1024",
   phone: "012 345 678",
   rating: 4.9,
   deliveries: 1240,

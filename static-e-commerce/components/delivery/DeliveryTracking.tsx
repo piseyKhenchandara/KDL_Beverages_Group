@@ -14,7 +14,7 @@ import { DeliveryMap } from "./DeliveryMap";
 const ORDER = {
   id: "SD-2841-77Q",
   placedAt: "6:52 PM",
-  store: { name: "KDL Beverages", address: "12 Harvest Lane" },
+  store: { name: "Phsar Khmer", address: "12 Harvest Lane" },
   customer: { name: "Maya Thompson", address: "221B Maple Street, Apt 4B" },
   items: [
     { qty: 1, name: "Truffle Mushroom Burger", priceCents: 1290 },

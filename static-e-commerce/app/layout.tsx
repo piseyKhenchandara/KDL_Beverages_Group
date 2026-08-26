@@ -11,11 +11,11 @@ const khmer = Kantumruy_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "KDL Beverages Group — ផលិតផលស្រស់ និងតំណាងចែកចាយ ជីប ម៉ុង",
-    template: "%s | KDL Beverages Group",
+    default: "ផ្សារខ្មែរ (Phsar Khmer) — ផលិតផលស្រស់ និងតំណាងចែកចាយ ជីប ម៉ុង",
+    template: "%s | ផ្សារខ្មែរ (Phsar Khmer)",
   },
   description:
-    "KDL Beverages Group — តំណាងចែកចាយផលិតផល ជីប ម៉ុង ផ្លូវការជាង ១០ ឆ្នាំ និងជាប្រភពផ្គត់ផ្គង់បន្លែផ្លែឈើស្រស់ៗពីកសិករខ្មែរ។",
+    "ផ្សារខ្មែរ (Phsar Khmer) — តំណាងចែកចាយផលិតផល ជីប ម៉ុង ផ្លូវការជាង 10 ឆ្នាំ និងជាប្រភពផ្គត់ផ្គង់បន្លែផ្លែឈើស្រស់ៗពីកសិករខ្មែរ។",
   icons: {
     icon: [
       { url: "/favicon.ico" },

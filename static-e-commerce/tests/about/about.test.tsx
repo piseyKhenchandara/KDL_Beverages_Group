@@ -11,7 +11,7 @@ describe("AboutPage", () => {
       screen.getByRole("heading", { level: 1, name: km.about.heroTitle }),
     ).toBeInTheDocument();
     expect(screen.getByText(km.about.heroTag)).toBeInTheDocument();
-    expect(screen.getByAltText("KDL Beverages Group Logo")).toBeInTheDocument();
+    expect(screen.getByAltText("Phsar Khmer Logo")).toBeInTheDocument();
   });
 
   it("renders the 10+ years Chip Mong dealership section", () => {

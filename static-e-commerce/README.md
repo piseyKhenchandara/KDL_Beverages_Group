@@ -1,6 +1,6 @@
-# KDL Beverages Group — Static Storefront
+# Phsar Khmer (ផ្សារខ្មែរ) — Static Storefront
 
-A UI-only e-commerce storefront for **KDL Beverages Group**, a Khmer-language
+A UI-only e-commerce storefront for **Phsar Khmer (ផ្សារខ្មែរ)**, a Khmer-language
 grocery & beverages shop. The app is a **static export** — it ships as plain
 HTML/CSS/JS with no server, no API routes, and no data fetching. All product
 data is mocked in-repo.
@@ -127,7 +127,7 @@ are configured in `app/layout.tsx`.
 ### Current direction: full red retheme
 
 The storefront is being **rethemed from green to red** across every surface.
-This is a deliberate brand-level decision — KDL Beverages Group's identity is
+This is a deliberate brand-level decision — Phsar Khmer's identity is
 red, and the entire UI should reflect that. The retheme touches **everything**:
 primary colors, hover states, active states, focus rings, accents, badges,
 price color, category tones, promo panels, and decorative fills.

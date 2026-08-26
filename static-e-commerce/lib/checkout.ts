@@ -113,5 +113,5 @@ export function validateDelivery(values: DeliveryDetails): DeliveryErrors {
 
 /** Mock order number generator. */
 export function makeOrderNumber(): string {
-  return `#KD-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  return `#PK-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 }

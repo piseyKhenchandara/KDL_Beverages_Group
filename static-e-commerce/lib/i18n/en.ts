@@ -5,9 +5,9 @@
  */
 export const en = {
   brand: {
-    name: "KDL Beverages Group",
-    short: "Fresh Grocery",
-    tagline: "The freshest organic produce",
+    name: "Phsar Khmer",
+    short: "Phsar Khmer",
+    tagline: "The freshest organic produce & beverages",
   },
 
   nav: {
@@ -468,7 +468,7 @@ export const en = {
   },
   about: {
     heroTag: "Authorized Dealer & Fresh Produce Supplier",
-    heroTitle: "KDL Beverages Group",
+    heroTitle: "Phsar Khmer",
     heroSubtitle: "Official Chip Mong dealer for over 10 years, and Cambodia's trusted source for farm-fresh vegetables directly from local farmers.",
     stats: {
       years: { value: "10+ Years", label: "Distribution Experience" },
@@ -493,7 +493,7 @@ export const en = {
       bullet3: "Directly supporting Cambodian farmers and local economy",
     },
     pillars: {
-      title: "Why Choose KDL?",
+      title: "Why Choose Phsar Khmer?",
       subtitle: "Our commitment to quality, trust, safety, and honest service",
       pillar1Title: "Real Sources & Guaranteed Freshness",
       pillar1Desc: "All produce is brought straight from local Cambodian farm soil every single day.",
@@ -508,7 +508,7 @@ export const en = {
       badge: "Our Cambodian Farmer Story",
       title: "From Cambodian Soil to Your Family's Table",
       subtitle: "Empowering local agriculture and sustainable farming",
-      body: "At KDL Beverages Group, we deeply believe in the power of Cambodian agriculture. Every time you order fresh produce from us, you directly help create jobs, sustain local farming communities, and support family farms across Cambodia. We promise to bring only the safest, freshest produce to your dining table.",
+      body: "At Phsar Khmer, we deeply believe in the power of Cambodian agriculture. Every time you order fresh produce from us, you directly help create jobs, sustain local farming communities, and support family farms across Cambodia. We promise to bring only the safest, freshest produce to your dining table.",
       quote: "Eat fresh, support Cambodian farmers, and build a thriving national economy together.",
       photoProofBadge: "Authentic Proof: Partner Cambodian Farmers",
       provincesTitle: "Farming Partner Provinces",

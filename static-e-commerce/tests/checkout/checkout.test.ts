@@ -59,7 +59,7 @@ describe("reference data", () => {
 });
 
 describe("makeOrderNumber", () => {
-  it("formats a #KD- reference with six chars", () => {
-    expect(makeOrderNumber()).toMatch(/^#KD-[A-Z0-9]{6}$/);
+  it("formats a #PK- reference with six chars", () => {
+    expect(makeOrderNumber()).toMatch(/^#PK-[A-Z0-9]{6}$/);
   });
 });
