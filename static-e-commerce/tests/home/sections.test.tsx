@@ -125,7 +125,7 @@ describe("SiteFooter", () => {
 
   it("lists payment methods with readable names", () => {
     render(<SiteFooter />);
-    for (const label of ["ABA", "Wing", "Visa", "Mastercard", "COD"]) {
+    for (const label of ["ABA", "ACLEDA", "Wing", "Chip Mong"]) {
       expect(screen.getByAltText(label)).toBeInTheDocument();
     }
   });

@@ -5,11 +5,10 @@ import { useLocale } from "@/lib/locale-context";
 import { Logo } from "./Logo";
 
 const paymentIcons = [
-  { src: "/placeholders/pay-aba.svg", label: "ABA" },
-  { src: "/placeholders/pay-wing.svg", label: "Wing" },
-  { src: "/placeholders/pay-visa.svg", label: "Visa" },
-  { src: "/placeholders/pay-mastercard.svg", label: "Mastercard" },
-  { src: "/placeholders/pay-cod.svg", label: "COD" },
+  { src: "/bank/aba_logo.png", label: "ABA" },
+  { src: "/bank/acelida.png", label: "ACLEDA" },
+  { src: "/bank/wing_bank logo.png", label: "Wing" },
+  { src: "/bank/chipmong_bank.png", label: "Chip Mong" },
 ];
 
 export function SiteFooter() {
@@ -73,16 +72,18 @@ export function SiteFooter() {
         <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
           {t.footer.payments}
         </h2>
-        <ul className="mt-2 flex flex-wrap gap-1.5">
+        <ul className="mt-2 flex flex-wrap items-center gap-2">
           {paymentIcons.map((icon) => (
             <li key={icon.label}>
-              <Image
-                src={icon.src}
-                alt={icon.label}
-                width={44}
-                height={28}
-                className="h-7 w-auto rounded border border-line bg-surface"
-              />
+              <div className="flex h-8 w-12 items-center justify-center overflow-hidden rounded border border-line bg-white p-1 shadow-2xs">
+                <Image
+                  src={icon.src}
+                  alt={icon.label}
+                  width={44}
+                  height={28}
+                  className="size-full object-contain"
+                />
+              </div>
             </li>
           ))}
         </ul>
