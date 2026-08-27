@@ -59,13 +59,11 @@ export function CartLineRow({
           </IconButton>
         </div>
 
-        {/* Selected Package Size / Variant Badge & Unit Price */}
+        {/* Unit Price */}
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-mint px-2.5 py-0.5 text-xs font-semibold text-brand-deep">
-            {variant.label[locale]}
-          </span>
           <span className="text-xs text-ink-soft">
-            {formatUsd(variant.priceCents)} {t.cart.each ? `/ ${t.cart.each}` : ""}
+            {formatUsd(variant.priceCents)}
+            {product.unit ? ` / ${product.unit[locale]}` : ""}
           </span>
         </div>
 
