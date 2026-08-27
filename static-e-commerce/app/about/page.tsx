@@ -34,7 +34,7 @@ export default function AboutPage() {
       {/* Main Content Container */}
       <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 md:py-10 space-y-10 md:space-y-14">
         
-        {/* ================================================================= */}
+   
         {/* HERO SECTION                                                      */}
         {/* ================================================================= */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-deep via-brand-dark to-[#0f4728] p-6 text-white shadow-xl md:p-12">
