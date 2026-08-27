@@ -1,11 +1,6 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------------------
-   Design tokens — single source of truth for the whole storefront.
-   Palette follows the "Glossary" organic-grocery reference, adjusted so every
-   text/background pair clears WCAG AA (4.5:1 for text, 3:1 for UI boundaries).
-   Verified by tests/a11y/contrast.test.ts, which reads these values directly.
---------------------------------------------------------------------------- */
+
 @theme {
   /* Brand green.
      `brand` is a TINT ONLY — it is too light to carry white text (2.5:1), so it
