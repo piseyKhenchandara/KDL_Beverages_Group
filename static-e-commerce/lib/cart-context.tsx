@@ -21,7 +21,7 @@ export interface CartLineDetail extends CartLine {
 
 export interface CartState {
   lines: CartLineDetail[];
-  /** Total number of units across all lines. */
+ 
   itemCount: number;
   subtotalCents: number;
 
