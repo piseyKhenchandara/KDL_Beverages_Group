@@ -229,6 +229,30 @@ export default function ProfilePage() {
           <InfoRow icon={<MailIcon className="size-4.5" />} label={t.profile.email} value={user.email} />
           <InfoRow icon={<PinIcon className="size-4.5" />} label={t.profile.address} value={user.address[locale]} />
         </div>
+
+        {/* Birthday mock preview card */}
+        <div className="mt-3 flex items-center justify-between rounded-card border border-purple-200/80 bg-gradient-to-r from-purple-50/70 via-pink-50/60 to-purple-50/70 p-3.5 shadow-sm">
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-purple-100 text-base shadow-sm">
+              🎂
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-ink">
+                {locale === "km" ? "សារជូនពរខួបកំណើត (Mock Demo)" : "Birthday Greeting (Mock Demo)"}
+              </p>
+              <p className="text-xs text-ink-faint">
+                {locale === "km" ? "លោតស្វ័យប្រវត្តបន្ទាប់ពីបើកវេបសាយ 2 នាទី" : "Auto pops up 2 mins after website is opened"}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-birthday-popup"))}
+            className="shrink-0 rounded-pill bg-brand-dark px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-deep active:scale-95"
+          >
+            {locale === "km" ? "មើលផ្ទាំង Pop-up" : "Preview Pop-up"}
+          </button>
+        </div>
       </section>
 
       {/* Order history */}

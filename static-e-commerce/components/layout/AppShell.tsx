@@ -7,6 +7,7 @@ import { LocaleProvider } from "@/lib/locale-context";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { BottomTabBar } from "./BottomTabBar";
 import { MobileHeader } from "./MobileHeader";
+import { BirthdayModal } from "@/components/birthday/BirthdayModal";
 
 export interface AppShellProps {
   children: ReactNode;
@@ -66,6 +67,8 @@ function ShellChrome({ children }: AppShellProps) {
       {!isCheckout && !isDriver && (
         <BottomTabBar cartCount={itemCount} />
       )}
+
+      <BirthdayModal />
     </div>
   );
 }
