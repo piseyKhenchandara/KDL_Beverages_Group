@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+
 const banners = [
   {
     src: "/banners/hero-basket.jpg",
@@ -28,6 +29,7 @@ const banners = [
 ] as const;
 
 const MOBILE_BANNERS = banners;
+
 
 /**
  * Hero banner — marquee on desktop, auto-advance every 3s on mobile with finger scroll support.

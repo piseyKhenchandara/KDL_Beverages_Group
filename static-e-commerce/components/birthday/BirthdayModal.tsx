@@ -5,13 +5,13 @@ import Image from "next/image";
 import { useLocale } from "@/lib/locale-context";
 import { Confetti } from "./Confetti";
 
-// 2 minutes in milliseconds (120,000 ms)
-const POPUP_DELAY_MS = 2 * 60 * 1000;
+// 5 seconds in milliseconds (5,000 ms)
+const POPUP_DELAY_MS = 5 * 1000;
 const SESSION_START_KEY = "kdl_site_opened_at";
 const POPUP_SHOWN_KEY = "kdl_birthday_popup_dismissed";
 
 export interface BirthdayModalProps {
-  /** Override delay in ms for testing or dev previews (defaults to 120,000ms / 2mn) */
+  /** Override delay in ms for testing or dev previews (defaults to 5,000ms / 5s) */
   delayMs?: number;
   /** Mock recipient name (defaults to "Kim") */
   recipientName?: string;
@@ -54,9 +54,12 @@ export function BirthdayModal({
     }
 
     // Check if triggered via URL query parameter (e.g. ?birthday=1 or ?birthday=true)
+    // This always opens immediately, bypassing dismissed state
     try {
       const searchParams = new URLSearchParams(window.location.search);
       if (searchParams.has("birthday") || searchParams.has("test-birthday")) {
+        // Clear dismissed state so the URL param always works
+        sessionStorage.removeItem(POPUP_SHOWN_KEY);
         handleOpen();
         return;
       }

@@ -241,7 +241,7 @@ export default function ProfilePage() {
                 {locale === "km" ? "សារជូនពរខួបកំណើត (Mock Demo)" : "Birthday Greeting (Mock Demo)"}
               </p>
               <p className="text-xs text-ink-faint">
-                {locale === "km" ? "លោតស្វ័យប្រវត្តបន្ទាប់ពីបើកវេបសាយ 2 នាទី" : "Auto pops up 2 mins after website is opened"}
+                {locale === "km" ? "លោតស្វ័យប្រវត្តបន្ទាប់ពីបើកវេបសាយ 5 វិនាទី" : "Auto pops up 5s after page is opened"}
               </p>
             </div>
           </div>
