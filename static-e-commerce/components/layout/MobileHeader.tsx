@@ -152,8 +152,8 @@ export function MobileHeader({ cartCount = 0 }: MobileHeaderProps) {
   if (isMdUp) {
     return (
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
-        <div className="flex h-16 items-center gap-4 px-5 lg:px-8">
-          <Logo size="xs" />
+        <div className="flex h-[4.5rem] items-center gap-4 px-5 lg:px-8">
+          <Logo size="sm" />
 
           <div className="ml-auto flex min-w-0 items-center gap-2">
             {searchOpen ? (
@@ -174,8 +174,8 @@ export function MobileHeader({ cartCount = 0 }: MobileHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
-      <div className="flex h-14 items-center justify-between px-3">
-        <Logo size="xs" />
+      <div className="flex h-16 items-center justify-between px-3">
+        <Logo size="sm" />
         <div className="flex items-center gap-1">
           <IconButton label={t.nav.search} onClick={openSearch}>
             <SearchIcon className="size-5" />

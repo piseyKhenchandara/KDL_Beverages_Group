@@ -35,7 +35,7 @@ export function SiteFooter() {
     <footer className="mt-10 border-t border-line bg-surface px-4 py-7 md:mt-14 md:px-6 md:py-10 lg:px-8">
       <div className="md:grid md:grid-cols-[1.4fr_1fr] md:gap-10 lg:gap-14">
         <div>
-          <Logo />
+          <Logo size="md" />
           <p className="mt-2.5 max-w-[18rem] text-xs leading-relaxed text-ink-soft md:max-w-sm md:text-sm">
             {t.footer.aboutBody}
           </p>

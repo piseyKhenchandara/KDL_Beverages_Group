@@ -11,7 +11,7 @@ export interface LogoProps {
 export function Logo({ className, size = "sm" }: LogoProps) {
   const { t } = useLocale();
 
-  const dimension = size === "xs" ? 36 : size === "sm" ? 56 : 72;
+  const dimension = size === "xs" ? 48 : size === "sm" ? 72 : 96;
 
   return (
     <Link
@@ -24,13 +24,13 @@ export function Logo({ className, size = "sm" }: LogoProps) {
         alt={t.brand.name}
         width={dimension}
         height={dimension}
-        className="shrink-0 rounded-full"
+        className="shrink-0 object-contain"
         priority
       />
       <span
         className={cn(
           "font-bold leading-tight text-brand-dark",
-          size === "xs" ? "text-sm" : size === "sm" ? "text-base" : "text-lg",
+          size === "xs" ? "text-base" : size === "sm" ? "text-lg" : "text-xl",
         )}
       >
         {t.brand.name}

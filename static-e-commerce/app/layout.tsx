@@ -18,14 +18,11 @@ export const metadata: Metadata = {
     "ផ្សារខ្មែរ (Phsar Khmer) — តំណាងចែកចាយផលិតផល ជីប ម៉ុង ផ្លូវការជាង 10 ឆ្នាំ និងជាប្រភពផ្គត់ផ្គង់បន្លែផ្លែឈើស្រស់ៗពីកសិករខ្មែរ។",
   icons: {
     icon: [
-      { url: "/favicon.ico" },
       { url: "/company logo.png", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png" },
       { url: "/company logo.png" },
     ],
-    shortcut: "/favicon.ico",
   },
 };
 
