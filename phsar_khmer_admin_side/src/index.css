@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans Khmer', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Khmer font */
+[lang="km"] body,
+[lang="km"] {
+  font-family: 'Noto Sans Khmer', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[lang="km"] h1,
+[lang="km"] h2,
+[lang="km"] h3,
+[lang="km"] h4,
+[lang="km"] h5,
+[lang="km"] h6 {
+  font-family: 'Noto Sans Khmer', sans-serif;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Khmer table text */
+[lang="km"] table td,
+[lang="km"] table th {
+  font-family: 'Noto Sans Khmer', sans-serif;
+  line-height: 1.5;
+}
+
+/* Khmer buttons & badges */
+[lang="km"] button,
+[lang="km"] [role="button"] {
+  font-family: 'Noto Sans Khmer', sans-serif;
+}
+
+/* Khmer input fields */
+[lang="km"] input,
+[lang="km"] textarea,
+[lang="km"] select {
+  font-family: 'Noto Sans Khmer', sans-serif;
+  font-size: 14px;
+}
+
+/* Hide number input spinners (up/down arrows) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

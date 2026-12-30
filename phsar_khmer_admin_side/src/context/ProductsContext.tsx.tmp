@@ -1,0 +1,230 @@
+import { createContext, useContext, useState, ReactNode } from 'react'
+
+export interface Product {
+  id: string
+  code: string
+  name: string
+  category: 'Fruit' | 'Vegetable' | 'Milk' | 'Dairy' | 'Beverage' | 'Snack'
+  unit: 'kg' | 'piece' | 'box' | 'crate' | 'carton' | 'liter'
+  supplier: string
+  cost_price: number | null
+  sell_price: number | null
+  shelf_life_days: number | null
+  reorder_minimum: number | null
+  image_url?: string
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface CatalogItem {
+  id: string
+  code: string
+  name: string
+  category: Product['category']
+  unit: Product['unit']
+  supplier: string
+  cost_price: number | null
+  min_order_qty: number | null
+  safety_stock: number | null
+  notes: string
+  is_active: boolean
+  linked_product_id?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface PurchaseOrderLine {
+  catalog_item_id: string
+  product_name: string
+  code: string
+  unit: Product['unit']
+  quantity: number
+  unit_cost: number | null
+  min_order_qty: number | null
+}
+
+export interface PurchaseOrder {
+  id: string
+  order_id: string
+  supplier: string
+  lines: PurchaseOrderLine[]
+  total_cost: number
+  status: 'awaiting_delivery' | 'partially_received' | 'received' | 'cancelled'
+  order_date: string
+  expected_date: string | null
+  notes: string
+  created_at: string
+}
+
+export interface StockInEntry {
+  id: string
+  product_id: string
+  quantity: number
+  expected_qty: number
+  damaged_quantity: number
+  date_received: string
+  supplier: string
+  cost_per_unit: number | null
+  batch_note: string
+  delivery_id: string
+  status: 'complete' | 'partial' | 'pending' | 'resolved-short'
+  created_at: string
+}
+
+export interface SalesOrderItem {
+  id: number
+  product_id: string
+  productName: string
+  quantity: number
+  unitName: string
+}
+
+export interface SalesOrder {
+  id: number
+  code: string
+  receiverName: string
+  receiverAddress: string
+  status: 'pending' | 'ready' | 'out_for_delivery' | 'awaiting_payment' | 'delivered'
+  payment_method: 'cash' | 'qr_bank' | 'bank_transfer' | null
+  itemCount: number
+  items: SalesOrderItem[]
+  lastUpdateAt: string
+  createdAt: string
+  deliverer?: string
+}
+
+export interface Payment {
+  id: string
+  payment_id: string
+  direction: 'outgoing' | 'incoming'
+  party_name: string
+  related_order_id: string | null
+  related_order_code: string | null
+  amount: number
+  amount_paid: number
+  payment_date: string | null
+  due_date: string | null
+  method: 'cash' | 'bank_transfer' | 'other' | null
+  status: 'unpaid' | 'partial' | 'paid'
+  notes: string
+  created_at: string
+}
+
+export interface StockCountEntry {
+  id: string
+  product_id: string
+  count_date: string
+  opening_balance: number
+  usable_received: number
+  sold: number
+  returns: number
+  near_expiry: number
+  damaged: number
+  expected_quantity: number
+  counted_quantity: number
+  spoilage_quantity: number
+  final_total: number
+  variance: number
+  remark: string
+  counted_by: string
+  created_at: string
+}
+
+const SEED_STOCK_COUNTS: StockCountEntry[] = [
+  // Aug 5 counts
+  { id: 'sc-001', product_id: 'p001', count_date: '2026-08-05', opening_balance: 20, usable_received: 100, sold: 15, returns: 0, near_expiry: 0, damaged: 2, expected_quantity: 103, counted_quantity: 103, spoilage_quantity: 2, final_total: 103, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-05T18:00:00Z' },
+  { id: 'sc-002', product_id: 'p003', count_date: '2026-08-05', opening_balance: 10, usable_received: 40, sold: 12, returns: 0, near_expiry: 5, damaged: 0, expected_quantity: 33, counted_quantity: 33, spoilage_quantity: 0, final_total: 33, variance: 0, remark: '5kg near expiry', counted_by: 'Sales Admin', created_at: '2026-08-05T18:00:00Z' },
+  { id: 'sc-003', product_id: 'p020', count_date: '2026-08-05', opening_balance: 30, usable_received: 60, sold: 20, returns: 0, near_expiry: 0, damaged: 3, expected_quantity: 67, counted_quantity: 65, spoilage_quantity: 3, final_total: 65, variance: -2, remark: '2 damaged not recorded', counted_by: 'Sales Admin', created_at: '2026-08-05T18:00:00Z' },
+  { id: 'sc-004', product_id: 'p010', count_date: '2026-08-05', opening_balance: 15, usable_received: 50, sold: 18, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 47, counted_quantity: 47, spoilage_quantity: 0, final_total: 47, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-05T18:00:00Z' },
+  { id: 'sc-005', product_id: 'p002', count_date: '2026-08-05', opening_balance: 25, usable_received: 50, sold: 10, returns: 0, near_expiry: 0, damaged: 2, expected_quantity: 63, counted_quantity: 63, spoilage_quantity: 2, final_total: 63, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-05T18:00:00Z' },
+  // Aug 6 counts
+  { id: 'sc-006', product_id: 'p001', count_date: '2026-08-06', opening_balance: 103, usable_received: 0, sold: 22, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 81, counted_quantity: 81, spoilage_quantity: 0, final_total: 81, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-06T18:00:00Z' },
+  { id: 'sc-007', product_id: 'p003', count_date: '2026-08-06', opening_balance: 33, usable_received: 24, sold: 15, returns: 0, near_expiry: 3, damaged: 1, expected_quantity: 38, counted_quantity: 38, spoilage_quantity: 1, final_total: 38, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-06T18:00:00Z' },
+  { id: 'sc-008', product_id: 'p020', count_date: '2026-08-06', opening_balance: 65, usable_received: 40, sold: 25, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 80, counted_quantity: 80, spoilage_quantity: 0, final_total: 80, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-06T18:00:00Z' },
+  { id: 'sc-009', product_id: 'p012', count_date: '2026-08-06', opening_balance: 0, usable_received: 35, sold: 8, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 27, counted_quantity: 27, spoilage_quantity: 0, final_total: 27, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-06T18:00:00Z' },
+  { id: 'sc-010', product_id: 'p013', count_date: '2026-08-06', opening_balance: 0, usable_received: 50, sold: 12, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 38, counted_quantity: 38, spoilage_quantity: 0, final_total: 38, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-06T18:00:00Z' },
+  // Aug 7 counts
+  { id: 'sc-011', product_id: 'p001', count_date: '2026-08-07', opening_balance: 81, usable_received: 75, sold: 30, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 126, counted_quantity: 126, spoilage_quantity: 0, final_total: 126, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-07T18:00:00Z' },
+  { id: 'sc-012', product_id: 'p003', count_date: '2026-08-07', opening_balance: 38, usable_received: 25, sold: 20, returns: 0, near_expiry: 2, damaged: 0, expected_quantity: 41, counted_quantity: 40, spoilage_quantity: 0, final_total: 40, variance: -1, remark: '1kg unaccounted', counted_by: 'Sales Admin', created_at: '2026-08-07T18:00:00Z' },
+  { id: 'sc-013', product_id: 'p020', count_date: '2026-08-07', opening_balance: 80, usable_received: 0, sold: 35, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 45, counted_quantity: 45, spoilage_quantity: 0, final_total: 45, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-07T18:00:00Z' },
+  { id: 'sc-014', product_id: 'p002', count_date: '2026-08-07', opening_balance: 63, usable_received: 60, sold: 20, returns: 0, near_expiry: 0, damaged: 4, expected_quantity: 99, counted_quantity: 99, spoilage_quantity: 4, final_total: 99, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-07T18:00:00Z' },
+  { id: 'sc-015', product_id: 'p006', count_date: '2026-08-07', opening_balance: 0, usable_received: 90, sold: 15, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 75, counted_quantity: 75, spoilage_quantity: 0, final_total: 75, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-07T18:00:00Z' },
+  { id: 'sc-016', product_id: 'p015', count_date: '2026-08-07', opening_balance: 0, usable_received: 30, sold: 8, returns: 0, near_expiry: 0, damaged: 0, expected_quantity: 22, counted_quantity: 22, spoilage_quantity: 0, final_total: 22, variance: 0, remark: '', counted_by: 'Sales Admin', created_at: '2026-08-07T18:00:00Z' },
+]
+
+const SEED_PRODUCTS: Product[] = [
+  { id: 'p001', code: 'VEG001', name: 'Cabbage', category: 'Vegetable', unit: 'kg', supplier: 'Local Farm', cost_price: 1.50, sell_price: 2.50, shelf_life_days: 7, reorder_minimum: 50, image_url: 'https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p002', code: 'VEG002', name: 'Carrot', category: 'Vegetable', unit: 'kg', supplier: 'Local Farm', cost_price: 2.00, sell_price: 3.00, shelf_life_days: 14, reorder_minimum: 30, image_url: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p003', code: 'VEG003', name: 'Tomato', category: 'Vegetable', unit: 'kg', supplier: 'Chip Mong', cost_price: 2.50, sell_price: 4.00, shelf_life_days: 5, reorder_minimum: 40, image_url: 'https://images.unsplash.com/photo-1546470427-0d62b9f43b23?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p004', code: 'VEG004', name: 'Lettuce', category: 'Vegetable', unit: 'piece', supplier: 'Local Farm', cost_price: 1.00, sell_price: 2.00, shelf_life_days: 3, reorder_minimum: 20, image_url: 'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p005', code: 'VEG005', name: 'Bell Pepper', category: 'Vegetable', unit: 'kg', supplier: 'Chip Mong', cost_price: 3.00, sell_price: 5.00, shelf_life_days: 7, reorder_minimum: 25, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p006', code: 'VEG006', name: 'Onion', category: 'Vegetable', unit: 'kg', supplier: 'Local Farm', cost_price: 1.80, sell_price: 2.80, shelf_life_days: 30, reorder_minimum: 60, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p010', code: 'FRT001', name: 'Banana', category: 'Fruit', unit: 'kg', supplier: 'Local Farm', cost_price: 1.50, sell_price: 2.50, shelf_life_days: 7, reorder_minimum: 50, image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p011', code: 'FRT002', name: 'Mango', category: 'Fruit', unit: 'kg', supplier: 'Local Farm', cost_price: 3.00, sell_price: 5.00, shelf_life_days: 5, reorder_minimum: 30, image_url: 'https://images.unsplash.com/photo-1553279768-865429fa0078?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p012', code: 'FRT003', name: 'Apple', category: 'Fruit', unit: 'kg', supplier: 'Imported', cost_price: 4.00, sell_price: 6.00, shelf_life_days: 14, reorder_minimum: 20, image_url: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p013', code: 'FRT004', name: 'Orange', category: 'Fruit', unit: 'kg', supplier: 'Imported', cost_price: 3.50, sell_price: 5.50, shelf_life_days: 10, reorder_minimum: 25, image_url: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p014', code: 'FRT005', name: 'Grape', category: 'Fruit', unit: 'kg', supplier: 'Imported', cost_price: 5.00, sell_price: 8.00, shelf_life_days: 5, reorder_minimum: 15, image_url: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p015', code: 'FRT006', name: 'Watermelon', category: 'Fruit', unit: 'piece', supplier: 'Local Farm', cost_price: 4.00, sell_price: 7.00, shelf_life_days: 7, reorder_minimum: 10, image_url: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p020', code: 'MLK001', name: 'Fresh Milk 1L', category: 'Milk', unit: 'piece', supplier: 'Chip Mong', cost_price: 2.50, sell_price: 3.50, shelf_life_days: 7, reorder_minimum: 40, image_url: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p021', code: 'MLK002', name: 'Yogurt 500ml', category: 'Dairy', unit: 'piece', supplier: 'Chip Mong', cost_price: 1.80, sell_price: 2.80, shelf_life_days: 14, reorder_minimum: 30, image_url: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p022', code: 'MLK003', name: 'Cheese Block', category: 'Dairy', unit: 'piece', supplier: 'Imported', cost_price: 5.00, sell_price: 8.00, shelf_life_days: 30, reorder_minimum: 15, image_url: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=100&h=100&fit=crop', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p023', code: 'MLK004', name: 'Butter 200g', category: 'Dairy', unit: 'piece', supplier: 'Imported', cost_price: 3.00, sell_price: 4.50, shelf_life_days: 60, reorder_minimum: 20, is_active: false, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-08-01T08:00:00Z' },
+  { id: 'p024', code: 'BEV001', name: 'Water 500ml', category: 'Beverage', unit: 'piece', supplier: 'Chip Mong', cost_price: 0.50, sell_price: 1.00, shelf_life_days: 365, reorder_minimum: 200, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p025', code: 'BEV002', name: 'Cola 330ml', category: 'Beverage', unit: 'piece', supplier: 'Imported', cost_price: 0.75, sell_price: 1.50, shelf_life_days: 180, reorder_minimum: 150, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p026', code: 'BEV003', name: 'Juice 1L', category: 'Beverage', unit: 'piece', supplier: 'Local Farm', cost_price: 2.00, sell_price: 3.50, shelf_life_days: 14, reorder_minimum: 50, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p027', code: 'BEV004', name: 'Energy Drink', category: 'Beverage', unit: 'piece', supplier: 'Imported', cost_price: 1.50, sell_price: 3.00, shelf_life_days: 270, reorder_minimum: 80, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p028', code: 'SNA001', name: 'Chips 50g', category: 'Snack', unit: 'piece', supplier: 'Imported', cost_price: 0.80, sell_price: 1.50, shelf_life_days: 120, reorder_minimum: 100, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p029', code: 'SNA002', name: 'Biscuits Pack', category: 'Snack', unit: 'piece', supplier: 'Imported', cost_price: 1.20, sell_price: 2.50, shelf_life_days: 90, reorder_minimum: 60, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'p030', code: 'SNA003', name: 'Chocolate Bar', category: 'Snack', unit: 'piece', supplier: 'Imported', cost_price: 1.00, sell_price: 2.00, shelf_life_days: 180, reorder_minimum: 75, is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+]
+
+const SEED_CATALOG: CatalogItem[] = [
+  { id: 'cat001', code: 'VEG001', name: 'Cabbage', category: 'Vegetable', unit: 'kg', supplier: 'Local Farm', cost_price: 1.40, min_order_qty: 20, safety_stock: 10, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat002', code: 'VEG002', name: 'Carrot', category: 'Vegetable', unit: 'kg', supplier: 'Local Farm', cost_price: 1.90, min_order_qty: 15, safety_stock: 8, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat003', code: 'VEG003', name: 'Tomato', category: 'Vegetable', unit: 'kg', supplier: 'Chip Mong', cost_price: 2.50, min_order_qty: 20, safety_stock: 15, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat004', code: 'FRT001', name: 'Banana', category: 'Fruit', unit: 'kg', supplier: 'Local Farm', cost_price: 1.45, min_order_qty: 25, safety_stock: 12, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat005', code: 'MLK001', name: 'Fresh Milk 1L', category: 'Milk', unit: 'piece', supplier: 'Chip Mong', cost_price: 2.40, min_order_qty: 30, safety_stock: 20, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat006', code: 'BEV001', name: 'Water 500ml', category: 'Beverage', unit: 'piece', supplier: 'Chip Mong', cost_price: 0.45, min_order_qty: 100, safety_stock: 50, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat007', code: 'BEV002', name: 'Cola 330ml', category: 'Beverage', unit: 'piece', supplier: 'Imported', cost_price: 0.70, min_order_qty: 80, safety_stock: 40, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+  { id: 'cat008', code: 'SNA001', name: 'Chips 50g', category: 'Snack', unit: 'piece', supplier: 'Imported', cost_price: 0.75, min_order_qty: 60, safety_stock: 30, notes: '', is_active: true, created_at: '2026-07-01T08:00:00Z', updated_at: '2026-07-01T08:00:00Z' },
+]
+
+const SEED_STOCK_IN: StockInEntry[] = [
+  // Aug 5 — Delivery #CM-001 (Chip Mong)
+  { id: 'si001', product_id: 'p003', quantity: 40, expected_qty: 40, damaged_quantity: 0, date_received: '2026-08-05', supplier: 'Chip Mong', cost_per_unit: 2.50, batch_note: 'Slightly bruised batch', delivery_id: 'CM-001', status: 'complete', created_at: '2026-08-05T08:00:00Z' },
+  { id: 'si002', product_id: 'p020', quantity: 60, expected_qty: 100, damaged_quantity: 3, date_received: '2026-08-05', supplier: 'Chip Mong', cost_per_unit: 2.40, batch_note: 'Partial delivery', delivery_id: 'CM-001', status: 'partial', created_at: '2026-08-05T08:00:00Z' },
+  // Aug 5 — Delivery #LF-001 (Local Farm)
+  { id: 'si003', product_id: 'p001', quantity: 100, expected_qty: 100, damaged_quantity: 0, date_received: '2026-08-05', supplier: 'Local Farm', cost_per_unit: 1.40, batch_note: 'Morning delivery', delivery_id: 'LF-001', status: 'complete', created_at: '2026-08-05T08:30:00Z' },
+  { id: 'si004', product_id: 'p002', quantity: 50, expected_qty: 50, damaged_quantity: 2, date_received: '2026-08-05', supplier: 'Local Farm', cost_per_unit: 1.90, batch_note: '', delivery_id: 'LF-001', status: 'complete', created_at: '2026-08-05T08:30:00Z' },
+  { id: 'si005', product_id: 'p010', quantity: 30, expected_qty: 80, damaged_quantity: 0, date_received: '2026-08-05', supplier: 'Local Farm', cost_per_unit: 1.45, batch_note: 'Partial — rest coming', delivery_id: 'LF-001', status: 'partial', created_at: '2026-08-05T08:30:00Z' },
+  // Aug 6 — Delivery #CM-002 (Chip Mong) — restock from si002
+  { id: 'si006', product_id: 'p020', quantity: 40, expected_qty: 40, damaged_quantity: 0, date_received: '2026-08-06', supplier: 'Chip Mong', cost_per_unit: 2.40, batch_note: 'Remaining from PO', delivery_id: 'CM-002', status: 'complete', created_at: '2026-08-06T09:00:00Z' },
+  { id: 'si007', product_id: 'p003', quantity: 25, expected_qty: 50, damaged_quantity: 1, date_received: '2026-08-06', supplier: 'Chip Mong', cost_per_unit: 2.50, batch_note: 'Partial', delivery_id: 'CM-002', status: 'partial', created_at: '2026-08-06T09:15:00Z' },
+  // Aug 6 — Delivery #LF-002 (Local Farm) — restock from si005
+  { id: 'si008', product_id: 'p010', quantity: 50, expected_qty: 50, damaged_quantity: 0, date_received: '2026-08-06', supplier: 'Local Farm', cost_per_unit: 1.45, batch_note: 'Restock banana', delivery_id: 'LF-002', status: 'complete', created_at: '2026-08-06T07:30:00Z' },
+  { id: 'si009', product_id: 'p011', quantity: 45, expected_qty: 45, damaged_quantity: 0, date_received: '2026-08-06', supplier: 'Local Farm', cost_per_unit: 3.00, batch_note: 'Ripe batch', delivery_id: 'LF-002', status: 'complete', created_at: '2026-08-06T10:00:00Z' },
+  // Aug 6 — Delivery #IM-001 (Imported)
+  { id: 'si010', product_id: 'p012', quantity: 35, expected_qty: 35, damaged_quantity: 0, date_received: '2026-08-06', supplier: 'Imported', cost_per_unit: 4.00, batch_note: 'Premium grade', delivery_id: 'IM-001', status: 'complete', created_at: '2026-08-06T11:00:00Z' },
+  // Aug 7 — Delivery #CM-003 (Chip Mong) — restock from si007
+  { id: 'si011', product_id: 'p003', quantity: 25, expected_qty: 25, damaged_quantity: 0, date_received: '2026-08-07', supplier: 'Chip Mong', cost_per_unit: 2.50, batch_note: 'Last from PO', delivery_id: 'CM-003', status: 'complete', created_at: '2026-08-07T08:00:00Z' },
+  // Aug 7 — Delivery #LF-003 (Local Farm)
+  { id: 'si012', product_id: 'p001', quantity: 75, expected_qty: 75, damaged_quantity: 0, date_received: '2026-08-07', supplier: 'Local Farm', cost_per_unit: 1.40, batch_note: 'Restock', delivery_id: 'LF-003', status: 'complete', created_at: '2026-08-07T08:30:00Z' },
+  { id: 'si013', product_id: 'p002', quantity: 60, expected_qty: 100, damaged_quantity: 4, date_received: '2026-08-07', supplier: 'Local Farm', cost_per_unit: 1.90, batch_note: 'Partial — rest coming', delivery_id: 'LF-003', status: 'partial', created_at: '2026-08-07T09:00:00Z' },
+  { id: 'si014', product_id: 'p004', quantity: 40, expected_qty: 40, damaged_quantity: 0, date_received: '2026-08-07', supplier: 'Local Farm', cost_per_unit: 1.00, batch_note: 'Crisp batch', delivery_id: 'LF-003', status: 'complete', created_at: '2026-08-07T09:30:00Z' },
+  // Aug 7 — Delivery #IM-002 (Imported)
+  { id: 'si015', product_id: 'p013', quantity: 50, expected_qty: 50, damaged_quantity: 0, date_received: '2026-08-07', supplier: 'Imported', cost_per_unit: 3.50, batch_note: '', delivery_id: 'IM-002', status: 'complete', created_at: '2026-08-07T10:00:00Z' },
+  { id: 'si016', product_id: 'p014', quantity: 20, expected_qty: 20, damaged_quantity: 0, date_received: '2026-08-07', supplier: 'Imported', cost_per_unit: 5.00, batch_note: 'Seedless', delivery_id: 'IM-002', status: 'complete', created_at: '2026-08-07T10:30:00Z' },
+  // Aug 8 — Delivery #CM-004 (Chip Mong) — partial: ordered 150 milk, only 100 sent
+  { id: 'si017', product_id: 'p020', quantity: 100, expected_qty: 150, damaged_quantity: 5, date_received: '2026-08-08', supplier: 'Chip Mong', cost_per_unit: 2.40, batch_note: 'Partial — 50 more coming', delivery_id: 'CM-004', status: 'partial', created_at: '2026-08-08T08:00:00Z' },
+  { id: 'si018', product_id: 'p005', quantity: 55, expected_qty: 55, damaged_quantity: 0, date_received: '2026-08-08', supplier: 'Chip Mong', cost_per_unit: 3.00, batch_note: 'Color mix', delivery_id: 'CM-004', status: 'complete', created_at: '2026-08-08T09:30:00Z' },
+  // Aug 8 — Delivery #LF-004 (Local Farm) — restock from si013
+  { id: 'si019', product_id: 'p002', quantity: 40, expected_qty: 40, damaged_quantity: 0, date_received: '2026-08-08', supplier: 'Local Farm', cost_per_unit: 1.90, batch_note: 'Restock carrot', delivery_id: 'LF-004', status: 'complete', created_at: '2026-08-08T08:30:00Z' },
+  { id: 'si020', product_id: 'p010', quantity: 65, expected_qty: 65, damaged_quantity: 0, date_received: '2026-08-08', supplier: 'Local Farm', cost_per_unit: 1.45, batch_note: '', delivery_id: 'LF-004', status: 'complete', created_at: '2026-08-08T08:30:00Z' },
+  { id: 'si021', product_id: 'p015', quantity: 30, expected_qty: 30, damaged_quantity: 0, date_received: '2026-08-08', supplier: 'Local Farm', cost_per_unit: 4.00, batch_note: 'Weekend stock', delivery_id: 'LF-004', status: 'complete', created_at: '2026-08-08T09:00:00Z' },
+  { id: 'si022', product_id: 'p006', quantity: 90, expected_qty: 90, damaged_quantity: 0, date_received: '2026-08-08', supplier: 'Local Farm', cost_per_unit: 1.80, batch_note: '', delivery_id: 'LF-004', status: 'complete', created_at: '2026-08-08T10:00:00Z' },
+]
+
+
+const SEED_SALES_ORDERS: SalesOrder[] = [
+  { id: 1, code: 'ORD-0001', receiverName: 'រីលក្ org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org org '
